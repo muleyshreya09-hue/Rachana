@@ -6,9 +6,9 @@ All data (products, tailors, orders, tracking, partners) is **sample data**. The
 ## React/Vite migration workspace
 
 The original site remains preserved in this folder. A React + Vite migration
-workspace is available in `frontend/`; it currently routes all 12 original
-pages through a compatibility layer to preserve their design and demo
-interactions while the pages are converted incrementally.
+workspace is available in `frontend/`; the Home page and shared navigation are
+native React, while the other routes currently use compatibility frames to
+preserve their design and demo interactions during incremental conversion.
 
 ```bash
 cd frontend
