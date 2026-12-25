@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contact Us – RACHNA</title>
+    <meta
+      name="claude:search"
+      content="Contact Us page for RACHNA, an Indian fashion creation platform: placeholder contact cards, a demo contact form with validation, quick links to other RACHNA pages, an FAQ preview and placeholder social links. Messages are not actually sent."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      .eyebrow,
+      .lab {
+        display: inline-block;
+        color: var(--terra);
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        font-size: 0.78rem;
+        margin: 0 0 14px;
+        border: 1.5px solid var(--terra);
+        border-radius: 999px;
+        padding: 5px 14px;
+      }
+      section {
+        padding: 72px 0;
+      }
+      section.tight {
+        padding: 48px 0;
+      }
+      h2 {
+        font-size: clamp(1.9rem, 4.2vw, 3rem);
+        margin-bottom: 20px;
+      }
+      .soft {
+        background: var(--beige);
+      }
+      .narrow {
+        max-width: 860px;
+      }
+      .note {
+        font-size: 0.88rem;
+        opacity: 0.8;
+        margin: 18px 0 0;
+      }
+      .js .rv {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .js .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .ch {
+        padding: 56px 0 24px;
+      }
+      .chg {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .ch h1 {
+        font-size: clamp(2.6rem, 6.2vw, 4.8rem);
+        margin-bottom: 16px;
+      }
+      .lead {
+        font-size: 1.15rem;
+        margin: 0;
+        max-width: 500px;
+      }
+      .stu {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 12px;
+        height: 380px;
+      }
+      .u1 {
+        grid-row: span 2;
+        border-radius: 130px 130px 22px 22px;
+      }
+      .u2 {
+        border-radius: 22px;
+      }
+      .u3 {
+        border-radius: 22px 22px 70px 22px;
+      }
+      .ics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+      .ic2 {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 24px;
+        padding: 24px;
+        display: grid;
+        gap: 8px;
+        align-content: start;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .ic2:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px rgba(48, 47, 43, 0.1);
+      }
+      .ci {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--beige);
+        color: var(--forest);
+        display: grid;
+        place-items: center;
+      }
+      .ci svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ic2 h3 {
+        font-size: 1.5rem;
+      }
+      .ic2 p {
+        margin: 0;
+        font-size: 0.93rem;
+      }
+      .pt {
+        display: grid;
+        gap: 6px;
+        margin-top: 6px !important;
+      }
+      .ptag {
+        display: block;
+        border: 1.5px dashed var(--sage);
+        border-radius: 10px;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        color: #5b6652;
+        overflow-wrap: anywhere;
+      }
+      .fg {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .demo {
+        background: var(--ivory);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+      }
+      .fcard {
+        background: #fbf8f2;
+        border-radius: 28px;
+        padding: 30px;
+      }
+      form {
+        display: grid;
+        gap: 16px;
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .fld {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .fld.wide {
+        grid-column: 1/-1;
+      }
+      .fld label {
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .fld input,
+      .fld select,
+      .fld textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid #d8c9b2;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+      }
+      .fld input:focus,
+      .fld select:focus,
+      .fld textarea:focus {
+        outline: 2px solid var(--sage);
+      }
+      .err {
+        color: #a4402f;
+        font-size: 0.85rem;
+      }
+      .err:empty {
+        display: none;
+      }
+      .dz {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        text-align: center;
+        border: 2px dashed var(--sage);
+        border-radius: 16px;
+        padding: 20px 12px;
+        cursor: pointer;
+        color: var(--forest);
+        background: var(--ivory);
+      }
+      .dz:hover {
+        border-color: var(--terra);
+        background: var(--beige);
+      }
+      .dz small {
+        color: var(--ink);
+        opacity: 0.75;
+      }
+      #c-fl .fl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: space-between;
+        background: var(--beige);
+        border-radius: 12px;
+        padding: 8px 12px;
+        margin-top: 8px;
+        font-size: 0.9rem;
+      }
+      #c-fl button {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-size: 1.1rem;
+        color: var(--ink);
+        min-width: 32px;
+        min-height: 32px;
+      }
+      .btn[disabled] {
+        opacity: 0.65;
+        cursor: wait;
+      }
+      .cok {
+        text-align: center;
+        display: grid;
+        gap: 12px;
+        justify-items: center;
+        padding: 16px 4px;
+      }
+      .okm {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--forest);
+        color: var(--ivory);
+        display: grid;
+        place-items: center;
+        font-size: 1.7rem;
+      }
+      .cok dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 14px;
+        text-align: left;
+        font-size: 0.9rem;
+        max-width: 100%;
+      }
+      .cok dt {
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .cok dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .qks {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .qk {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 20px;
+        padding: 20px 22px;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .qk:hover {
+        transform: translateY(-3px);
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      .qk b {
+        font:
+          500 1.5rem "Cormorant Garamond",
+          serif;
+      }
+      .faq {
+        display: grid;
+        gap: 10px;
+      }
+      .faq details {
+        background: var(--ivory);
+        border-radius: 18px;
+        padding: 0 20px;
+      }
+      .faq summary {
+        cursor: pointer;
+        padding: 16px 0;
+        font: 600 1.05rem "DM Sans";
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary::after {
+        content: "+";
+        font-size: 1.4rem;
+        color: var(--terra);
+      }
+      .faq details[open] summary::after {
+        content: "−";
+      }
+      .faq details p {
+        margin: 0 0 16px;
+      }
+      .more {
+        font-weight: 600;
+        color: var(--forest);
+        border-bottom: 1.5px solid var(--terra);
+      }
+      .more:hover {
+        color: var(--terra);
+      }
+      .soc {
+        text-align: center;
+      }
+      .soc p {
+        max-width: 520px;
+        margin: 0 auto 24px;
+      }
+      .socs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+      }
+      .sl {
+        display: grid;
+        gap: 8px;
+        justify-items: center;
+        width: 104px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      .sl i {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--rose);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        font:
+          600 1.4rem "Cormorant Garamond",
+          serif;
+        font-style: normal;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .sl:hover i {
+        transform: translateY(-4px);
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      .sl i svg {
+        width: 26px;
+        height: 26px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .fin {
+        background: var(--forest);
+        color: var(--ivory);
+        border-radius: 40px;
+        padding: 64px 28px;
+        text-align: center;
+        display: grid;
+        gap: 20px;
+        justify-items: center;
+      }
+      .fin h2 {
+        margin: 0;
+        max-width: 640px;
+      }
+      @media (max-width: 960px) {
+        section {
+          padding: 52px 0;
+        }
+        .chg,
+        .fg {
+          grid-template-columns: 1fr;
+        }
+        .stu {
+          height: 300px;
+        }
+        .ics {
+          grid-template-columns: 1fr 1fr;
+        }
+        .qks {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .js .rv {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        section {
+          padding: 40px 0;
+        }
+        section.tight {
+          padding: 28px 0;
+        }
+        .nav {
+          gap: 8px;
+          height: 64px;
+        }
+        .nav img {
+          height: 44px;
+        }
+        .icons {
+          gap: 4px;
+          margin-left: auto;
+        }
+        .links {
+          top: 64px;
+          max-height: calc(100vh - 64px);
+          overflow: auto;
+          padding: 8px 18px 16px;
+          gap: 0;
+        }
+        .links a {
+          padding: 13px 0;
+          font-size: 1.05rem;
+          border-bottom: 1px solid var(--beige);
+        }
+        .icons .btn {
+          padding: 8px 12px;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        .ch {
+          padding: 28px 0 12px;
+        }
+        .stu {
+          height: 230px;
+        }
+        .u1 {
+          border-radius: 90px 90px 18px 18px;
+        }
+        .ics,
+        .qks {
+          grid-template-columns: 1fr;
+        }
+        .fcard {
+          padding: 20px 16px;
+          border-radius: 22px;
+        }
+        .fgrid {
+          grid-template-columns: 1fr;
+        }
+        .fld input,
+        .fld select,
+        .fld textarea {
+          font-size: 16px;
+          padding: 13px 14px;
+        }
+        form .btn,
+        .cok .btn {
+          width: 100%;
+        }
+        .faq details {
+          padding: 0 16px;
+        }
+        .fin {
+          padding: 40px 18px;
+          border-radius: 28px;
+        }
+        .fin .btn {
+          width: 100%;
+        }
+        .sl {
+          width: 88px;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .toast {
+          width: max-content;
+          max-width: 90vw;
+          text-align: center;
+        }
+      }
+    </style>
+    <style id="nopic">
+      .icons .hide.keep {
+        display: grid;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      @media (max-width: 960px) {
+        .icons .hide.s {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .icons .hide.w {
+          display: none;
+        }
+      }
+      .foot a {
+        display: block;
+      }
+      .ib {
+        position: relative;
+      }
+      .bdg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .stu {
+        display: none;
+      }
+      .chg {
+        grid-template-columns: 1fr;
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/bridge.css" />
+    <style id="no-pictures">
+      .stu {
+        display: none;
+      }
+      .chg {
+        grid-template-columns: 1fr;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav">
+        <a href="#/home"><img src="../assets/logo.jpg" alt="RACHNA logo" /></a>
+        <div class="links" id="links">
+          <a href="#/home">Home</a><a href="#/create">Create Outfit</a
+          ><a href="#/fabrics">Fabrics</a
+          ><a href="#/rewear">Rewear &amp; Reuse</a
+          ><a href="#/tailor">Find a Tailor</a>
+        </div>
+        <div class="icons">
+          <button class="ib hide s" id="sbtn" aria-label="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <button class="ib hide w keep" id="wbtn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"
+              />
+            </svg>
+          </button>
+          <button class="ib hide keep" id="cbtn" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+          <button class="btn" id="login">Login / Sign Up</button>
+          <button
+            class="ib burger"
+            id="burger"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="top">
+      <section class="ch">
+        <div class="wrap chg">
+          <div>
+            <span class="lab">WE’RE HERE TO HELP</span>
+            <h1>Let’s start a conversation.</h1>
+            <p class="lead">
+              Have a question, an idea or something you’d love to create? We’d
+              love to hear from you.
+            </p>
+          </div>
+          <div
+            class="stu"
+            role="img"
+            aria-label="Sample swatches suggesting a creative fashion studio"
+          >
+            <div class="u1" data-look="satin" data-color="Pink"></div>
+            <div class="u2" data-look="weave" data-color="Sage Green"></div>
+            <div class="u3" data-look="check" data-color="Yellow"></div>
+          </div>
+        </div>
+      </section>
+      <section class="tight">
+        <div class="wrap">
+          <div class="ics">
+            <article class="ic2 rv">
+              <span class="ci"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" /></svg
+              ></span>
+              <h3>General Enquiries</h3>
+              <p>Questions about RACHNA and how it works.</p>
+              <p class="pt">
+                <span class="ptag">Email: [add email address here]</span
+                ><span class="ptag">Phone: [add phone number here]</span>
+              </p>
+            </article>
+            <article class="ic2 rv">
+              <span class="ci"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path
+                    d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 1-1 1.700M12 17h0"
+                  /></svg
+              ></span>
+              <h3>Customer Support</h3>
+              <p>Help with outfit requests, fabrics and orders.</p>
+              <p class="pt">
+                <span class="ptag">Email: [add email address here]</span
+                ><span class="ptag">Phone: [add phone number here]</span>
+              </p>
+            </article>
+            <article class="ic2 rv">
+              <span class="ci"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 12l3-3 3 3 4-4M3 20l5-5M21 4l-4 4" />
+                  <circle cx="6" cy="18" r="2" /></svg
+              ></span>
+              <h3>Partner Enquiries</h3>
+              <p>
+                For tailors, designers, fabric dealers and delivery partners.
+              </p>
+              <p class="pt">
+                <span class="ptag">Email: [add email address here]</span
+                ><span class="ptag">Phone: [add phone number here]</span>
+              </p>
+            </article>
+            <article class="ic2 rv">
+              <span class="ci"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8" /></svg
+              ></span>
+              <h3>Reuse &amp; Sustainability</h3>
+              <p>
+                Questions about clothing donations, pre-loved fashion and
+                upcycling.
+              </p>
+              <p class="pt">
+                <span class="ptag">Email: [add email address here]</span
+                ><span class="ptag">Phone: [add phone number here]</span>
+              </p>
+            </article>
+          </div>
+          <p class="note">
+            Contact details are placeholders. Replace them with RACHNA’s real
+            details before launch.
+          </p>
+        </div>
+      </section>
+      <section id="form" class="soft">
+        <div class="wrap fg">
+          <div class="rv">
+            <h2>Send us a message</h2>
+            <p>
+              Tell us a little about what you need and we’ll point you in the
+              right direction.
+            </p>
+            <p class="demo">
+              Demonstration form: messages are not delivered or emailed until a
+              backend or email service is connected.
+            </p>
+          </div>
+          <div class="fcard rv" id="fbox">
+            <form id="cf" novalidate>
+              <div class="fgrid">
+                <div class="fld">
+                  <label for="c-name">Full name *</label
+                  ><input id="c-name" autocomplete="name" /><span
+                    class="err"
+                    id="e-c-name"
+                  ></span>
+                </div>
+                <div class="fld">
+                  <label for="c-email">Email address *</label
+                  ><input
+                    id="c-email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                  /><span class="err" id="e-c-email"></span>
+                </div>
+                <div class="fld">
+                  <label for="c-phone">Phone number (optional)</label
+                  ><input
+                    id="c-phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="10-digit mobile number"
+                  /><span class="err" id="e-c-phone"></span>
+                </div>
+                <div class="fld">
+                  <label for="c-role">I am a *</label
+                  ><select id="c-role">
+                    <option value="">Select</option>
+                    <option>Customer</option>
+                    <option>Tailor</option>
+                    <option>Designer</option>
+                    <option>Fabric Supplier</option>
+                    <option>Reuse Partner</option>
+                    <option>Delivery Partner</option>
+                    <option>Other</option></select
+                  ><span class="err" id="e-c-role"></span>
+                </div>
+                <div class="fld wide">
+                  <label for="c-type">Enquiry type *</label
+                  ><select id="c-type">
+                    <option value="">Select</option>
+                    <option>General enquiry</option>
+                    <option>Existing order</option>
+                    <option>Custom outfit</option>
+                    <option>Fabric enquiry</option>
+                    <option>Partnership</option>
+                    <option>Rewear & Reuse</option>
+                    <option>Technical issue</option>
+                    <option>Other</option></select
+                  ><span class="err" id="e-c-type"></span>
+                </div>
+                <div class="fld wide">
+                  <label for="c-sub">Subject *</label><input id="c-sub" /><span
+                    class="err"
+                    id="e-c-sub"
+                  ></span>
+                </div>
+                <div class="fld wide">
+                  <label for="c-msg">Message *</label
+                  ><textarea id="c-msg" rows="5"></textarea
+                  ><span class="err" id="e-c-msg"></span>
+                </div>
+                <div class="fld wide">
+                  <label>Attachment (optional)</label
+                  ><label class="dz" for="c-file" tabindex="0"
+                    ><b id="c-fb">Click to add a file</b
+                    ><small>JPG, PNG, WEBP or PDF, up to 5 MB</small></label
+                  ><input
+                    type="file"
+                    id="c-file"
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    hidden
+                  />
+                  <div id="c-fl"></div>
+                  <span class="err" id="e-c-file"></span>
+                </div>
+              </div>
+              <button class="btn" type="submit" id="c-go">
+                Send Message (demo)
+              </button>
+            </form>
+            <div id="cok" class="cok" hidden>
+              <span class="okm">✓</span>
+              <h3>Thank you, <span id="ok-n"></span>!</h3>
+              <p>
+                This is a demonstration, so your message has <b>not</b> been
+                delivered or emailed. Once a backend or email service is
+                connected, this form will send your message to the RACHNA team.
+              </p>
+              <dl id="ok-d"></dl>
+              <button class="btn ghost" id="again" type="button">
+                Write another message
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <h2 class="rv">Looking for something specific?</h2>
+          <div class="qks">
+            <a class="qk rv" href="#/create"
+              ><b>Create Your Outfit</b><span aria-hidden="true">→</span></a
+            ><a class="qk rv" href="#/fabrics"
+              ><b>Explore Fabrics</b><span aria-hidden="true">→</span></a
+            ><a class="qk rv" href="#/tailor"
+              ><b>Find a Tailor</b><span aria-hidden="true">→</span></a
+            ><a class="qk rv" href="#/rewear"
+              ><b>Rewear &amp; Reuse</b><span aria-hidden="true">→</span></a
+            ><a class="qk rv" href="#/partner"
+              ><b>Become a Partner</b><span aria-hidden="true">→</span></a
+            ><a class="qk rv" href="#faq" data-help
+              ><b>FAQ &amp; Help Centre</b><span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="soft">
+        <div class="wrap narrow">
+          <h2 class="rv">Frequently asked questions</h2>
+          <div class="faq rv">
+            <details>
+              <summary>How does RACHNA work?</summary>
+              <p>
+                You share an inspiration, choose fabric (new, pre-loved or your
+                own), and connect with a tailor to create the outfit. RACHNA
+                also supports reuse, donation and delivery. Features are shown
+                here as a demonstration while the platform is being built.
+              </p>
+            </details>
+            <details>
+              <summary>Can I create an outfit using my own fabric?</summary>
+              <p>
+                Yes, that is part of the idea: you can describe fabric you
+                already have, or old garments you want to transform, when you
+                create an outfit request.
+              </p>
+            </details>
+            <details>
+              <summary>Can I find a tailor through RACHNA?</summary>
+              <p>
+                The Find a Tailor page shows how tailor discovery will work,
+                using sample profiles for now. Real tailors will appear as
+                partners join.
+              </p>
+            </details>
+            <details>
+              <summary>How can I become a RACHNA partner?</summary>
+              <p>
+                Visit the Become a Partner page to see the demo application for
+                tailors, fabric suppliers, reuse partners and delivery partners.
+              </p>
+            </details>
+            <details>
+              <summary>Can I donate or sell old clothes?</summary>
+              <p>
+                The Rewear &amp; Reuse page shows demonstration forms for
+                selling, donating and transforming clothes. Real collection and
+                listing services depend on launch locations and partners.
+              </p>
+            </details>
+          </div>
+          <p style="margin-top: 20px">
+            <a class="more" href="#faq" id="hc">Visit Help Centre →</a>
+          </p>
+        </div>
+      </section>
+      <section class="soc">
+        <div class="wrap">
+          <h2 class="rv">Follow the RACHNA journey.</h2>
+          <p class="rv">
+            Fashion stories, behind-the-scenes and inspiration. Social links are
+            placeholders for now.
+          </p>
+          <div class="socs rv" id="socs"></div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <div class="fin rv">
+            <h2>Every beautiful creation starts with a conversation.</h2>
+            <a class="btn light" href="#/create">Create Your Outfit</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="../assets/logo.jpg" alt="RACHNA logo" />
+            <p class="tl">Imagine it. Create it. Reimagine it.</p>
+            <div style="display: flex; gap: 16px">
+              <a href="#" data-toast="Add your Instagram link here">Instagram</a
+              ><a href="#" data-toast="Add your Pinterest link here"
+                >Pinterest</a
+              ><a href="#" data-toast="Add your Facebook link here">Facebook</a>
+            </div>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <a href="#/create">Create Outfit</a><a href="#/fabrics">Fabrics</a
+            ><a href="#/rewear">Rewear &amp; Reuse</a
+            ><a href="#/tailor">Find a Tailor</a
+            ><a href="#/delivery">Delivery</a
+            ><a href="#/bag">Wishlist &amp; Bag</a>
+          </div>
+          <div>
+            <h4>RACHNA</h4>
+            <a href="#/about">About Us</a><a href="#/contact">Contact Us</a
+            ><a href="#/faq">FAQ &amp; Help Centre</a
+            ><a href="#/partner">Become a Partner</a
+            ><a href="#/account">My Account</a>
+          </div>
+        </div>
+        <div class="copy">© 2026 RACHNA. All rights reserved.</div>
+      </div>
+    </footer>
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+      <div class="box">
+        <h3 id="mt">Welcome to RACHNA</h3>
+        <p style="margin: 0 0 12px">
+          Sign-in is a placeholder in this preview. No account is created.
+        </p>
+        <input type="email" placeholder="Email" aria-label="Email" /><input
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+        />
+        <div class="cta" style="margin-top: 12px">
+          <button class="btn" data-toast="Authentication is not connected yet">
+            Continue</button
+          ><button class="btn ghost" id="close">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script>
+      document.documentElement.classList.add("js");
+      var HEX = {
+        Ivory: "#EFE6D2",
+        Pink: "#E8A9B4",
+        "Sage Green": "#89977D",
+        Blue: "#5B7DA8",
+        Red: "#B5372F",
+        Yellow: "#E3B93C",
+        Black: "#2B2A27",
+        Multicolour:
+          "linear-gradient(135deg,#C99BA0,#E3B93C 35%,#5B7DA8 68%,#B5372F)",
+      };
+      var PRODUCTS = [
+        {
+          id: 1,
+          name: "Handloom Cotton",
+          type: "Cotton",
+          price: 180,
+          colors: ["Ivory", "Sage Green", "Blue"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 2,
+          look: "weave",
+          desc: "Breathable, softly textured handloom cotton that gets better with every wash. Ideal for kurtis, co-ords and everyday dresses.",
+        },
+        {
+          id: 2,
+          name: "Floral Printed Cotton",
+          type: "Printed",
+          price: 220,
+          colors: ["Pink", "Yellow", "Multicolour"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "floral",
+          desc: "Lightweight cotton with a hand-inspired floral print. Works well for summer dresses and skirts.",
+        },
+        {
+          id: 3,
+          name: "Soft Georgette",
+          type: "Georgette",
+          price: 260,
+          colors: ["Pink", "Ivory", "Red", "Black"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Fluid georgette with a gentle crinkle and beautiful drape, suited to dupattas, tops and flowy dresses.",
+        },
+        {
+          id: 4,
+          name: "Banarasi Silk",
+          type: "Silk",
+          price: 650,
+          colors: ["Red", "Sage Green", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "sheen",
+          desc: "Rich silk with a woven zari-style border, made for festive blouses, lehengas and statement pieces.",
+        },
+        {
+          id: 5,
+          name: "Linen Blend",
+          type: "Linen",
+          price: 350,
+          colors: ["Ivory", "Sage Green", "Black"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "weave",
+          desc: "A relaxed linen blend with natural texture and structure, great for co-ord sets and tailored suits.",
+        },
+        {
+          id: 6,
+          name: "Chiffon Fabric",
+          type: "Chiffon",
+          price: 190,
+          colors: ["Pink", "Blue", "Yellow"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Sheer, airy chiffon for layers, dupattas and floaty sleeves. Lining is recommended.",
+        },
+        {
+          id: 7,
+          name: "Crushed Velvet",
+          type: "Velvet",
+          price: 480,
+          colors: ["Red", "Black", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "velvet",
+          desc: "Plush velvet with a deep, light-catching pile, perfect for winter blouses, jackets and party wear.",
+        },
+        {
+          id: 8,
+          name: "Crystal Organza",
+          type: "Organza",
+          price: 300,
+          colors: ["Ivory", "Pink", "Yellow"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "organza",
+          desc: "Crisp, sheer organza with a subtle shimmer for sleeves, overlays and structured volume.",
+        },
+        {
+          id: 9,
+          name: "Block Print Cotton",
+          type: "Printed",
+          price: 240,
+          colors: ["Multicolour", "Blue"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "check",
+          desc: "Hand block-printed style cotton with a graphic repeat, a good match for kurtis and shirts.",
+        },
+        {
+          id: 10,
+          name: "Mulberry Silk",
+          type: "Silk",
+          price: 720,
+          colors: ["Yellow", "Pink", "Ivory"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "satin",
+          desc: "Smooth mulberry silk with a soft natural sheen. Elegant for blouses, gowns and occasion wear.",
+        },
+        {
+          id: 11,
+          name: "Linen Stripe",
+          type: "Linen",
+          price: 320,
+          colors: ["Blue", "Ivory"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "stripe",
+          desc: "Breezy striped linen with a crisp hand, suited to shirts, skirts and summer suits.",
+        },
+        {
+          id: 12,
+          name: "Printed Georgette",
+          type: "Printed",
+          price: 280,
+          colors: ["Multicolour", "Red", "Black"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 3,
+          look: "floral",
+          desc: "Georgette with a bold all-over print and fluid movement, ideal for dresses and dupattas.",
+        },
+      ];
+      var CATS = [
+        ["Cotton", "weave", "Sage Green"],
+        ["Silk", "sheen", "Red"],
+        ["Linen", "stripe", "Ivory"],
+        ["Georgette", "crinkle", "Pink"],
+        ["Chiffon", "crinkle", "Blue"],
+        ["Velvet", "velvet", "Black"],
+        ["Organza", "organza", "Yellow"],
+        ["Printed Fabrics", "floral", "Multicolour"],
+      ];
+      var ACC = [
+        {
+          n: "Lace & borders",
+          p: 90,
+          u: "per metre",
+          look: "lace",
+          c: "Ivory",
+        },
+        {
+          n: "Decorative buttons",
+          p: 60,
+          u: "per set of 12",
+          look: "buttons",
+          c: "Sage Green",
+        },
+        {
+          n: "Embroidery patches",
+          p: 120,
+          u: "per pack of 5",
+          look: "patches",
+          c: "Ivory",
+        },
+        { n: "Tassels", p: 80, u: "per pair", look: "tassels", c: "Red" },
+        {
+          n: "Beads & embellishments",
+          p: 150,
+          u: "per pack",
+          look: "beads",
+          c: "Blue",
+        },
+        {
+          n: "Decorative trims",
+          p: 70,
+          u: "per metre",
+          look: "trims",
+          c: "Black",
+        },
+      ];
+      var PRE = [
+        {
+          m: "Vintage cotton saree",
+          cond: "Very good",
+          qty: "5.5 m",
+          p: 420,
+          look: "floral",
+          c: "Pink",
+        },
+        {
+          m: "Silk dupatta",
+          cond: "Like new",
+          qty: "2.2 m",
+          p: 350,
+          look: "satin",
+          c: "Yellow",
+        },
+        {
+          m: "Handloom cotton lot",
+          cond: "Good",
+          qty: "3 m",
+          p: 210,
+          look: "weave",
+          c: "Sage Green",
+        },
+        {
+          m: "Cotton-linen fabric",
+          cond: "Good, one small mark",
+          qty: "4 m",
+          p: 260,
+          look: "stripe",
+          c: "Blue",
+        },
+      ];
+      var DEAL = [
+        {
+          n: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          spec: "Everyday cottons, georgette and chiffon",
+          r: "4.6",
+          look: "stripe",
+          c: "Sage Green",
+        },
+        {
+          n: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          spec: "Block and floral printed fabrics",
+          r: "4.8",
+          look: "check",
+          c: "Multicolour",
+        },
+        {
+          n: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          spec: "Banarasi, mulberry silk and velvet",
+          r: "4.7",
+          look: "sheen",
+          c: "Red",
+        },
+        {
+          n: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          spec: "Linen, organza and blends",
+          r: "4.5",
+          look: "weave",
+          c: "Ivory",
+        },
+      ];
+      /* ===== Swatch generator (stand-ins for real textile photography) ===== */
+      var D =
+        "radial-gradient(circle,rgba(255,255,255,.5) 0 5px,transparent 6px)";
+      var LOOK = {
+        weave: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 4px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px)",
+          ],
+          ["auto", "auto"],
+        ],
+        floral: [
+          [
+            D,
+            "radial-gradient(circle,rgba(0,0,0,.2) 0 7px,transparent 8px)",
+            "radial-gradient(circle,rgba(255,255,255,.35) 0 2px,transparent 3px)",
+          ],
+          ["38px 38px", "53px 53px", "17px 17px"],
+        ],
+        stripe: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 5px,transparent 5px 16px)",
+          ],
+          ["auto"],
+        ],
+        sheen: [
+          [
+            "linear-gradient(180deg,transparent 80%,#C9A24B 80% 85%,transparent 85% 89%,#C9A24B 89% 92%,transparent 92%)",
+            "linear-gradient(115deg,rgba(255,255,255,.4),transparent 35%,rgba(0,0,0,.18) 62%,rgba(255,255,255,.28))",
+          ],
+          ["auto", "auto"],
+        ],
+        satin: [
+          [
+            "linear-gradient(120deg,rgba(255,255,255,.45),transparent 30%,rgba(0,0,0,.15) 58%,rgba(255,255,255,.35) 80%,transparent)",
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px)",
+          ],
+          ["auto", "auto"],
+        ],
+        crinkle: [
+          [
+            "repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.28) 0 3px,transparent 3px 11px)",
+            "linear-gradient(160deg,rgba(255,255,255,.25),rgba(0,0,0,.08))",
+          ],
+          ["auto", "auto"],
+        ],
+        velvet: [
+          [
+            "radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.32),transparent 55%)",
+            "radial-gradient(ellipse at 85% 90%,rgba(0,0,0,.4),transparent 60%)",
+          ],
+          ["auto", "auto"],
+        ],
+        organza: [
+          [
+            "repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 7px)",
+            "repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 1px,transparent 1px 7px)",
+          ],
+          ["auto", "auto"],
+        ],
+        check: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.3) 0 8px,transparent 8px 24px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 8px,transparent 8px 24px)",
+          ],
+          ["auto", "auto"],
+        ],
+        lace: [
+          [
+            "radial-gradient(circle at 50% 0,transparent 0 9px,rgba(255,255,255,.9) 10px 12px,transparent 13px)",
+          ],
+          ["28px 18px"],
+        ],
+        buttons: [
+          [
+            "radial-gradient(circle,#C9A24B 0 7px,#8a6b25 8px 9px,transparent 10px)",
+          ],
+          ["38px 38px"],
+        ],
+        patches: [
+          [
+            "conic-gradient(from 45deg,#C99BA0 0 25%,#89977D 0 50%,#BD806A 0 75%,#E5D8C6 0)",
+          ],
+          ["46px 46px"],
+        ],
+        tassels: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 2px,transparent 2px 7px)",
+            "linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25))",
+          ],
+          ["auto", "auto"],
+        ],
+        beads: [
+          [
+            "radial-gradient(circle at 35% 35%,#fff 0 2px,#C99BA0 3px 8px,transparent 9px)",
+          ],
+          ["24px 24px"],
+        ],
+        trims: [
+          [
+            "repeating-linear-gradient(90deg,#C9A24B 0 4px,transparent 4px 12px)",
+            "linear-gradient(180deg,transparent 35%,#C9A24B 35% 42%,transparent 42% 58%,#C9A24B 58% 65%,transparent 65%)",
+          ],
+          ["auto", "auto"],
+        ],
+      };
+      function bs(c) {
+        var h = HEX[c] || HEX.Ivory;
+        return h.indexOf("linear") === 0
+          ? h
+          : "linear-gradient(" + h + "," + h + ")";
+      }
+      function sw(look, c) {
+        return "background-image:" + bs(c);
+      } /* flat colour only: no textile imagery outside the homepage */
+      function dot(c) {
+        return (
+          '<i title="' +
+          c +
+          '" style="background:' +
+          (HEX[c].indexOf("linear") === 0 ? HEX[c] : HEX[c]) +
+          '"></i>'
+        );
+      }
+      document.querySelectorAll("[data-look]").forEach(function (e) {
+        e.setAttribute("style", sw(e.dataset.look, e.dataset.color));
+      });
+
+      /* ===== Easy-to-replace settings ===== */
+      var HELP_URL =
+        "#/faq"; /* add your Help Centre page URL here when it exists */
+      var SOCIAL = [
+        {
+          n: "Instagram",
+          url: "",
+          ic: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><circle cx="17" cy="7" r=".6"/>',
+        },
+        { n: "Pinterest", url: "", g: "P" },
+        { n: "Facebook", url: "", g: "f" },
+        {
+          n: "YouTube",
+          url: "",
+          ic: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.500v5l4.500-2.500z"/>',
+        },
+        { n: "LinkedIn", url: "", g: "in" },
+      ];
+      $("socs").innerHTML = SOCIAL.map(function (s) {
+        var inner = s.ic
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + s.ic + "</svg>"
+          : s.g;
+        return (
+          '<a class="sl" href="' +
+          (s.url || "#") +
+          '"' +
+          (s.url
+            ? ""
+            : ' data-toast="Add the ' + s.n + ' link in the SOCIAL list"') +
+          ' aria-label="' +
+          s.n +
+          '"><i>' +
+          inner +
+          "</i>" +
+          s.n +
+          "</a>"
+        );
+      }).join("");
+      function help(e) {
+        if (HELP_URL) return;
+        e.preventDefault();
+        var f = document.getElementById("faq");
+        f.scrollIntoView({ behavior: "smooth" });
+        toast(
+          "A full Help Centre page is not available yet. These FAQs are a preview.",
+        );
+      }
+      document.getElementById("hc").addEventListener("click", function (e) {
+        if (HELP_URL) {
+          this.href = HELP_URL;
+          return;
+        }
+        e.preventDefault();
+        toast(
+          "The Help Centre page is not available yet. These FAQs are a preview.",
+        );
+      });
+      document.querySelectorAll("[data-help]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          if (HELP_URL) {
+            a.href = HELP_URL;
+            return;
+          }
+          e.preventDefault();
+          document.getElementById("faq").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      document.querySelectorAll(".faq details").forEach(function (d) {
+        d.addEventListener("toggle", function () {
+          if (d.open)
+            document.querySelectorAll(".faq details").forEach(function (o) {
+              if (o !== d) o.open = false;
+            });
+        });
+      });
+      /* ===== Form ===== */
+      function err(i, m) {
+        $("e-" + i).textContent = m || "";
+      }
+      function v(i) {
+        return $(i).value.trim();
+      }
+      var file = null,
+        FT = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+      function paintF() {
+        $("c-fl").innerHTML = file
+          ? '<div class="fl"><span>' +
+            file.name.replace(/[<>&"]/g, "") +
+            '</span><button type="button" id="c-rm" aria-label="Remove attachment">✕</button></div>'
+          : "";
+        $("c-fb").textContent = file ? "Replace file" : "Click to add a file";
+        var r = $("c-rm");
+        if (r)
+          r.onclick = function () {
+            file = null;
+            paintF();
+          };
+      }
+      $("c-file").onchange = function (e) {
+        var f = e.target.files[0];
+        e.target.value = "";
+        if (!f) return;
+        if (FT.indexOf(f.type) < 0) {
+          err("c-file", "Only JPG, PNG, WEBP or PDF files are supported.");
+          return;
+        }
+        if (f.size > 5242880) {
+          err("c-file", "File must be under 5 MB.");
+          return;
+        }
+        err("c-file");
+        file = f;
+        paintF();
+      };
+      document
+        .querySelector("label.dz")
+        .addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            $("c-file").click();
+          }
+        });
+      $("cf").onsubmit = function (e) {
+        e.preventDefault();
+        var first = null,
+          em = v("c-email"),
+          ph = v("c-phone").replace(/[\s-]/g, "");
+        [
+          [
+            "c-name",
+            v("c-name").length < 2 ? "Please enter your full name." : "",
+          ],
+          [
+            "c-email",
+            !em
+              ? "Please enter your email address."
+              : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)
+                ? ""
+                : "Enter a valid email address.",
+          ],
+          [
+            "c-phone",
+            ph && !/^(\+91|91|0)?[6-9]\d{9}$/.test(ph)
+              ? "Enter a valid 10-digit mobile number or leave this blank."
+              : "",
+          ],
+          ["c-role", v("c-role") ? "" : "Please tell us who you are."],
+          ["c-type", v("c-type") ? "" : "Please choose an enquiry type."],
+          ["c-sub", v("c-sub").length < 3 ? "Please add a subject." : ""],
+          [
+            "c-msg",
+            v("c-msg").length < 10
+              ? "Please write a message of at least 10 characters."
+              : "",
+          ],
+        ].forEach(function (r) {
+          err(r[0], r[1]);
+          if (r[1] && !first) first = r[0];
+        });
+        if (first) {
+          $(first).focus();
+          return;
+        }
+        var b = $("c-go");
+        b.disabled = true;
+        b.textContent = "Preparing demo…";
+        setTimeout(function () {
+          $("ok-n").textContent = v("c-name").split(" ")[0];
+          var d = $("ok-d");
+          d.innerHTML = "";
+          [
+            ["Enquiry", v("c-type")],
+            ["Subject", v("c-sub")],
+            ["From", v("c-role")],
+            ["Attachment", file ? file.name : "None"],
+          ].forEach(function (x) {
+            var a = document.createElement("dt"),
+              c = document.createElement("dd");
+            a.textContent = x[0];
+            c.textContent = x[1];
+            d.appendChild(a);
+            d.appendChild(c);
+          });
+          $("cf").hidden = true;
+          $("cok").hidden = false;
+          b.disabled = false;
+          b.textContent = "Send Message (demo)";
+          $("cok").scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 1100);
+      };
+      $("again").onclick = function () {
+        $("cf").reset();
+        file = null;
+        paintF();
+        $("cok").hidden = true;
+        $("cf").hidden = false;
+        $("c-name").focus();
+      };
+      (function () {
+        var els = document.querySelectorAll(".rv");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (e) {
+            e.classList.add("in");
+          });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (en) {
+            en.forEach(function (x) {
+              if (x.isIntersecting) {
+                x.target.classList.add("in");
+                io.unobserve(x.target);
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        els.forEach(function (e, i) {
+          e.style.transitionDelay = (i % 4) * 70 + "ms";
+          io.observe(e);
+        });
+      })();
+    </script>
+    <script id="inj">
+      (function () {
+        var W = "#/wishlist";
+        function g(i) {
+          return document.getElementById(i);
+        }
+        var s = g("sbtn"),
+          w = g("wbtn"),
+          c = g("cbtn");
+        if (s && !s.onclick)
+          s.onclick = function () {
+            toast("Search is coming soon");
+          };
+        if (w && !w.onclick)
+          w.onclick = function () {
+            location.href = W + "#v-wishlist";
+          };
+        if (c && !c.onclick)
+          c.onclick = function () {
+            location.href = W + "#v-bag";
+          };
+        try {
+          var st = JSON.parse(localStorage.getItem("rachna-wishlist-bag-v1"));
+          if (st && st.wl) {
+            [
+              [w, st.wl.length],
+              [
+                c,
+                (st.bag || []).reduce(function (a, b) {
+                  return a + (+b.qty || 0);
+                }, 0),
+              ],
+            ].forEach(function (p) {
+              if (p[0] && p[1] && !p[0].querySelector(".bdg")) {
+                var e = document.createElement("span");
+                e.className = "bdg";
+                e.textContent = p[1];
+                p[0].appendChild(e);
+              }
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      var __PG = "contact";
+    </script>
+    <script src="../assets/bridge.js"></script>
+  </body>
+</html>

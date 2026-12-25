@@ -1,0 +1,3134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My Account – RACHNA</title>
+    <meta
+      name="claude:search"
+      content="My Account customer dashboard for RACHNA, an Indian fashion platform: overview, profile, orders, saved designs, wardrobe, wishlist, listings, donations, delivery tracking, reviews and settings, all using clearly labelled sample demonstration data."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      .dash {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 28px;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 28px 24px 64px;
+      }
+      .side {
+        position: sticky;
+        top: 88px;
+        align-self: start;
+        max-height: calc(100vh - 108px);
+        overflow: auto;
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 24px;
+        padding: 18px;
+      }
+      .sprof {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 4px 4px 16px;
+        border-bottom: 1px solid var(--beige);
+        margin-bottom: 10px;
+      }
+      .sprof b {
+        display: block;
+      }
+      .sprof small {
+        opacity: 0.75;
+      }
+      .av {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--rose);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        font:
+          600 1.1rem "Cormorant Garamond",
+          serif;
+        overflow: hidden;
+        flex: none;
+      }
+      .av img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .sn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        background: none;
+        border: 0;
+        border-radius: 14px;
+        padding: 11px 12px;
+        font: 500 0.95rem "DM Sans";
+        color: var(--ink);
+        cursor: pointer;
+        text-align: left;
+      }
+      .sn svg,
+      .ib svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .sn:hover {
+        background: var(--beige);
+      }
+      .sn.on {
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      .explore {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--beige);
+        display: grid;
+        gap: 4px;
+      }
+      .explore small {
+        opacity: 0.7;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.7rem;
+      }
+      .explore a {
+        padding: 5px 4px;
+        font-size: 0.9rem;
+      }
+      .explore a:hover {
+        color: var(--terra);
+      }
+      .dhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .dtag {
+        background: var(--beige);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        padding: 5px 12px;
+      }
+      .mbtn {
+        display: none;
+      }
+      .hr {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin-left: auto;
+      }
+      .ib {
+        position: relative;
+        min-width: 40px;
+        min-height: 40px;
+        place-items: center;
+      }
+      .bdg {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .dd {
+        position: relative;
+      }
+      .avb {
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      .menu {
+        position: absolute;
+        right: 0;
+        top: 48px;
+        width: 250px;
+        background: #fff;
+        border: 1px solid var(--beige);
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 12px 30px rgba(48, 47, 43, 0.15);
+        z-index: 25;
+        display: grid;
+        gap: 6px;
+        font-size: 0.88rem;
+      }
+      .menu p {
+        margin: 0;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--beige);
+      }
+      .menu button:not(.chip) {
+        background: none;
+        border: 0;
+        text-align: left;
+        padding: 9px 8px;
+        border-radius: 10px;
+        cursor: pointer;
+        font: inherit;
+        color: var(--ink);
+      }
+      .menu button:not(.chip):hover {
+        background: var(--beige);
+      }
+      .chip {
+        background: var(--beige);
+        border: 0;
+        border-radius: 999px;
+        padding: 7px 14px;
+        cursor: pointer;
+        font: 500 0.85rem "DM Sans";
+        color: var(--ink);
+      }
+      .chip.on {
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      #panel:focus {
+        outline: none;
+      }
+      .pt h1 {
+        font-size: clamp(2rem, 4.4vw, 3rem);
+      }
+      .pt p {
+        margin: 6px 0 22px;
+      }
+      .card {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 22px;
+        padding: 20px;
+      }
+      .card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+      .sum {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .sum .card {
+        padding: 16px;
+      }
+      .sum b {
+        display: block;
+        font:
+          500 2.4rem "Cormorant Garamond",
+          serif;
+        color: var(--forest);
+        line-height: 1;
+      }
+      .sum span {
+        font-size: 0.88rem;
+      }
+      .sum small {
+        display: block;
+        opacity: 0.65;
+        font-size: 0.72rem;
+        margin-top: 4px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .qa {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .qa a {
+        background: var(--forest);
+        color: var(--ivory);
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: background 0.2s;
+      }
+      .qa a:hover {
+        background: var(--terra);
+      }
+      .list {
+        display: grid;
+        gap: 12px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 64px 1fr auto;
+        gap: 14px;
+        align-items: center;
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 18px;
+        padding: 12px;
+      }
+      .row .im {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+      }
+      .row b {
+        display: block;
+      }
+      .row small {
+        opacity: 0.8;
+        display: block;
+      }
+      .row .ac {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .stt {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: var(--beige);
+      }
+      .stt.ok {
+        background: var(--sage);
+        color: var(--ink);
+      }
+      .stt.mid {
+        background: var(--rose);
+      }
+      .stt.bad {
+        background: #e8c9c2;
+      }
+      .btn.sm {
+        padding: 7px 14px;
+        font-size: 0.8rem;
+      }
+      .btn.dng {
+        border-color: #a4402f;
+        color: #a4402f;
+        background: transparent;
+      }
+      .btn.dng:hover {
+        background: #a4402f;
+        color: #fff;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .gc {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .gc .im {
+        aspect-ratio: 4/3;
+      }
+      .gc .gb {
+        padding: 14px;
+        display: grid;
+        gap: 4px;
+        flex: 1;
+      }
+      .gc .gb b {
+        font:
+          500 1.3rem "Cormorant Garamond",
+          serif;
+      }
+      .gc small {
+        opacity: 0.8;
+      }
+      .gc .ac {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .empty {
+        background: var(--beige);
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+      }
+      form,
+      .fm {
+        display: grid;
+        gap: 14px;
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+      }
+      .fld {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .fld label {
+        font-weight: 600;
+        font-size: 0.88rem;
+      }
+      .fld input,
+      .fld select,
+      .fld textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid var(--beige);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+      }
+      .fld input:disabled,
+      .fld select:disabled,
+      .fld textarea:disabled {
+        background: var(--beige);
+        opacity: 0.85;
+      }
+      .fld input:focus,
+      .fld select:focus,
+      .fld textarea:focus {
+        outline: 2px solid var(--sage);
+      }
+      .err {
+        color: #a4402f;
+        font-size: 0.85rem;
+      }
+      .err:empty {
+        display: none;
+      }
+      .pav {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .pav .av {
+        width: 84px;
+        height: 84px;
+        font-size: 1.8rem;
+      }
+      .sw {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--beige);
+      }
+      .sw:last-child {
+        border: 0;
+      }
+      .sw input {
+        width: 44px;
+        height: 26px;
+        accent-color: var(--forest);
+      }
+      .prog {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        margin-top: 8px;
+      }
+      .prog i {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--beige);
+      }
+      .prog i.f {
+        background: var(--forest);
+      }
+      .tl {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+      }
+      .tl li {
+        position: relative;
+        padding: 0 0 16px 38px;
+        font-size: 0.9rem;
+      }
+      .tl li::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 24px;
+        bottom: -2px;
+        border-left: 2px dashed var(--sage);
+      }
+      .tl li:last-child::before {
+        display: none;
+      }
+      .tl .p {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid var(--sage);
+        background: var(--ivory);
+        display: grid;
+        place-items: center;
+        font-size: 0.7rem;
+      }
+      .tl li.done .p {
+        background: var(--forest);
+        border-color: var(--forest);
+        color: var(--ivory);
+      }
+      .tl li.now .p {
+        border-color: var(--terra);
+        box-shadow: 0 0 0 4px rgba(189, 128, 106, 0.25);
+      }
+      .tl li.up {
+        opacity: 0.55;
+      }
+      .dz {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        text-align: center;
+        border: 2px dashed var(--sage);
+        border-radius: 16px;
+        padding: 18px 12px;
+        cursor: pointer;
+        color: var(--forest);
+        background: var(--ivory);
+      }
+      .dz small {
+        color: var(--ink);
+        opacity: 0.75;
+      }
+      .prev {
+        width: 100%;
+        max-height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .box.wide {
+        max-width: 560px;
+        max-height: 92vh;
+        overflow: auto;
+      }
+      .box h3 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+      .box .cta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .box dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 14px;
+        font-size: 0.92rem;
+      }
+      .box dt {
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .box dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .bnav {
+        display: none;
+      }
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: rgba(48, 47, 43, 0.5);
+        z-index: 35;
+      }
+      @media (max-width: 900px) {
+        .dash {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 16px 16px 96px;
+        }
+        .mbtn {
+          display: grid;
+        }
+        .side {
+          position: fixed;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          max-height: none;
+          width: 290px;
+          max-width: 86vw;
+          border-radius: 0 24px 24px 0;
+          z-index: 40;
+          transform: translateX(-105%);
+          transition: transform 0.25s;
+          background: var(--ivory);
+        }
+        .side.open {
+          transform: none;
+        }
+        .bnav {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 30;
+          background: rgba(245, 240, 231, 0.97);
+          border-top: 1px solid var(--beige);
+          padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+        }
+        .bnav button {
+          background: none;
+          border: 0;
+          display: grid;
+          justify-items: center;
+          gap: 2px;
+          font: 500 0.68rem "DM Sans";
+          color: var(--ink);
+          padding: 6px 2px;
+          cursor: pointer;
+          min-height: 48px;
+        }
+        .bnav svg {
+          width: 22px;
+          height: 22px;
+          stroke: currentColor;
+          fill: none;
+          stroke-width: 1.7;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        .bnav button.on {
+          color: var(--terra);
+        }
+        .sum {
+          grid-template-columns: 1fr 1fr;
+        }
+        .two {
+          grid-template-columns: 1fr;
+        }
+        .dtag {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .side {
+          transition: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .nav {
+          gap: 8px;
+          height: 64px;
+        }
+        .nav img {
+          height: 44px;
+        }
+        .icons {
+          gap: 4px;
+          margin-left: auto;
+        }
+        .links {
+          top: 64px;
+          max-height: calc(100vh - 64px);
+          overflow: auto;
+          padding: 8px 18px 16px;
+          gap: 0;
+        }
+        .links a {
+          padding: 13px 0;
+          font-size: 1.05rem;
+          border-bottom: 1px solid var(--beige);
+        }
+        .icons .btn {
+          padding: 8px 12px;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        .icons .ib {
+          min-width: 40px;
+        }
+        .dash {
+          padding: 12px 12px 96px;
+        }
+        .card {
+          padding: 16px;
+        }
+        .sum {
+          gap: 10px;
+        }
+        .sum b {
+          font-size: 2rem;
+        }
+        .row {
+          grid-template-columns: 52px 1fr;
+        }
+        .row .im {
+          width: 52px;
+          height: 52px;
+        }
+        .row .ac {
+          grid-column: 1/-1;
+          justify-content: flex-start;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .gc .gb {
+          padding: 10px;
+        }
+        .gc .gb b {
+          font-size: 1.1rem;
+        }
+        .fgrid {
+          grid-template-columns: 1fr;
+        }
+        .fld input,
+        .fld select,
+        .fld textarea {
+          font-size: 16px;
+          padding: 13px 14px;
+        }
+        .menu {
+          position: fixed;
+          left: 12px;
+          right: 12px;
+          top: 128px;
+          width: auto;
+        }
+        .qa a {
+          flex: 1 1 45%;
+          text-align: center;
+        }
+        .box {
+          padding: 20px 16px;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .toast {
+          bottom: 84px;
+          width: max-content;
+          max-width: 90vw;
+          text-align: center;
+        }
+      }
+      @media (max-width: 340px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <style id="nopic">
+      .icons .hide.keep {
+        display: grid;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      @media (max-width: 960px) {
+        .icons .hide.s {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .icons .hide.w {
+          display: none;
+        }
+      }
+      .foot a {
+        display: block;
+      }
+      .ib {
+        position: relative;
+      }
+      .bdg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .row .im,
+      .prev {
+        display: none;
+      }
+      .row {
+        grid-template-columns: 1fr auto;
+      }
+      .gc .im {
+        aspect-ratio: auto !important;
+        height: 60px;
+      }
+      @media (max-width: 560px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/bridge.css" />
+    <style id="no-pictures">
+      div.im {
+        display: none;
+      }
+      .row {
+        grid-template-columns: 1fr auto !important;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav">
+        <a href="#/home"><img src="../assets/logo.jpg" alt="RACHNA logo" /></a>
+        <div class="links" id="links">
+          <a href="#/home">Home</a><a href="#/create">Create Outfit</a
+          ><a href="#/fabrics">Fabrics</a
+          ><a href="#/rewear">Rewear &amp; Reuse</a
+          ><a href="#/tailor">Find a Tailor</a>
+        </div>
+        <div class="icons">
+          <button class="ib hide s" id="sbtn" aria-label="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <button class="ib hide w keep" id="wbtn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"
+              />
+            </svg>
+          </button>
+          <button class="ib hide keep" id="cbtn" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+          <button class="btn" id="login">Login / Sign Up</button>
+          <button
+            class="ib burger"
+            id="burger"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="dash" id="top">
+      <aside class="side" id="side" aria-label="Account navigation">
+        <div class="sprof">
+          <span class="av" id="sav">SC</span>
+          <div>
+            <b id="sname">Sample Customer</b
+            ><small>Demonstration account</small>
+          </div>
+        </div>
+        <div id="snav" role="navigation" aria-label="Dashboard sections"></div>
+        <div class="explore">
+          <small>Explore RACHNA</small><a href="#/home">Home</a
+          ><a href="#/fabrics">Fabrics</a
+          ><a href="#/rewear">Rewear &amp; Reuse</a
+          ><a href="#/tailor">Find a Tailor</a><a href="#/delivery">Delivery</a>
+        </div>
+      </aside>
+      <div class="scrim" id="scrim" hidden></div>
+      <div class="main">
+        <header class="dhead">
+          <button
+            class="ib mbtn"
+            id="mbtn"
+            aria-label="Open account menu"
+            aria-controls="side"
+          ></button
+          ><span class="dtag">Demonstration account · sample data</span>
+          <div class="hr">
+            <div class="dd">
+              <button
+                class="ib"
+                id="bell"
+                aria-label="Notifications"
+                aria-haspopup="true"
+              >
+                <span class="bdg" id="nb">3</span>
+              </button>
+              <div class="menu" id="nm" hidden>
+                <b>Notifications (sample)</b>
+                <p>Your sample order moved to stitching.</p>
+                <p>A saved fabric is back in stock (sample).</p>
+                <p>New tailor reply on your request (sample).</p>
+                <button class="chip" id="mark" type="button">
+                  Mark all read
+                </button>
+              </div>
+            </div>
+            <div class="dd">
+              <button
+                class="avb"
+                id="acct"
+                aria-label="Account menu"
+                aria-haspopup="true"
+              >
+                <span class="av" id="hav">SC</span>
+              </button>
+              <div class="menu" id="am" hidden>
+                <button data-tab="profile">My Profile</button
+                ><button data-tab="settings">Settings</button
+                ><button data-tab="logout">Logout</button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <div id="panel" tabindex="-1"></div>
+      </div>
+    </div>
+    <div
+      class="bnav"
+      id="bnav"
+      role="navigation"
+      aria-label="Quick navigation"
+    ></div>
+    <div
+      class="modal"
+      id="dm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dt"
+    >
+      <div class="box wide" id="db"></div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="../assets/logo.jpg" alt="RACHNA logo" />
+            <p class="tl">Imagine it. Create it. Reimagine it.</p>
+            <div style="display: flex; gap: 16px">
+              <a href="#" data-toast="Add your Instagram link here">Instagram</a
+              ><a href="#" data-toast="Add your Pinterest link here"
+                >Pinterest</a
+              ><a href="#" data-toast="Add your Facebook link here">Facebook</a>
+            </div>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <a href="#/create">Create Outfit</a><a href="#/fabrics">Fabrics</a
+            ><a href="#/rewear">Rewear &amp; Reuse</a
+            ><a href="#/tailor">Find a Tailor</a
+            ><a href="#/delivery">Delivery</a
+            ><a href="#/bag">Wishlist &amp; Bag</a>
+          </div>
+          <div>
+            <h4>RACHNA</h4>
+            <a href="#/about">About Us</a><a href="#/contact">Contact Us</a
+            ><a href="#/faq">FAQ &amp; Help Centre</a
+            ><a href="#/partner">Become a Partner</a
+            ><a href="#/account">My Account</a>
+          </div>
+        </div>
+        <div class="copy">© 2026 RACHNA. All rights reserved.</div>
+      </div>
+    </footer>
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+      <div class="box">
+        <h3 id="mt">Welcome to RACHNA</h3>
+        <p style="margin: 0 0 12px">
+          Sign-in is a placeholder in this preview. No account is created.
+        </p>
+        <input type="email" placeholder="Email" aria-label="Email" /><input
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+        />
+        <div class="cta" style="margin-top: 12px">
+          <button class="btn" data-toast="Authentication is not connected yet">
+            Continue</button
+          ><button class="btn ghost" id="close">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script>
+      var OK = ["image/jpeg", "image/png", "image/webp"];
+      var L = {
+        H: "#/home",
+        C: "#/create",
+        M: "#/fabrics",
+        R: "#/rewear",
+        T: "#/tailor",
+        D: "#/delivery",
+      };
+      /* ===== Demonstration data (fictional, replace with backend data) ===== */
+      var DATA = {
+        profile: {
+          name: "Sample Customer",
+          email: "sample.customer@example.com",
+          phone: "9000000000",
+          dob: "",
+          city: "Pune",
+          height: "",
+          bust: "",
+          waist: "",
+          hips: "",
+          addrs: [
+            "Sample address 1, Example Street, Pune 411001",
+            "Sample address 2, Demo Colony, Nagpur 440001",
+          ],
+        },
+        orders: [
+          {
+            id: "RCH-DEMO-2001",
+            n: "Custom Banarasi blouse",
+            d: "12 Nov 2026",
+            s: "Meera Joshi Tailors (sample)",
+            a: 2800,
+            st: "Stitching",
+            ty: "Custom Outfit",
+            look: "sheen",
+            c: "Red",
+          },
+          {
+            id: "RCH-DEMO-2002",
+            n: "Handloom cotton, 3 m",
+            d: "08 Nov 2026",
+            s: "Shree Textiles (sample)",
+            a: 540,
+            st: "Shipped",
+            ty: "Fabric",
+            look: "weave",
+            c: "Sage Green",
+          },
+          {
+            id: "RCH-DEMO-2003",
+            n: "Lace border, 2 m",
+            d: "30 Oct 2026",
+            s: "Sample accessories shop",
+            a: 180,
+            st: "Delivered",
+            ty: "Accessory",
+            look: "lace",
+            c: "Ivory",
+          },
+          {
+            id: "RCH-DEMO-2004",
+            n: "Linen co-ord set",
+            d: "18 Oct 2026",
+            s: "Studio Neel (sample)",
+            a: 3400,
+            st: "Delivered",
+            ty: "Custom Outfit",
+            look: "check",
+            c: "Blue",
+          },
+          {
+            id: "RCH-DEMO-2005",
+            n: "Printed georgette, 4 m",
+            d: "02 Oct 2026",
+            s: "Rangrez Prints (sample)",
+            a: 1120,
+            st: "Cancelled",
+            ty: "Fabric",
+            look: "floral",
+            c: "Multicolour",
+          },
+          {
+            id: "RCH-DEMO-2006",
+            n: "Decorative buttons, 2 sets",
+            d: "25 Sep 2026",
+            s: "Sample accessories shop",
+            a: 120,
+            st: "Delivered",
+            ty: "Accessory",
+            look: "buttons",
+            c: "Sage Green",
+          },
+        ],
+        designs: [
+          {
+            id: 1,
+            t: "Corset blouse with peacock brocade",
+            cat: "Saree blouse",
+            col: "Magenta and gold",
+            note: "Sweetheart neckline, structured fit.",
+            look: "sheen",
+            c: "Pink",
+          },
+          {
+            id: 2,
+            t: "Asymmetric kurti with border panel",
+            cat: "Kurti",
+            col: "Olive green and purple",
+            note: "Sleeveless, mandarin collar.",
+            look: "check",
+            c: "Sage Green",
+          },
+          {
+            id: 3,
+            t: "Pastel co-ord set",
+            cat: "Co-ord set",
+            col: "Ivory and rose",
+            note: "Relaxed linen, wide-leg trousers.",
+            look: "weave",
+            c: "Ivory",
+          },
+          {
+            id: 4,
+            t: "Festive organza dress",
+            cat: "Dress",
+            col: "Dusty rose",
+            note: "Puff sleeves, flared skirt.",
+            look: "organza",
+            c: "Pink",
+          },
+        ],
+        wardrobe: [
+          {
+            id: 1,
+            n: "Green silk saree",
+            cat: "Saree",
+            cond: "Gently Used",
+            mat: "Silk",
+            date: "10 Aug 2026",
+            look: "sheen",
+            c: "Sage Green",
+          },
+          {
+            id: 2,
+            n: "Floral cotton kurti",
+            cat: "Kurti",
+            cond: "Like New",
+            mat: "Cotton",
+            date: "22 Aug 2026",
+            look: "floral",
+            c: "Pink",
+          },
+          {
+            id: 3,
+            n: "Denim jeans",
+            cat: "Jeans",
+            cond: "Gently Used",
+            mat: "Denim",
+            date: "05 Sep 2026",
+            look: "check",
+            c: "Blue",
+          },
+          {
+            id: 4,
+            n: "Chiffon dupatta",
+            cat: "Dupatta",
+            cond: "Like New",
+            mat: "Chiffon",
+            date: "14 Sep 2026",
+            look: "crinkle",
+            c: "Yellow",
+          },
+        ],
+        wl: {
+          Fabrics: [
+            {
+              id: 1,
+              n: "Banarasi Silk",
+              s: "₹650/metre",
+              look: "sheen",
+              c: "Red",
+            },
+            {
+              id: 2,
+              n: "Linen Blend",
+              s: "₹350/metre",
+              look: "weave",
+              c: "Ivory",
+            },
+          ],
+          Accessories: [
+            {
+              id: 3,
+              n: "Decorative trims",
+              s: "₹70 per metre",
+              look: "trims",
+              c: "Black",
+            },
+            {
+              id: 4,
+              n: "Tassels",
+              s: "₹80 per pair",
+              look: "tassels",
+              c: "Red",
+            },
+          ],
+          Tailors: [
+            {
+              id: 5,
+              n: "Priyanka Bridal Studio (sample)",
+              s: "Jaipur · from ₹3,500",
+              look: "satin",
+              c: "Pink",
+            },
+          ],
+          "Pre-loved": [
+            {
+              id: 6,
+              n: "Handloom Cotton Saree",
+              s: "₹650 · Pune",
+              look: "weave",
+              c: "Sage Green",
+            },
+            {
+              id: 7,
+              n: "Denim Patchwork Skirt",
+              s: "₹700 · Kolkata",
+              look: "check",
+              c: "Blue",
+            },
+          ],
+        },
+        listings: [
+          {
+            id: 1,
+            n: "Embroidered cotton kurti",
+            p: 480,
+            cond: "Like New",
+            st: "Active",
+            look: "floral",
+            c: "Pink",
+          },
+          {
+            id: 2,
+            n: "Silk blend dupatta",
+            p: 350,
+            cond: "Gently Used",
+            st: "Under review",
+            look: "satin",
+            c: "Yellow",
+          },
+          {
+            id: 3,
+            n: "Velvet skirt",
+            p: 400,
+            cond: "Needs Repair",
+            st: "Sold",
+            look: "velvet",
+            c: "Black",
+          },
+        ],
+        donations: [
+          {
+            id: "DON-DEMO-01",
+            item: "5 cotton kurtis",
+            st: 1,
+            date: "15 Nov 2026",
+          },
+          { id: "DON-DEMO-02", item: "2 sarees", st: 2, date: "09 Nov 2026" },
+          {
+            id: "DON-DEMO-03",
+            item: "Winter shawls (3)",
+            st: 3,
+            date: "28 Oct 2026",
+          },
+          {
+            id: "DON-DEMO-04",
+            item: "4 school-wear shirts",
+            st: 0,
+            date: "16 Nov 2026",
+          },
+        ],
+        deliveries: [
+          {
+            id: "RCH-DEMO-1042",
+            item: "Handloom cotton, 3 m",
+            from: "Surat (sample supplier)",
+            to: "Pune (sample address)",
+            stage: 3,
+          },
+          {
+            id: "RCH-DEMO-1077",
+            item: "Stitched blouse",
+            from: "Pune (sample tailor)",
+            to: "Pune (sample address)",
+            stage: 1,
+          },
+        ],
+        reviews: [
+          {
+            who: "Meera Joshi Tailors (sample)",
+            r: 5,
+            t: "Sample review: neat finishing and clear updates.",
+          },
+          {
+            who: "Shree Textiles (sample)",
+            r: 4,
+            t: "Sample review: fabric matched the photos.",
+          },
+        ],
+        notif: { orders: true, delivery: true, offers: false, reviews: true },
+        priv: { showProfile: true, shareWardrobe: false, personal: true },
+      };
+      var STAGES = [
+          "Request received",
+          "Pickup assigned",
+          "Item collected",
+          "In transit",
+          "Delivered",
+        ],
+        DST = [
+          "Submitted",
+          "Awaiting review",
+          "Collection scheduled",
+          "Completed",
+        ];
+      var TABS = [
+        [
+          "overview",
+          "Overview",
+          '<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
+        ],
+        [
+          "profile",
+          "My Profile",
+          '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+        ],
+        [
+          "orders",
+          "My Orders",
+          '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/>',
+        ],
+        ["designs", "Saved Designs", '<path d="M6 3h12v18l-6-4-6 4z"/>'],
+        [
+          "wardrobe",
+          "My Wardrobe",
+          '<path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4c-1 2-5 2-8 0z"/>',
+        ],
+        [
+          "wishlist",
+          "Wishlist",
+          '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/>',
+        ],
+        [
+          "listings",
+          "My Listings",
+          '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.500" cy="7.500" r="1.500"/>',
+        ],
+        [
+          "donations",
+          "My Donations",
+          '<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8c-3 0-5-1-5-3s3-2 5 3c2-5 5-5 5-3s-2 3-5 3"/>',
+        ],
+        [
+          "delivery",
+          "Delivery Tracking",
+          '<path d="M2 6h11v10H2zM13 9h5l3 3v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+        ],
+        [
+          "reviews",
+          "My Reviews",
+          '<path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/>',
+        ],
+        [
+          "settings",
+          "Settings",
+          '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+        ],
+        ["logout", "Logout", '<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>'],
+      ];
+      function ic(p) {
+        return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>";
+      }
+      var HEX = {
+        Ivory: "#EFE6D2",
+        Pink: "#E8A9B4",
+        "Sage Green": "#89977D",
+        Blue: "#5B7DA8",
+        Red: "#B5372F",
+        Yellow: "#E3B93C",
+        Black: "#2B2A27",
+        Multicolour:
+          "linear-gradient(135deg,#C99BA0,#E3B93C 35%,#5B7DA8 68%,#B5372F)",
+      };
+      var PRODUCTS = [
+        {
+          id: 1,
+          name: "Handloom Cotton",
+          type: "Cotton",
+          price: 180,
+          colors: ["Ivory", "Sage Green", "Blue"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 2,
+          look: "weave",
+          desc: "Breathable, softly textured handloom cotton that gets better with every wash. Ideal for kurtis, co-ords and everyday dresses.",
+        },
+        {
+          id: 2,
+          name: "Floral Printed Cotton",
+          type: "Printed",
+          price: 220,
+          colors: ["Pink", "Yellow", "Multicolour"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "floral",
+          desc: "Lightweight cotton with a hand-inspired floral print. Works well for summer dresses and skirts.",
+        },
+        {
+          id: 3,
+          name: "Soft Georgette",
+          type: "Georgette",
+          price: 260,
+          colors: ["Pink", "Ivory", "Red", "Black"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Fluid georgette with a gentle crinkle and beautiful drape, suited to dupattas, tops and flowy dresses.",
+        },
+        {
+          id: 4,
+          name: "Banarasi Silk",
+          type: "Silk",
+          price: 650,
+          colors: ["Red", "Sage Green", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "sheen",
+          desc: "Rich silk with a woven zari-style border, made for festive blouses, lehengas and statement pieces.",
+        },
+        {
+          id: 5,
+          name: "Linen Blend",
+          type: "Linen",
+          price: 350,
+          colors: ["Ivory", "Sage Green", "Black"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "weave",
+          desc: "A relaxed linen blend with natural texture and structure, great for co-ord sets and tailored suits.",
+        },
+        {
+          id: 6,
+          name: "Chiffon Fabric",
+          type: "Chiffon",
+          price: 190,
+          colors: ["Pink", "Blue", "Yellow"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Sheer, airy chiffon for layers, dupattas and floaty sleeves. Lining is recommended.",
+        },
+        {
+          id: 7,
+          name: "Crushed Velvet",
+          type: "Velvet",
+          price: 480,
+          colors: ["Red", "Black", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "velvet",
+          desc: "Plush velvet with a deep, light-catching pile, perfect for winter blouses, jackets and party wear.",
+        },
+        {
+          id: 8,
+          name: "Crystal Organza",
+          type: "Organza",
+          price: 300,
+          colors: ["Ivory", "Pink", "Yellow"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "organza",
+          desc: "Crisp, sheer organza with a subtle shimmer for sleeves, overlays and structured volume.",
+        },
+        {
+          id: 9,
+          name: "Block Print Cotton",
+          type: "Printed",
+          price: 240,
+          colors: ["Multicolour", "Blue"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "check",
+          desc: "Hand block-printed style cotton with a graphic repeat, a good match for kurtis and shirts.",
+        },
+        {
+          id: 10,
+          name: "Mulberry Silk",
+          type: "Silk",
+          price: 720,
+          colors: ["Yellow", "Pink", "Ivory"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "satin",
+          desc: "Smooth mulberry silk with a soft natural sheen. Elegant for blouses, gowns and occasion wear.",
+        },
+        {
+          id: 11,
+          name: "Linen Stripe",
+          type: "Linen",
+          price: 320,
+          colors: ["Blue", "Ivory"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "stripe",
+          desc: "Breezy striped linen with a crisp hand, suited to shirts, skirts and summer suits.",
+        },
+        {
+          id: 12,
+          name: "Printed Georgette",
+          type: "Printed",
+          price: 280,
+          colors: ["Multicolour", "Red", "Black"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 3,
+          look: "floral",
+          desc: "Georgette with a bold all-over print and fluid movement, ideal for dresses and dupattas.",
+        },
+      ];
+      var CATS = [
+        ["Cotton", "weave", "Sage Green"],
+        ["Silk", "sheen", "Red"],
+        ["Linen", "stripe", "Ivory"],
+        ["Georgette", "crinkle", "Pink"],
+        ["Chiffon", "crinkle", "Blue"],
+        ["Velvet", "velvet", "Black"],
+        ["Organza", "organza", "Yellow"],
+        ["Printed Fabrics", "floral", "Multicolour"],
+      ];
+      var ACC = [
+        {
+          n: "Lace & borders",
+          p: 90,
+          u: "per metre",
+          look: "lace",
+          c: "Ivory",
+        },
+        {
+          n: "Decorative buttons",
+          p: 60,
+          u: "per set of 12",
+          look: "buttons",
+          c: "Sage Green",
+        },
+        {
+          n: "Embroidery patches",
+          p: 120,
+          u: "per pack of 5",
+          look: "patches",
+          c: "Ivory",
+        },
+        { n: "Tassels", p: 80, u: "per pair", look: "tassels", c: "Red" },
+        {
+          n: "Beads & embellishments",
+          p: 150,
+          u: "per pack",
+          look: "beads",
+          c: "Blue",
+        },
+        {
+          n: "Decorative trims",
+          p: 70,
+          u: "per metre",
+          look: "trims",
+          c: "Black",
+        },
+      ];
+      var PRE = [
+        {
+          m: "Vintage cotton saree",
+          cond: "Very good",
+          qty: "5.5 m",
+          p: 420,
+          look: "floral",
+          c: "Pink",
+        },
+        {
+          m: "Silk dupatta",
+          cond: "Like new",
+          qty: "2.2 m",
+          p: 350,
+          look: "satin",
+          c: "Yellow",
+        },
+        {
+          m: "Handloom cotton lot",
+          cond: "Good",
+          qty: "3 m",
+          p: 210,
+          look: "weave",
+          c: "Sage Green",
+        },
+        {
+          m: "Cotton-linen fabric",
+          cond: "Good, one small mark",
+          qty: "4 m",
+          p: 260,
+          look: "stripe",
+          c: "Blue",
+        },
+      ];
+      var DEAL = [
+        {
+          n: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          spec: "Everyday cottons, georgette and chiffon",
+          r: "4.6",
+          look: "stripe",
+          c: "Sage Green",
+        },
+        {
+          n: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          spec: "Block and floral printed fabrics",
+          r: "4.8",
+          look: "check",
+          c: "Multicolour",
+        },
+        {
+          n: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          spec: "Banarasi, mulberry silk and velvet",
+          r: "4.7",
+          look: "sheen",
+          c: "Red",
+        },
+        {
+          n: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          spec: "Linen, organza and blends",
+          r: "4.5",
+          look: "weave",
+          c: "Ivory",
+        },
+      ];
+      /* ===== Swatch generator (stand-ins for real textile photography) ===== */
+      var D =
+        "radial-gradient(circle,rgba(255,255,255,.5) 0 5px,transparent 6px)";
+      var LOOK = {
+        weave: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 4px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px)",
+          ],
+          ["auto", "auto"],
+        ],
+        floral: [
+          [
+            D,
+            "radial-gradient(circle,rgba(0,0,0,.2) 0 7px,transparent 8px)",
+            "radial-gradient(circle,rgba(255,255,255,.35) 0 2px,transparent 3px)",
+          ],
+          ["38px 38px", "53px 53px", "17px 17px"],
+        ],
+        stripe: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 5px,transparent 5px 16px)",
+          ],
+          ["auto"],
+        ],
+        sheen: [
+          [
+            "linear-gradient(180deg,transparent 80%,#C9A24B 80% 85%,transparent 85% 89%,#C9A24B 89% 92%,transparent 92%)",
+            "linear-gradient(115deg,rgba(255,255,255,.4),transparent 35%,rgba(0,0,0,.18) 62%,rgba(255,255,255,.28))",
+          ],
+          ["auto", "auto"],
+        ],
+        satin: [
+          [
+            "linear-gradient(120deg,rgba(255,255,255,.45),transparent 30%,rgba(0,0,0,.15) 58%,rgba(255,255,255,.35) 80%,transparent)",
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px)",
+          ],
+          ["auto", "auto"],
+        ],
+        crinkle: [
+          [
+            "repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.28) 0 3px,transparent 3px 11px)",
+            "linear-gradient(160deg,rgba(255,255,255,.25),rgba(0,0,0,.08))",
+          ],
+          ["auto", "auto"],
+        ],
+        velvet: [
+          [
+            "radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.32),transparent 55%)",
+            "radial-gradient(ellipse at 85% 90%,rgba(0,0,0,.4),transparent 60%)",
+          ],
+          ["auto", "auto"],
+        ],
+        organza: [
+          [
+            "repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 7px)",
+            "repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 1px,transparent 1px 7px)",
+          ],
+          ["auto", "auto"],
+        ],
+        check: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.3) 0 8px,transparent 8px 24px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 8px,transparent 8px 24px)",
+          ],
+          ["auto", "auto"],
+        ],
+        lace: [
+          [
+            "radial-gradient(circle at 50% 0,transparent 0 9px,rgba(255,255,255,.9) 10px 12px,transparent 13px)",
+          ],
+          ["28px 18px"],
+        ],
+        buttons: [
+          [
+            "radial-gradient(circle,#C9A24B 0 7px,#8a6b25 8px 9px,transparent 10px)",
+          ],
+          ["38px 38px"],
+        ],
+        patches: [
+          [
+            "conic-gradient(from 45deg,#C99BA0 0 25%,#89977D 0 50%,#BD806A 0 75%,#E5D8C6 0)",
+          ],
+          ["46px 46px"],
+        ],
+        tassels: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 2px,transparent 2px 7px)",
+            "linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25))",
+          ],
+          ["auto", "auto"],
+        ],
+        beads: [
+          [
+            "radial-gradient(circle at 35% 35%,#fff 0 2px,#C99BA0 3px 8px,transparent 9px)",
+          ],
+          ["24px 24px"],
+        ],
+        trims: [
+          [
+            "repeating-linear-gradient(90deg,#C9A24B 0 4px,transparent 4px 12px)",
+            "linear-gradient(180deg,transparent 35%,#C9A24B 35% 42%,transparent 42% 58%,#C9A24B 58% 65%,transparent 65%)",
+          ],
+          ["auto", "auto"],
+        ],
+      };
+      function bs(c) {
+        var h = HEX[c] || HEX.Ivory;
+        return h.indexOf("linear") === 0
+          ? h
+          : "linear-gradient(" + h + "," + h + ")";
+      }
+      function sw(look, c) {
+        return "background-image:" + bs(c);
+      } /* flat colour only: no textile imagery outside the homepage */
+      function dot(c) {
+        return (
+          '<i title="' +
+          c +
+          '" style="background:' +
+          (HEX[c].indexOf("linear") === 0 ? HEX[c] : HEX[c]) +
+          '"></i>'
+        );
+      }
+      document.querySelectorAll("[data-look]").forEach(function (e) {
+        e.setAttribute("style", sw(e.dataset.look, e.dataset.color));
+      });
+
+      var S = JSON.parse(JSON.stringify(DATA)),
+        tab = "overview",
+        av = null,
+        editing = false,
+        ofil = "All Orders",
+        wtab = "Fabrics",
+        nid = 100;
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+      function money(n) {
+        return "₹" + Number(n).toLocaleString("en-IN");
+      }
+      function im(look, c, cls) {
+        return (
+          '<div class="' +
+          (cls || "im") +
+          '" style="' +
+          sw(look, c) +
+          '" role="img" aria-label="Sample image"></div>'
+        );
+      }
+      function stc(s) {
+        return /Deliver|Complet|Sold|Active/.test(s)
+          ? "ok"
+          : /Cancel/.test(s)
+            ? "bad"
+            : "mid";
+      }
+      function chip(s) {
+        return '<span class="stt ' + stc(s) + '">' + esc(s) + "</span>";
+      }
+      function err(i, m) {
+        var e = $("e-" + i);
+        if (e) e.textContent = m || "";
+      }
+      function v(i) {
+        return $(i).value.trim();
+      }
+      function check(r) {
+        var f = null;
+        r.forEach(function (x) {
+          var m = x[1]() || "";
+          err(x[0], m);
+          if (m && !f) f = x[0];
+        });
+        if (f) {
+          var e = $("e-" + f);
+          e.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return !f;
+      }
+      function today() {
+        return new Date().toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+      function initials(n) {
+        return (
+          n
+            .split(" ")
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(function (w) {
+              return w[0].toUpperCase();
+            })
+            .join("") || "SC"
+        );
+      }
+      function setAv() {
+        ["sav", "hav"].forEach(function (i) {
+          $(i).innerHTML = av
+            ? '<img alt="Profile photo" src="' + av + '">'
+            : initials(S.profile.name);
+        });
+        $("sname").textContent = S.profile.name;
+      }
+      /* ===== Dialog ===== */
+      var cb = null;
+      function dlg(title, body, ok, okCls, hideCancel) {
+        cb = null;
+        $("db").innerHTML =
+          '<h3 id="dt">' +
+          title +
+          "</h3>" +
+          body +
+          '<div class="cta">' +
+          (ok
+            ? '<button class="btn ' +
+              (okCls || "") +
+              '" id="dok">' +
+              ok +
+              "</button>"
+            : "") +
+          (hideCancel
+            ? ""
+            : '<button class="btn ghost" data-x>' +
+              (ok ? "Cancel" : "Close") +
+              "</button>") +
+          "</div>";
+        $("dm").classList.add("open");
+        var o = $("dok");
+        if (o)
+          o.onclick = function () {
+            if (!cb || cb() !== false) $("dm").classList.remove("open");
+          };
+      }
+      function onOk(f) {
+        cb = f;
+      }
+      function confirmD(msg, yes, fn) {
+        dlg("Please confirm", "<p>" + msg + "</p>", yes, "dng");
+        onOk(function () {
+          fn();
+        });
+      }
+      function closeD() {
+        $("dm").classList.remove("open");
+      }
+      /* ===== Navigation ===== */
+      function buildNav() {
+        $("snav").innerHTML = TABS.map(function (t) {
+          return (
+            '<button class="sn' +
+            (t[0] === tab ? " on" : "") +
+            '" data-tab="' +
+            t[0] +
+            '"' +
+            (t[0] === tab ? ' aria-current="page"' : "") +
+            ">" +
+            ic(t[2]) +
+            t[1] +
+            "</button>"
+          );
+        }).join("");
+        var B = [
+          ["overview", "Home"],
+          ["orders", "Orders"],
+          ["wardrobe", "Wardrobe"],
+          ["wishlist", "Wishlist"],
+        ];
+        $("bnav").innerHTML =
+          B.map(function (b) {
+            var t = TABS.filter(function (x) {
+              return x[0] === b[0];
+            })[0];
+            return (
+              '<button data-tab="' +
+              b[0] +
+              '" class="' +
+              (b[0] === tab ? "on" : "") +
+              '">' +
+              ic(t[2]) +
+              b[1] +
+              "</button>"
+            );
+          }).join("") +
+          "<button data-more>" +
+          ic(
+            '<circle cx="5" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="19" cy="12" r="1.500"/>',
+          ) +
+          "More</button>";
+      }
+      $("mbtn").innerHTML = ic('<path d="M4 7h16M4 12h16M4 17h16"/>');
+      $("bell").insertAdjacentHTML(
+        "afterbegin",
+        ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>'),
+      );
+      function drawer(o) {
+        $("side").classList.toggle("open", o);
+        $("scrim").hidden = !o;
+      }
+      function go(t, push) {
+        if (t === "logout") {
+          confirmD(
+            "This is a demonstration account, so no real session exists. Leave the dashboard and return to the RACHNA homepage?",
+            "Go to homepage",
+            function () {
+              parent.postMessage({ pg: "account", go: "home" }, "*");
+            },
+          );
+          return;
+        }
+        tab = t;
+        editing = false;
+        buildNav();
+        drawer(false);
+        render();
+        if (push !== false) {
+          try {
+            history.replaceState(null, "", "#t-" + t);
+          } catch (x) {}
+        }
+        $("panel").focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      /* ===== Renderers ===== */
+      function ph(t, s) {
+        return (
+          '<div class="pt"><h1>' +
+          t +
+          "</h1>" +
+          (s ? "<p>" + s + "</p>" : "") +
+          "</div>"
+        );
+      }
+      function activeOrders() {
+        return S.orders.filter(function (o) {
+          return !/Deliver|Cancel/.test(o.st);
+        });
+      }
+      function wlCount() {
+        return Object.keys(S.wl).reduce(function (n, k) {
+          return n + S.wl[k].length;
+        }, 0);
+      }
+      function orderRow(o) {
+        return (
+          '<div class="row">' +
+          im(o.look, o.c) +
+          "<div><b>" +
+          esc(o.n) +
+          "</b><small>" +
+          o.id +
+          " · " +
+          o.d +
+          "</small><small>" +
+          esc(o.s) +
+          " · " +
+          money(o.a) +
+          "</small></div><div>" +
+          chip(o.st) +
+          "</div></div>"
+        );
+      }
+      var R = {
+        overview: function () {
+          var a = activeOrders();
+          return (
+            ph("Welcome back!", "Your creative journey, all in one place.") +
+            '<div class="sum">' +
+            [
+              ["Active Orders", a.length],
+              ["Saved Designs", S.designs.length],
+              ["Wishlist Items", wlCount()],
+              ["My Clothing Listings", S.listings.length],
+            ]
+              .map(function (x) {
+                return (
+                  '<div class="card"><b>' +
+                  x[1] +
+                  "</b><span>" +
+                  x[0] +
+                  "</span><small>Sample data</small></div>"
+                );
+              })
+              .join("") +
+            "</div>" +
+            '<div class="card"><h3>Quick actions</h3><div class="qa"><a href="' +
+            L.C +
+            '">Create an Outfit</a><a href="' +
+            L.M +
+            '">Explore Fabrics</a><a href="' +
+            L.R +
+            '#wardrobe">Reimagine My Wardrobe</a><a href="' +
+            L.T +
+            '">Find a Tailor</a></div></div>' +
+            '<div class="two"><div class="card"><h3>Active orders</h3><div class="list">' +
+            (a.length
+              ? a.slice(0, 2).map(orderRow).join("")
+              : "<p>No active orders.</p>") +
+            '</div><p><button class="chip" data-tab="orders">View all orders</button></p></div>' +
+            '<div class="card"><h3>Recent activity (sample)</h3><div class="list">' +
+            [
+              "Order RCH-DEMO-2001 moved to stitching",
+              "Saved a design: Corset blouse",
+              "Added Banarasi Silk to wishlist",
+              "Listing “Silk blend dupatta” is under review",
+            ]
+              .map(function (x) {
+                return '<div class="sw"><span>' + x + "</span></div>";
+              })
+              .join("") +
+            "</div></div></div>" +
+            '<div class="card" style="margin-top:18px"><h3>Recently saved designs</h3>' +
+            (S.designs.length
+              ? '<div class="grid">' +
+                S.designs
+                  .slice(0, 3)
+                  .map(function (d) {
+                    return (
+                      '<div class="gc">' +
+                      im(d.look, d.c) +
+                      '<div class="gb"><b>' +
+                      esc(d.t) +
+                      "</b><small>" +
+                      esc(d.cat) +
+                      "</small></div></div>"
+                    );
+                  })
+                  .join("") +
+                "</div>"
+              : "<p>No saved designs yet.</p>") +
+            "</div>"
+          );
+        },
+        profile: function () {
+          var p = S.profile,
+            d = editing ? "" : " disabled";
+          function f(i, l, ty, val, ex) {
+            return (
+              '<div class="fld"><label for="p-' +
+              i +
+              '">' +
+              l +
+              '</label><input id="p-' +
+              i +
+              '" type="' +
+              (ty || "text") +
+              '" value="' +
+              esc(val) +
+              '"' +
+              d +
+              " " +
+              (ex || "") +
+              '><span class="err" id="e-p-' +
+              i +
+              '"></span></div>'
+            );
+          }
+          return (
+            ph(
+              "My Profile",
+              "Demonstration profile. Changes stay in this browser tab only and are not saved anywhere.",
+            ) +
+            '<div class="card"><div class="pav"><span class="av" id="pavv">' +
+            (av
+              ? '<img alt="Profile photo" src="' + av + '">'
+              : initials(p.name)) +
+            '</span><div><label class="chip" style="display:inline-block;' +
+            (editing ? "" : "opacity:.5;pointer-events:none") +
+            '" for="pfile">Upload photo</label><input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" hidden' +
+            d +
+            '><span class="err" id="e-pfile"></span><p class="note" style="margin:6px 0 0;font-size:.85rem">JPG, PNG or WEBP, up to 8 MB</p></div></div>' +
+            '<form id="pform" class="fm" novalidate style="margin-top:18px"><div class="fgrid">' +
+            f("name", "Full name", "text", p.name) +
+            f("email", "Email", "email", p.email) +
+            f("phone", "Phone number", "tel", p.phone) +
+            f("dob", "Date of birth (optional)", "date", p.dob) +
+            f("city", "City", "text", p.city) +
+            "</div>" +
+            '<div class="fld"><label>Saved addresses</label><div id="addrs">' +
+            addrHtml() +
+            "</div>" +
+            (editing
+              ? '<div style="display:flex;gap:8px;margin-top:8px"><input id="newaddr" type="text" placeholder="Add a new address" style="flex:1;padding:12px 14px;border:1.5px solid var(--beige);border-radius:12px;font:inherit"><button type="button" class="btn ghost sm" id="addaddr">Add</button></div>'
+              : "") +
+            '<span class="err" id="e-addr"></span></div>' +
+            '<div class="fld"><label>Clothing measurements, optional (inches)</label><div class="fgrid">' +
+            f(
+              "height",
+              "Height",
+              "number",
+              p.height,
+              'min="20" max="100" step="0.5"',
+            ) +
+            f(
+              "bust",
+              "Bust / chest",
+              "number",
+              p.bust,
+              'min="20" max="100" step="0.5"',
+            ) +
+            f(
+              "waist",
+              "Waist",
+              "number",
+              p.waist,
+              'min="15" max="100" step="0.5"',
+            ) +
+            f(
+              "hips",
+              "Hips",
+              "number",
+              p.hips,
+              'min="20" max="100" step="0.5"',
+            ) +
+            "</div></div>" +
+            '<div class="qa">' +
+            (editing
+              ? '<button class="btn" type="submit">Save Changes</button><button class="btn ghost" type="button" id="pcancel">Cancel</button>'
+              : '<button class="btn" type="button" id="pedit">Edit Profile</button>') +
+            "</div></form></div>"
+          );
+        },
+        orders: function () {
+          var F = [
+            "All Orders",
+            "Custom Outfits",
+            "Fabrics",
+            "Accessories",
+            "Completed",
+            "Cancelled",
+          ];
+          var L2 = S.orders.filter(function (o) {
+            return (
+              ofil === "All Orders" ||
+              (ofil === "Custom Outfits" && o.ty === "Custom Outfit") ||
+              (ofil === "Fabrics" && o.ty === "Fabric") ||
+              (ofil === "Accessories" && o.ty === "Accessory") ||
+              (ofil === "Completed" && o.st === "Delivered") ||
+              (ofil === "Cancelled" && o.st === "Cancelled")
+            );
+          });
+          return (
+            ph(
+              "My Orders",
+              "Sample orders for demonstration. No real orders exist.",
+            ) +
+            '<div class="filters" role="group" aria-label="Order filters">' +
+            F.map(function (f) {
+              return (
+                '<button class="chip' +
+                (f === ofil ? " on" : "") +
+                '" data-of="' +
+                f +
+                '" aria-pressed="' +
+                (f === ofil) +
+                '">' +
+                f +
+                "</button>"
+              );
+            }).join("") +
+            '</div><div class="list">' +
+            (L2.length
+              ? L2.map(function (o) {
+                  return (
+                    '<div class="row">' +
+                    im(o.look, o.c) +
+                    "<div><b>" +
+                    esc(o.n) +
+                    "</b><small>" +
+                    o.id +
+                    " · " +
+                    o.d +
+                    "</small><small>" +
+                    esc(o.s) +
+                    " · " +
+                    money(o.a) +
+                    '</small></div><div class="ac">' +
+                    chip(o.st) +
+                    '<button class="btn ghost sm" data-od="' +
+                    o.id +
+                    '">View Details</button></div></div>'
+                  );
+                }).join("")
+              : '<div class="empty">No orders in this view.</div>') +
+            "</div>"
+          );
+        },
+        designs: function () {
+          return (
+            ph(
+              "Saved Designs",
+              "Your saved inspiration and design briefs (sample).",
+            ) +
+            (S.designs.length
+              ? '<div class="grid">' +
+                S.designs
+                  .map(function (d) {
+                    return (
+                      '<div class="gc">' +
+                      im(d.look, d.c) +
+                      '<div class="gb"><b>' +
+                      esc(d.t) +
+                      "</b><small>" +
+                      esc(d.cat) +
+                      " · " +
+                      esc(d.col) +
+                      '</small><div class="ac"><button class="btn ghost sm" data-dv="' +
+                      d.id +
+                      '">View</button><button class="btn ghost sm" data-de="' +
+                      d.id +
+                      '">Edit</button><button class="btn dng sm" data-dr="' +
+                      d.id +
+                      '">Remove</button></div></div></div>'
+                    );
+                  })
+                  .join("") +
+                "</div>"
+              : '<div class="empty">No saved designs yet.</div>') +
+            '<p><a class="btn" style="margin-top:18px" href="' +
+            L.C +
+            '">Continue to Create Your Outfit</a></p>'
+          );
+        },
+        wardrobe: function () {
+          return (
+            ph("My Wardrobe", "Clothes you have added (sample items).") +
+            '<div class="qa" style="margin-bottom:16px"><button class="btn" id="addw">Add clothes</button><a class="btn ghost" href="' +
+            L.R +
+            '#wardrobe">Reimagine My Wardrobe</a></div>' +
+            (S.wardrobe.length
+              ? '<div class="grid">' +
+                S.wardrobe
+                  .map(function (w) {
+                    return (
+                      '<div class="gc">' +
+                      (w.photo
+                        ? '<img class="im" style="width:100%;object-fit:cover" alt="' +
+                          esc(w.n) +
+                          '" src="' +
+                          w.photo +
+                          '">'
+                        : im(w.look, w.c)) +
+                      '<div class="gb"><b>' +
+                      esc(w.n) +
+                      "</b><small>" +
+                      esc(w.cat) +
+                      " · " +
+                      esc(w.cond) +
+                      "</small><small>" +
+                      esc(w.mat) +
+                      " · Added " +
+                      w.date +
+                      '</small><div class="ac"><button class="btn dng sm" data-wr="' +
+                      w.id +
+                      '">Remove</button></div></div></div>'
+                    );
+                  })
+                  .join("") +
+                "</div>"
+              : '<div class="empty">Your wardrobe is empty. Add your first piece.</div>')
+          );
+        },
+        wishlist: function () {
+          var ks = Object.keys(S.wl),
+            l = S.wl[wtab];
+          return (
+            ph("Wishlist", "Saved items (sample).") +
+            '<div class="filters" role="tablist">' +
+            ks
+              .map(function (k) {
+                return (
+                  '<button class="chip' +
+                  (k === wtab ? " on" : "") +
+                  '" role="tab" aria-selected="' +
+                  (k === wtab) +
+                  '" data-wt="' +
+                  k +
+                  '">' +
+                  k +
+                  " (" +
+                  S.wl[k].length +
+                  ")</button>"
+                );
+              })
+              .join("") +
+            "</div>" +
+            (l.length
+              ? '<div class="grid">' +
+                l
+                  .map(function (w) {
+                    return (
+                      '<div class="gc">' +
+                      im(w.look, w.c) +
+                      '<div class="gb"><b>' +
+                      esc(w.n) +
+                      "</b><small>" +
+                      esc(w.s) +
+                      '</small><div class="ac"><button class="btn dng sm" data-wl="' +
+                      w.id +
+                      '">Remove</button></div></div></div>'
+                    );
+                  })
+                  .join("") +
+                "</div>"
+              : '<div class="empty">Nothing saved under ' + wtab + ".</div>")
+          );
+        },
+        listings: function () {
+          return (
+            ph("My Listings", "Clothes you have listed for resale (sample).") +
+            '<div class="list">' +
+            (S.listings.length
+              ? S.listings
+                  .map(function (l) {
+                    return (
+                      '<div class="row">' +
+                      im(l.look, l.c) +
+                      "<div><b>" +
+                      esc(l.n) +
+                      "</b><small>" +
+                      money(l.p) +
+                      " · " +
+                      l.cond +
+                      '</small></div><div class="ac">' +
+                      chip(l.st) +
+                      '<button class="btn ghost sm" data-le="' +
+                      l.id +
+                      '">Edit</button><button class="btn dng sm" data-lr="' +
+                      l.id +
+                      '">Remove</button></div></div>'
+                    );
+                  })
+                  .join("")
+              : '<div class="empty">No listings yet.</div>') +
+            '</div><p><a class="btn" style="margin-top:18px" href="' +
+            L.R +
+            '#sell">List more clothes</a></p>'
+          );
+        },
+        donations: function () {
+          return (
+            ph(
+              "My Donations",
+              "Demonstration information only: no donation or collection service is active.",
+            ) +
+            '<div class="list">' +
+            S.donations
+              .map(function (d) {
+                return (
+                  '<div class="card"><b>' +
+                  esc(d.item) +
+                  "</b> · " +
+                  d.id +
+                  "<br><small>Requested " +
+                  d.date +
+                  " · " +
+                  chip(DST[d.st]) +
+                  '</small><div class="prog" aria-hidden="true">' +
+                  DST.map(function (x, i) {
+                    return '<i class="' + (i <= d.st ? "f" : "") + '"></i>';
+                  }).join("") +
+                  "</div><small>" +
+                  DST.join(" → ") +
+                  "</small></div>"
+                );
+              })
+              .join("") +
+            "</div>"
+          );
+        },
+        delivery: function () {
+          return (
+            ph(
+              "Delivery Tracking",
+              "Sample tracking only. No courier or live tracking is connected.",
+            ) +
+            '<div class="list">' +
+            S.deliveries
+              .map(function (d) {
+                return (
+                  '<div class="card"><b>' +
+                  d.id +
+                  "</b> · " +
+                  esc(d.item) +
+                  "<br><small>From: " +
+                  esc(d.from) +
+                  "</small><br><small>To: " +
+                  esc(d.to) +
+                  "</small><br>" +
+                  chip(STAGES[d.stage]) +
+                  '<ol class="tl">' +
+                  STAGES.map(function (x, i) {
+                    var c = i < d.stage ? "done" : i === d.stage ? "now" : "up";
+                    return (
+                      '<li class="' +
+                      c +
+                      '"><span class="p">' +
+                      (i < d.stage ? "✓" : "") +
+                      "</span>" +
+                      x +
+                      "</li>"
+                    );
+                  }).join("") +
+                  "</ol></div>"
+                );
+              })
+              .join("") +
+            '</div><p><a href="' +
+            L.D +
+            '">About RACHNA Delivery</a></p>'
+          );
+        },
+        reviews: function () {
+          var names = [
+            "Meera Joshi Tailors (sample)",
+            "Rukhsar Atelier (sample)",
+            "Shree Textiles (sample)",
+            "Rangrez Prints (sample)",
+          ];
+          return (
+            ph(
+              "My Reviews",
+              "Previous reviews and a sample form. Nothing is published.",
+            ) +
+            '<div class="list">' +
+            S.reviews
+              .map(function (r) {
+                return (
+                  '<div class="card"><b>' +
+                  esc(r.who) +
+                  '</b><div aria-label="' +
+                  r.r +
+                  ' out of 5">' +
+                  "★".repeat(r.r) +
+                  "☆".repeat(5 - r.r) +
+                  '</div><p style="margin:6px 0 0">' +
+                  esc(r.t) +
+                  "</p></div>"
+                );
+              })
+              .join("") +
+            '</div><div class="card" style="margin-top:18px"><h3>Write a sample review</h3><form id="rvf" class="fm" novalidate><div class="fgrid"><div class="fld"><label for="rv-for">Tailor or supplier</label><select id="rv-for"><option value="">Select</option>' +
+            names
+              .map(function (n) {
+                return "<option>" + n + "</option>";
+              })
+              .join("") +
+            '</select><span class="err" id="e-rv-for"></span></div><div class="fld"><label for="rv-r">Rating</label><select id="rv-r"><option value="">Select</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select><span class="err" id="e-rv-r"></span></div></div><div class="fld"><label for="rv-t">Your review</label><textarea id="rv-t" rows="3"></textarea><span class="err" id="e-rv-t"></span></div><button class="btn" type="submit">Submit Sample Review</button></form></div>'
+          );
+        },
+        settings: function () {
+          function sws(g, k, l) {
+            return (
+              '<div class="sw"><label for="' +
+              g +
+              k +
+              '">' +
+              l +
+              '</label><input type="checkbox" id="' +
+              g +
+              k +
+              '" data-pref="' +
+              g +
+              "." +
+              k +
+              '"' +
+              (S[g][k] ? " checked" : "") +
+              "></div>"
+            );
+          }
+          return (
+            ph("Settings", "Demonstration settings. Nothing is stored.") +
+            '<div class="card"><h3>Account details</h3><form id="stf" class="fm" novalidate><div class="fgrid"><div class="fld"><label for="s-name">Full name</label><input id="s-name" value="' +
+            esc(S.profile.name) +
+            '"><span class="err" id="e-s-name"></span></div><div class="fld"><label for="s-email">Email</label><input id="s-email" type="email" value="' +
+            esc(S.profile.email) +
+            '"><span class="err" id="e-s-email"></span></div></div><div><button class="btn" type="submit">Update details</button></div></form></div>' +
+            '<div class="two"><div class="card"><h3>Notifications</h3>' +
+            sws("notif", "orders", "Order updates") +
+            sws("notif", "delivery", "Delivery alerts") +
+            sws("notif", "offers", "Offers and news") +
+            sws("notif", "reviews", "Review reminders") +
+            '</div><div class="card"><h3>Privacy</h3>' +
+            sws("priv", "showProfile", "Show my profile to tailors") +
+            sws("priv", "shareWardrobe", "Share my wardrobe with tailors") +
+            sws("priv", "personal", "Personalised suggestions") +
+            "</div></div>" +
+            '<div class="card" style="margin-top:18px"><h3>Change password (placeholder)</h3><form id="pwf" class="fm" novalidate><div class="fgrid"><div class="fld"><label for="w-cur">Current password</label><input id="w-cur" type="password" autocomplete="current-password"><span class="err" id="e-w-cur"></span></div><div class="fld"><label for="w-new">New password</label><input id="w-new" type="password" autocomplete="new-password"><span class="err" id="e-w-new"></span></div><div class="fld"><label for="w-con">Confirm new password</label><input id="w-con" type="password" autocomplete="new-password"><span class="err" id="e-w-con"></span></div></div><div><button class="btn" type="submit">Change Password</button></div></form></div>' +
+            '<p><button class="btn dng" data-tab="logout" style="margin-top:18px">Logout</button></p>'
+          );
+        },
+      };
+      function addrHtml() {
+        var p = S.profile;
+        return p.addrs.length
+          ? p.addrs
+              .map(function (a, i) {
+                return (
+                  '<div class="sw"><span>' +
+                  esc(a) +
+                  "</span>" +
+                  (editing
+                    ? '<button type="button" class="btn dng sm" data-ar="' +
+                      i +
+                      '" aria-label="Remove address">Remove</button>'
+                    : "") +
+                  "</div>"
+                );
+              })
+              .join("")
+          : '<p style="margin:0">No saved addresses.</p>';
+      }
+      function render() {
+        $("panel").innerHTML = R[tab]();
+        var n = $("nb");
+      }
+      /* ===== Events ===== */
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest("button");
+        if (!e.target.closest(".dd")) {
+          $("nm").hidden = true;
+          $("am").hidden = true;
+        }
+        if (!el) return;
+        var d = el.dataset;
+        if (d.tab) {
+          $("am").hidden = true;
+          go(d.tab);
+        } else if (d.more !== undefined) drawer(true);
+        else if (d.x !== undefined) closeD();
+        else if (d.of) {
+          ofil = d.of;
+          render();
+        } else if (d.wt) {
+          wtab = d.wt;
+          render();
+        } else if (d.od) {
+          var o = S.orders.filter(function (x) {
+            return x.id === d.od;
+          })[0];
+          dlg(
+            "Order " + o.id,
+            "<dl><dt>Item</dt><dd>" +
+              esc(o.n) +
+              "</dd><dt>Type</dt><dd>" +
+              o.ty +
+              "</dd><dt>Date</dt><dd>" +
+              o.d +
+              "</dd><dt>Seller</dt><dd>" +
+              esc(o.s) +
+              "</dd><dt>Amount</dt><dd>" +
+              money(o.a) +
+              "</dd><dt>Status</dt><dd>" +
+              o.st +
+              '</dd></dl><p class="note" style="font-size:.85rem">Sample order for demonstration.</p>',
+          );
+        } else if (d.dv) {
+          var g = S.designs.filter(function (x) {
+            return x.id == d.dv;
+          })[0];
+          dlg(
+            esc(g.t),
+            im(g.look, g.c, "prev") +
+              '<dl style="margin-top:12px"><dt>Category</dt><dd>' +
+              esc(g.cat) +
+              "</dd><dt>Colours</dt><dd>" +
+              esc(g.col) +
+              "</dd><dt>Notes</dt><dd>" +
+              esc(g.note) +
+              "</dd></dl>",
+          );
+        } else if (d.de) {
+          var g2 = S.designs.filter(function (x) {
+            return x.id == d.de;
+          })[0];
+          dlg(
+            "Edit design",
+            '<div class="fm"><div class="fld"><label for="ed-t">Title</label><input id="ed-t" value="' +
+              esc(g2.t) +
+              '"><span class="err" id="e-ed-t"></span></div><div class="fld"><label for="ed-c">Colours</label><input id="ed-c" value="' +
+              esc(g2.col) +
+              '"></div><div class="fld"><label for="ed-n">Notes</label><textarea id="ed-n" rows="3">' +
+              esc(g2.note) +
+              "</textarea></div></div>",
+            "Save",
+          );
+          onOk(function () {
+            if (v("ed-t").length < 2) {
+              err("ed-t", "Enter a title.");
+              return false;
+            }
+            g2.t = v("ed-t");
+            g2.col = v("ed-c");
+            g2.note = v("ed-n");
+            render();
+            toast("Design updated (demo)");
+          });
+        } else if (d.dr) {
+          confirmD("Remove this saved design?", "Remove", function () {
+            S.designs = S.designs.filter(function (x) {
+              return x.id != d.dr;
+            });
+            render();
+            toast("Design removed");
+          });
+        } else if (d.wr) {
+          confirmD(
+            "Remove this item from your wardrobe?",
+            "Remove",
+            function () {
+              S.wardrobe = S.wardrobe.filter(function (x) {
+                return x.id != d.wr;
+              });
+              render();
+              toast("Item removed");
+            },
+          );
+        } else if (d.wl) {
+          S.wl[wtab] = S.wl[wtab].filter(function (x) {
+            return x.id != d.wl;
+          });
+          render();
+          toast("Removed from wishlist");
+        } else if (d.le) {
+          var l = S.listings.filter(function (x) {
+            return x.id == d.le;
+          })[0];
+          dlg(
+            "Edit listing",
+            '<div class="fm"><div class="fld"><label for="el-n">Listing name</label><input id="el-n" value="' +
+              esc(l.n) +
+              '"><span class="err" id="e-el-n"></span></div><div class="fld"><label for="el-p">Selling price (₹)</label><input id="el-p" type="number" min="1" value="' +
+              l.p +
+              '"><span class="err" id="e-el-p"></span></div></div>',
+            "Save",
+          );
+          onOk(function () {
+            var ok = true;
+            if (v("el-n").length < 2) {
+              err("el-n", "Enter a name.");
+              ok = false;
+            } else err("el-n");
+            if (!(+v("el-p") > 0)) {
+              err("el-p", "Enter a valid price.");
+              ok = false;
+            } else err("el-p");
+            if (!ok) return false;
+            l.n = v("el-n");
+            l.p = +v("el-p");
+            render();
+            toast("Listing updated (demo)");
+          });
+        } else if (d.lr) {
+          confirmD("Remove this listing?", "Remove", function () {
+            S.listings = S.listings.filter(function (x) {
+              return x.id != d.lr;
+            });
+            render();
+            toast("Listing removed");
+          });
+        } else if (el.id === "addw") addWard();
+        else if (el.id === "pedit") {
+          editing = true;
+          render();
+        } else if (el.id === "pcancel") {
+          editing = false;
+          render();
+        } else if (el.id === "addaddr") {
+          var a = v("newaddr");
+          if (a.length < 10) {
+            err("addr", "Enter a full address (at least 10 characters).");
+            return;
+          }
+          err("addr");
+          S.profile.addrs.push(a);
+          $("addrs").innerHTML = addrHtml();
+          $("newaddr").value = "";
+        } else if (d.ar !== undefined) {
+          S.profile.addrs.splice(+d.ar, 1);
+          $("addrs").innerHTML = addrHtml();
+        } else if (el.id === "bell") {
+          $("nm").hidden = !$("nm").hidden;
+          $("am").hidden = true;
+        } else if (el.id === "acct") {
+          $("am").hidden = !$("am").hidden;
+          $("nm").hidden = true;
+        } else if (el.id === "mark") {
+          $("nb").hidden = true;
+        }
+      });
+      document.addEventListener("change", function (e) {
+        var t = e.target;
+        if (t.dataset && t.dataset.pref) {
+          var k = t.dataset.pref.split(".");
+          S[k[0]][k[1]] = t.checked;
+          toast("Preference updated (demo)");
+        }
+        if (t.id === "pfile") {
+          var f = t.files[0];
+          t.value = "";
+          if (!f) return;
+          if (OK.indexOf(f.type) < 0) {
+            err("pfile", "Only JPG, PNG or WEBP images are supported.");
+            return;
+          }
+          if (f.size > 8388608) {
+            err("pfile", "Photo must be under 8 MB.");
+            return;
+          }
+          err("pfile");
+          if (av) URL.revokeObjectURL(av);
+          av = URL.createObjectURL(f);
+          $("pavv").innerHTML = '<img alt="Profile photo" src="' + av + '">';
+          setAv();
+        }
+      });
+      document.addEventListener("submit", function (e) {
+        var f = e.target;
+        e.preventDefault();
+        var p = S.profile;
+        if (f.id === "pform") {
+          var nums = ["height", "bust", "waist", "hips"],
+            em = v("p-email"),
+            dob = v("p-dob");
+          if (
+            !check(
+              [
+                [
+                  "p-name",
+                  function () {
+                    return v("p-name").length < 2
+                      ? "Enter your full name."
+                      : "";
+                  },
+                ],
+                [
+                  "p-email",
+                  function () {
+                    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)
+                      ? ""
+                      : "Enter a valid email address.";
+                  },
+                ],
+                [
+                  "p-phone",
+                  function () {
+                    return /^[6-9]\d{9}$/.test(
+                      v("p-phone").replace(/[\s-]/g, ""),
+                    )
+                      ? ""
+                      : "Enter a valid 10-digit mobile number.";
+                  },
+                ],
+                [
+                  "p-dob",
+                  function () {
+                    return !dob || new Date(dob) < new Date()
+                      ? ""
+                      : "Date of birth cannot be in the future.";
+                  },
+                ],
+                [
+                  "p-city",
+                  function () {
+                    return v("p-city").length < 2 ? "Enter your city." : "";
+                  },
+                ],
+              ].concat(
+                nums.map(function (n) {
+                  return [
+                    "p-" + n,
+                    function () {
+                      var x = v("p-" + n);
+                      return x === "" ||
+                        (+x >= +$("p-" + n).min && +x <= +$("p-" + n).max)
+                        ? ""
+                        : "Enter a value between " +
+                            $("p-" + n).min +
+                            " and " +
+                            $("p-" + n).max +
+                            ".";
+                    },
+                  ];
+                }),
+              ),
+            )
+          )
+            return;
+          ["name", "email", "phone", "dob", "city"].forEach(function (k) {
+            p[k] = v("p-" + k);
+          });
+          nums.forEach(function (k) {
+            p[k] = v("p-" + k);
+          });
+          editing = false;
+          setAv();
+          render();
+          toast("Profile changes saved for this demo session only");
+        } else if (f.id === "rvf") {
+          if (
+            !check([
+              [
+                "rv-for",
+                function () {
+                  return v("rv-for") ? "" : "Choose who you are reviewing.";
+                },
+              ],
+              [
+                "rv-r",
+                function () {
+                  return v("rv-r") ? "" : "Choose a rating.";
+                },
+              ],
+              [
+                "rv-t",
+                function () {
+                  return v("rv-t").length < 10
+                    ? "Write at least 10 characters."
+                    : "";
+                },
+              ],
+            ])
+          )
+            return;
+          S.reviews.unshift({ who: v("rv-for"), r: +v("rv-r"), t: v("rv-t") });
+          render();
+          toast("Sample review added (not published)");
+        } else if (f.id === "stf") {
+          var em2 = v("s-email");
+          if (
+            !check([
+              [
+                "s-name",
+                function () {
+                  return v("s-name").length < 2 ? "Enter your name." : "";
+                },
+              ],
+              [
+                "s-email",
+                function () {
+                  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em2)
+                    ? ""
+                    : "Enter a valid email address.";
+                },
+              ],
+            ])
+          )
+            return;
+          p.name = v("s-name");
+          p.email = em2;
+          setAv();
+          toast("Details updated (demo)");
+        } else if (f.id === "pwf") {
+          if (
+            !check([
+              [
+                "w-cur",
+                function () {
+                  return v("w-cur") ? "" : "Enter your current password.";
+                },
+              ],
+              [
+                "w-new",
+                function () {
+                  return v("w-new").length < 8
+                    ? "Use at least 8 characters."
+                    : "";
+                },
+              ],
+              [
+                "w-con",
+                function () {
+                  return v("w-con") === v("w-new")
+                    ? ""
+                    : "Passwords do not match.";
+                },
+              ],
+            ])
+          )
+            return;
+          f.reset();
+          toast("Placeholder only: no password was changed");
+        }
+      });
+      /* Add clothes */
+      function addWard() {
+        dlg(
+          "Add clothes",
+          '<div class="fm"><div class="fld"><label>Photo</label><label class="dz" for="aw-f" tabindex="0"><b>Click to add a photo</b><small>JPG, PNG or WEBP, up to 8 MB</small></label><input type="file" id="aw-f" accept="image/jpeg,image/png,image/webp" hidden><img class="prev" id="aw-p" alt="Preview" hidden><span class="err" id="e-aw-f"></span></div><div class="fld"><label for="aw-n">Garment name</label><input id="aw-n"><span class="err" id="e-aw-n"></span></div><div class="fgrid"><div class="fld"><label for="aw-c">Category</label><select id="aw-c"><option value="">Select</option><option>Saree</option><option>Kurti</option><option>Dress</option><option>Jeans</option><option>Dupatta</option><option>Other</option></select><span class="err" id="e-aw-c"></span></div><div class="fld"><label for="aw-d">Condition</label><select id="aw-d"><option value="">Select</option><option>Like New</option><option>Gently Used</option><option>Needs Repair</option></select><span class="err" id="e-aw-d"></span></div></div><div class="fld"><label for="aw-m">Material</label><input id="aw-m"><span class="err" id="e-aw-m"></span></div></div>',
+          "Add to wardrobe",
+        );
+        var url = null;
+        $("aw-f").onchange = function (e) {
+          var f = e.target.files[0];
+          e.target.value = "";
+          if (!f) return;
+          if (OK.indexOf(f.type) < 0) {
+            err("aw-f", "Only JPG, PNG or WEBP images are supported.");
+            return;
+          }
+          if (f.size > 8388608) {
+            err("aw-f", "Photo must be under 8 MB.");
+            return;
+          }
+          err("aw-f");
+          if (url) URL.revokeObjectURL(url);
+          url = URL.createObjectURL(f);
+          $("aw-p").src = url;
+          $("aw-p").hidden = false;
+        };
+        onOk(function () {
+          var ok = check([
+            [
+              "aw-f",
+              function () {
+                return url ? "" : "Add a photo of the garment.";
+              },
+            ],
+            [
+              "aw-n",
+              function () {
+                return v("aw-n").length < 2 ? "Enter a name." : "";
+              },
+            ],
+            [
+              "aw-c",
+              function () {
+                return v("aw-c") ? "" : "Choose a category.";
+              },
+            ],
+            [
+              "aw-d",
+              function () {
+                return v("aw-d") ? "" : "Choose the condition.";
+              },
+            ],
+            [
+              "aw-m",
+              function () {
+                return v("aw-m").length < 2 ? "Enter the material." : "";
+              },
+            ],
+          ]);
+          if (!ok) return false;
+          S.wardrobe.unshift({
+            id: ++nid,
+            n: v("aw-n"),
+            cat: v("aw-c"),
+            cond: v("aw-d"),
+            mat: v("aw-m"),
+            date: today(),
+            look: "weave",
+            c: "Ivory",
+            photo: url,
+          });
+          render();
+          toast("Added to your wardrobe (demo)");
+        });
+      }
+      document.querySelectorAll(".modal").forEach(function (m) {
+        m.addEventListener("click", function (e) {
+          if (e.target === m) m.classList.remove("open");
+        });
+      });
+      $("scrim").onclick = function () {
+        drawer(false);
+      };
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeD();
+          drawer(false);
+          $("nm").hidden = $("am").hidden = true;
+        }
+      });
+      window.addEventListener("hashchange", function () {
+        var t = (location.hash.match(/^#t-(\w+)$/) || [])[1];
+        if (t && R[t] && t !== tab) {
+          tab = t;
+          editing = false;
+          buildNav();
+          render();
+        }
+      });
+      var h0 = (location.hash.match(/^#t-(\w+)$/) || [])[1];
+      if (h0 && R[h0]) tab = h0;
+      buildNav();
+      render();
+      setAv();
+    </script>
+    <script id="inj">
+      (function () {
+        var W = "#/wishlist";
+        function g(i) {
+          return document.getElementById(i);
+        }
+        var s = g("sbtn"),
+          w = g("wbtn"),
+          c = g("cbtn");
+        if (s && !s.onclick)
+          s.onclick = function () {
+            toast("Search is coming soon");
+          };
+        if (w && !w.onclick)
+          w.onclick = function () {
+            location.href = W + "#v-wishlist";
+          };
+        if (c && !c.onclick)
+          c.onclick = function () {
+            location.href = W + "#v-bag";
+          };
+        try {
+          var st = JSON.parse(localStorage.getItem("rachna-wishlist-bag-v1"));
+          if (st && st.wl) {
+            [
+              [w, st.wl.length],
+              [
+                c,
+                (st.bag || []).reduce(function (a, b) {
+                  return a + (+b.qty || 0);
+                }, 0),
+              ],
+            ].forEach(function (p) {
+              if (p[0] && p[1] && !p[0].querySelector(".bdg")) {
+                var e = document.createElement("span");
+                e.className = "bdg";
+                e.textContent = p[1];
+                p[0].appendChild(e);
+              }
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      var __PG = "account";
+    </script>
+    <script src="../assets/bridge.js"></script>
+  </body>
+</html>

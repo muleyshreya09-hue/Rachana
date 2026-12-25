@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FAQ &amp; Help Centre – RACHNA</title>
+    <meta
+      name="claude:search"
+      content="FAQ and Help Centre for RACHNA, an Indian fashion creation platform: searchable questions in eight topics covering getting started, creating outfits, fabrics, tailors, rewear and reuse, delivery, partner registration and account privacy. Answers are honest about demo features."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      .narrow {
+        max-width: 860px;
+      }
+      .lab {
+        display: inline-block;
+        color: var(--terra);
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        font-size: 0.78rem;
+        margin: 0 0 14px;
+        border: 1.5px solid var(--terra);
+        border-radius: 999px;
+        padding: 5px 14px;
+      }
+      .fh {
+        padding: 56px 0 24px;
+      }
+      .fh h1 {
+        font-size: clamp(2.5rem, 6vw, 4.4rem);
+        margin-bottom: 14px;
+      }
+      .lead {
+        font-size: 1.12rem;
+        margin: 0 0 26px;
+        max-width: 540px;
+      }
+      .note {
+        font-size: 0.88rem;
+        opacity: 0.8;
+        margin: 16px 0 0;
+      }
+      .sb {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        border: 1.5px solid var(--beige);
+        border-radius: 999px;
+        padding: 6px 8px 6px 20px;
+        box-shadow: 0 8px 24px rgba(48, 47, 43, 0.06);
+      }
+      .sb:focus-within {
+        border-color: var(--sage);
+      }
+      .sb svg {
+        width: 22px;
+        height: 22px;
+        stroke: var(--forest);
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        flex: none;
+      }
+      .sb input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 1.02rem;
+        color: var(--ink);
+        padding: 12px 0;
+        outline: 0;
+      }
+      .sb input::-webkit-search-cancel-button {
+        display: none;
+      }
+      .qx {
+        background: var(--beige);
+        border: 0;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .body {
+        padding: 24px 0 64px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .tab {
+        background: var(--beige);
+        border: 0;
+        border-radius: 999px;
+        padding: 9px 16px;
+        font: 500 0.9rem "DM Sans";
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .tab:hover {
+        background: var(--sage);
+        transform: translateY(-1px);
+      }
+      .tab.on {
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      .tab i {
+        font-style: normal;
+        font-size: 0.75rem;
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 999px;
+        padding: 1px 8px;
+      }
+      .tab.on i {
+        background: rgba(245, 240, 231, 0.2);
+      }
+      .tools {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+      .lk {
+        background: none;
+        border: 0;
+        color: var(--forest);
+        text-decoration: underline;
+        cursor: pointer;
+        font: inherit;
+        padding: 4px 2px;
+      }
+      .grp {
+        margin: 26px 0 8px;
+        font-size: 1.7rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .grp::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--sage);
+        opacity: 0.5;
+      }
+      .item {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 20px;
+        margin-bottom: 10px;
+        transition:
+          box-shadow 0.25s,
+          border-color 0.25s;
+      }
+      .item:hover {
+        box-shadow: 0 8px 22px rgba(48, 47, 43, 0.07);
+      }
+      .item.open {
+        border-color: var(--sage);
+        box-shadow: 0 8px 22px rgba(48, 47, 43, 0.07);
+      }
+      .qb {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 18px 22px;
+        font:
+          600 1.05rem/1.4 "DM Sans",
+          sans-serif;
+        color: var(--ink);
+        border-radius: 20px;
+      }
+      .qb .tag {
+        display: block;
+        font: 500 0.72rem "DM Sans";
+        color: var(--terra);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 2px;
+      }
+      .pm {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--beige);
+        position: relative;
+        transition:
+          background 0.2s,
+          transform 0.3s;
+      }
+      .pm::before,
+      .pm::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        top: 14px;
+        border-top: 2px solid var(--forest);
+        transition: transform 0.3s;
+      }
+      .pm::after {
+        transform: rotate(90deg);
+      }
+      .item.open .pm {
+        background: var(--forest);
+      }
+      .item.open .pm::before,
+      .item.open .pm::after {
+        border-color: var(--ivory);
+      }
+      .item.open .pm::after {
+        transform: rotate(0);
+      }
+      .ans {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease;
+      }
+      .item.open .ans {
+        grid-template-rows: 1fr;
+      }
+      .ans > div {
+        overflow: hidden;
+      }
+      .ans p {
+        margin: 0;
+        padding: 0 22px 20px;
+        max-width: 70ch;
+      }
+      mark {
+        background: rgba(201, 155, 160, 0.45);
+        color: inherit;
+        border-radius: 3px;
+        padding: 0 1px;
+      }
+      .empty {
+        background: var(--beige);
+        border-radius: 24px;
+        padding: 36px 24px;
+        text-align: center;
+      }
+      .empty h3 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+      }
+      .empty .btn {
+        margin-top: 12px;
+      }
+      .help {
+        padding: 0 0 64px;
+      }
+      .hc {
+        background: var(--forest);
+        color: var(--ivory);
+        border-radius: 40px;
+        padding: 56px 28px;
+        text-align: center;
+        display: grid;
+        gap: 14px;
+        justify-items: center;
+      }
+      .hc h2 {
+        margin: 0;
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        max-width: 640px;
+      }
+      .hc p {
+        margin: 0 0 8px;
+        max-width: 520px;
+      }
+      .qa {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn.ghost-l {
+        background: transparent;
+        color: var(--ivory);
+        border-color: var(--ivory);
+      }
+      .btn.ghost-l:hover {
+        background: var(--ivory);
+        color: var(--forest);
+      }
+      .ql {
+        background: var(--beige);
+        padding: 56px 0;
+      }
+      .ql h2 {
+        font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+        margin-bottom: 20px;
+      }
+      .qks {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .qk {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--ivory);
+        border-radius: 20px;
+        padding: 18px 22px;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .qk:hover {
+        transform: translateY(-3px);
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      .qk b {
+        font:
+          500 1.4rem "Cormorant Garamond",
+          serif;
+      }
+      @media (max-width: 960px) {
+        .qks {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ans,
+        .pm,
+        .pm::before,
+        .pm::after,
+        .item {
+          transition: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        .nav {
+          gap: 8px;
+          height: 64px;
+        }
+        .nav img {
+          height: 44px;
+        }
+        .icons {
+          gap: 4px;
+          margin-left: auto;
+        }
+        .links {
+          top: 64px;
+          max-height: calc(100vh - 64px);
+          overflow: auto;
+          padding: 8px 18px 16px;
+          gap: 0;
+        }
+        .links a {
+          padding: 13px 0;
+          font-size: 1.05rem;
+          border-bottom: 1px solid var(--beige);
+        }
+        .icons .btn {
+          padding: 8px 12px;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        .fh {
+          padding: 28px 0 12px;
+        }
+        .sb {
+          padding: 4px 6px 4px 14px;
+        }
+        .sb input {
+          font-size: 16px;
+        }
+        .tabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          margin: 0 -16px 14px;
+          padding: 2px 16px 8px;
+          scrollbar-width: thin;
+        }
+        .tab {
+          white-space: nowrap;
+          flex: none;
+        }
+        .qb {
+          padding: 15px 16px;
+          font-size: 1rem;
+        }
+        .ans p {
+          padding: 0 16px 18px;
+        }
+        .grp {
+          font-size: 1.45rem;
+        }
+        .hc {
+          padding: 36px 18px;
+          border-radius: 28px;
+        }
+        .qa .btn {
+          flex: 1;
+          text-align: center;
+        }
+        .qks {
+          grid-template-columns: 1fr;
+        }
+        .help {
+          padding-bottom: 40px;
+        }
+        .ql {
+          padding: 40px 0;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .toast {
+          width: max-content;
+          max-width: 90vw;
+          text-align: center;
+        }
+      }
+    </style>
+    <style id="nopic">
+      .icons .hide.keep {
+        display: grid;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      @media (max-width: 960px) {
+        .icons .hide.s {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .icons .hide.w {
+          display: none;
+        }
+      }
+      .foot a {
+        display: block;
+      }
+      .ib {
+        position: relative;
+      }
+      .bdg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/bridge.css" />
+    <style id="no-pictures"></style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav">
+        <a href="#/home"><img src="../assets/logo.jpg" alt="RACHNA logo" /></a>
+        <div class="links" id="links">
+          <a href="#/home">Home</a><a href="#/create">Create Outfit</a
+          ><a href="#/fabrics">Fabrics</a
+          ><a href="#/rewear">Rewear &amp; Reuse</a
+          ><a href="#/tailor">Find a Tailor</a>
+        </div>
+        <div class="icons">
+          <button class="ib hide s" id="sbtn" aria-label="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <button class="ib hide w keep" id="wbtn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"
+              />
+            </svg>
+          </button>
+          <button class="ib hide keep" id="cbtn" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+          <button class="btn" id="login">Login / Sign Up</button>
+          <button
+            class="ib burger"
+            id="burger"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="top">
+      <section class="fh">
+        <div class="wrap narrow">
+          <span class="lab">RACHNA HELP CENTRE</span>
+          <h1>How can we help you today?</h1>
+          <p class="lead">
+            Find answers, understand how RACHNA works and get help with your
+            fashion journey.
+          </p>
+          <div class="sb" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" /></svg
+            ><input
+              id="q"
+              type="search"
+              placeholder="Search for questions, topics or keywords..."
+              aria-label="Search the Help Centre"
+              autocomplete="off"
+            /><button
+              type="button"
+              id="qc"
+              class="qx"
+              aria-label="Clear search"
+              hidden
+            >
+              ✕
+            </button>
+          </div>
+          <p class="note">
+            RACHNA is still being built. Answers describe the planned experience
+            and say clearly when something is not live yet.
+          </p>
+        </div>
+      </section>
+      <section class="body">
+        <div class="wrap narrow">
+          <div
+            class="tabs"
+            id="tabs"
+            role="tablist"
+            aria-label="Help topics"
+          ></div>
+          <div class="tools">
+            <span id="cnt" aria-live="polite"></span
+            ><span
+              ><button class="lk" id="ea" type="button">Expand all</button> ·
+              <button class="lk" id="ca" type="button">
+                Collapse all
+              </button></span
+            >
+          </div>
+          <div id="list"></div>
+        </div>
+      </section>
+      <section class="help">
+        <div class="wrap">
+          <div class="hc">
+            <h2>Couldn’t find what you were looking for?</h2>
+            <p>
+              Every question matters. Get in touch with the RACHNA team and
+              we’ll help you find your way.
+            </p>
+            <div class="qa">
+              <a class="btn light" href="#/contact">Contact Us</a
+              ><a class="btn ghost-l" href="#/home">Explore RACHNA</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="ql">
+        <div class="wrap">
+          <h2>Quick links</h2>
+          <div class="qks">
+            <a class="qk" href="#/create"
+              ><b>Create Your Outfit</b><span aria-hidden="true">→</span></a
+            ><a class="qk" href="#/fabrics"
+              ><b>Fabric Marketplace</b><span aria-hidden="true">→</span></a
+            ><a class="qk" href="#/tailor"
+              ><b>Find a Tailor</b><span aria-hidden="true">→</span></a
+            ><a class="qk" href="#/rewear"
+              ><b>Rewear &amp; Reuse</b><span aria-hidden="true">→</span></a
+            ><a class="qk" href="#/partner"
+              ><b>Become a Partner</b><span aria-hidden="true">→</span></a
+            ><a class="qk" href="#/account"
+              ><b>My Account</b><span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="../assets/logo.jpg" alt="RACHNA logo" />
+            <p class="tl">Imagine it. Create it. Reimagine it.</p>
+            <div style="display: flex; gap: 16px">
+              <a href="#" data-toast="Add your Instagram link here">Instagram</a
+              ><a href="#" data-toast="Add your Pinterest link here"
+                >Pinterest</a
+              ><a href="#" data-toast="Add your Facebook link here">Facebook</a>
+            </div>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <a href="#/create">Create Outfit</a><a href="#/fabrics">Fabrics</a
+            ><a href="#/rewear">Rewear &amp; Reuse</a
+            ><a href="#/tailor">Find a Tailor</a
+            ><a href="#/delivery">Delivery</a
+            ><a href="#/bag">Wishlist &amp; Bag</a>
+          </div>
+          <div>
+            <h4>RACHNA</h4>
+            <a href="#/about">About Us</a><a href="#/contact">Contact Us</a
+            ><a href="#/faq">FAQ &amp; Help Centre</a
+            ><a href="#/partner">Become a Partner</a
+            ><a href="#/account">My Account</a>
+          </div>
+        </div>
+        <div class="copy">© 2026 RACHNA. All rights reserved.</div>
+      </div>
+    </footer>
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+      <div class="box">
+        <h3 id="mt">Welcome to RACHNA</h3>
+        <p style="margin: 0 0 12px">
+          Sign-in is a placeholder in this preview. No account is created.
+        </p>
+        <input type="email" placeholder="Email" aria-label="Email" /><input
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+        />
+        <div class="cta" style="margin-top: 12px">
+          <button class="btn" data-toast="Authentication is not connected yet">
+            Continue</button
+          ><button class="btn ghost" id="close">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script>
+      /* ===== FAQ data: edit answers here. Keep them honest about what is live. ===== */
+      var CATS = [
+        "Getting Started",
+        "Creating an Outfit",
+        "Fabrics & Accessories",
+        "Tailors & Designers",
+        "Rewear & Reuse",
+        "Orders & Delivery",
+        "Partner Registration",
+        "Account & Privacy",
+      ];
+      var FAQ = [
+        [
+          [
+            "What is RACHNA?",
+            "RACHNA is an Indian fashion creation and circular-fashion platform that is being built to connect customers with tailors, designers, fabric suppliers, reuse partners and delivery partners. This website is currently a demonstration of that experience.",
+          ],
+          [
+            "How does RACHNA work?",
+            "The planned journey is: share an inspiration, choose a fabric (new, pre-loved or your own), get matched with a tailor, and receive your finished outfit. Many of these steps are shown as demonstrations while the platform is being built.",
+          ],
+          [
+            "Is RACHNA only for custom clothing?",
+            "No. Alongside custom outfits, RACHNA is planned to include a fabric marketplace, pre-loved fashion, clothing donation and upcycling.",
+          ],
+          [
+            "Do I need an account to explore the platform?",
+            "You can explore the pages without an account. Accounts and sign-in are not live yet, and the My Account page is a demonstration with sample data.",
+          ],
+        ],
+        [
+          [
+            "How can I create my own outfit?",
+            "On the Create Your Outfit page you can upload an inspiration image, describe the outfit, choose a fabric source, set a budget and preview tailor matching. Submitting is a demo for now and does not create a real request.",
+          ],
+          [
+            "Can I upload a Pinterest or Instagram reference image?",
+            "Yes, you can upload a saved image or screenshot (JPG, PNG or WEBP). Pasting a link to a Pinterest or Instagram post is not supported yet.",
+          ],
+          [
+            "Can I use my own fabric?",
+            "Yes, that is part of the idea. The fabric source step includes “My old clothes” and “Mix & match” for using material you already own, alongside new and pre-loved fabric.",
+          ],
+          [
+            "Can I choose a particular colour, neckline or sleeve style?",
+            "Yes. The form lets you describe colour, fabric, neckline and sleeve style, plus extra instructions. What is possible will ultimately depend on the tailor.",
+          ],
+          [
+            "Can I set my own budget?",
+            "Yes, you can enter an approximate budget in INR. In the planned experience, tailors would respond with their own quotations.",
+          ],
+          [
+            "Can I request changes to my design?",
+            "The planned experience lets you discuss and adjust details with your tailor. Messaging and revisions are not built yet, so nothing can be changed through the website today.",
+          ],
+        ],
+        [
+          [
+            "Can I purchase fabric through RACHNA?",
+            "The Fabric Marketplace shows how browsing and buying are planned to work, using sample products. Real purchasing, payments and inventory are not available yet.",
+          ],
+          [
+            "What types of fabrics are available?",
+            "The sample marketplace includes cotton, silk, linen, georgette, chiffon, velvet, organza and printed fabrics. The real range will depend on the suppliers who join.",
+          ],
+          [
+            "Can I find laces, buttons and embroidery accessories?",
+            "The marketplace includes sample accessory categories such as laces and borders, decorative buttons, embroidery patches, tassels, beads and trims.",
+          ],
+          [
+            "How do I know the fabric price and quantity?",
+            "Each sample product shows a price per metre (or per set or pack for accessories) and a minimum order quantity. Real prices and stock would come from registered suppliers.",
+          ],
+        ],
+        [
+          [
+            "How can I find a tailor?",
+            "Use the Find a Tailor page to search sample profiles by location, specialisation, price, rating and availability. Real tailors will appear as partners join.",
+          ],
+          [
+            "Can I see a tailor’s previous work?",
+            "Sample profiles include portfolio previews and a detailed profile view. Real portfolios would be uploaded by the tailors who join.",
+          ],
+          [
+            "How are custom outfit prices decided?",
+            "Tailors are expected to set their own prices. The pages show a starting price and a quote request, and in the planned experience the tailor would reply with a quotation. RACHNA has not set any pricing rules yet.",
+          ],
+          [
+            "Can independent tailors join RACHNA?",
+            "Yes, tailors and independent designers are welcome to look at the Become a Partner page. The application there is a demonstration for now.",
+          ],
+        ],
+        [
+          [
+            "Can I sell my old clothes?",
+            "The Rewear & Reuse page includes a listing form for this. It is a demo for now, so nothing is listed or sold yet.",
+          ],
+          [
+            "How can I donate clothes?",
+            "The Rewear & Reuse page has a donation request form in demo form. Collection services and charity partners are not active, so no donation can be arranged yet.",
+          ],
+          [
+            "Can I transform an old garment into a new outfit?",
+            "Yes, this is a core idea: describe what you would like and work with a tailor to turn an old saree, kurti or dress into something new. The request form is a demo today.",
+          ],
+          [
+            "What does Design With My Wardrobe mean?",
+            "It is a planned feature where you upload photos of clothes you already own and see ideas for new combinations or transformations. The page currently shows sample suggestions only, and no AI analysis is connected.",
+          ],
+          [
+            "Are donated clothes inspected before reuse?",
+            "The planned process includes checking condition, material and suitability, and cleaning items before they are offered for reuse. This is the intended approach and it is not operating yet.",
+          ],
+        ],
+        [
+          [
+            "How does fabric pickup work?",
+            "RACHNA Delivery is a planned service to collect fabric from suppliers for customers or tailors. The delivery page shows a demo request form, and no real pickups are available yet.",
+          ],
+          [
+            "Can finished outfits be delivered to my doorstep?",
+            "Doorstep delivery of finished outfits is part of the planned experience. Availability would depend on launch locations and delivery partners.",
+          ],
+          [
+            "How can I check delivery progress?",
+            "The delivery page and My Account include sample tracking timelines to show the idea. Live tracking is not connected.",
+          ],
+          [
+            "What happens if an item is damaged?",
+            "RACHNA has not published a damage or returns policy yet. Policies will need to be shared before real orders begin. For now, you can send a question through the Contact Us page.",
+          ],
+        ],
+        [
+          [
+            "Who can become a RACHNA partner?",
+            "The planned partners are tailors and designers, fabric and accessory suppliers, reuse and upcycling partners, and delivery partners. Requirements have not been set yet.",
+          ],
+          [
+            "How can tailors register?",
+            "Choose Tailors & Designers on the Become a Partner page and fill in the demo form. Registration is not live yet, and the form does not send your details anywhere.",
+          ],
+          [
+            "Can fabric dealers list their products?",
+            "Fabric dealers and accessory suppliers have a demo registration form and a sample dashboard for inventory. Real product listing is not available yet.",
+          ],
+          [
+            "Can delivery partners join?",
+            "There is a demo form for delivery partners covering vehicle, service area and availability. Real onboarding is not open yet.",
+          ],
+          [
+            "Does submitting an application mean I am verified?",
+            "No. Submitting the demo form does not make you a verified partner. Partner verification has not been built, and nothing is sent when you submit.",
+          ],
+        ],
+        [
+          [
+            "How do I create an account?",
+            "Account creation is not available yet. The Login / Sign Up button is a placeholder, and the My Account page uses sample data.",
+          ],
+          [
+            "Can I edit my profile?",
+            "The My Account page demonstrates profile editing, but changes are kept only in your browser tab during the demo and are not saved.",
+          ],
+          [
+            "Can I save designs and wishlist products?",
+            "The demo includes saved designs and wishlist hearts that work during your visit. Real saved lists will need accounts, which are not live yet.",
+          ],
+          [
+            "How will my uploaded images and personal information be handled?",
+            "In this demonstration, images and details you enter stay in your browser and are not uploaded or stored by RACHNA. A privacy policy for the live service has not been published yet, so please avoid entering sensitive personal information here.",
+          ],
+        ],
+      ];
+      var ITEMS = [];
+      FAQ.forEach(function (g, ci) {
+        g.forEach(function (x, i) {
+          ITEMS.push({ id: "q" + ci + "-" + i, c: ci, q: x[0], a: x[1] });
+        });
+      });
+      var cat = -1,
+        qs = "",
+        open = {};
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+      function terms() {
+        return qs.toLowerCase().split(/\s+/).filter(Boolean);
+      }
+      function hit(it) {
+        var h = (it.q + " " + it.a + " " + CATS[it.c]).toLowerCase();
+        return terms().every(function (t) {
+          return h.indexOf(t) >= 0;
+        });
+      }
+      function hl(s) {
+        var t = terms();
+        var o = esc(s);
+        if (!t.length) return o;
+        t.forEach(function (w) {
+          var e = esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          o = o.replace(
+            new RegExp("(" + e + ")(?![^<]*>)", "gi"),
+            "<mark>$1</mark>",
+          );
+        });
+        return o;
+      }
+      function render() {
+        var all = ITEMS.filter(hit),
+          cnt = CATS.map(function (c, i) {
+            return all.filter(function (x) {
+              return x.c === i;
+            }).length;
+          }),
+          shown = all.filter(function (x) {
+            return cat < 0 || x.c === cat;
+          });
+        $("tabs").innerHTML = ["All topics"]
+          .concat(CATS)
+          .map(function (n, i) {
+            var k = i - 1,
+              c = k < 0 ? all.length : cnt[k];
+            return (
+              '<button class="tab' +
+              (k === cat ? " on" : "") +
+              '" role="tab" aria-selected="' +
+              (k === cat) +
+              '" data-cat="' +
+              k +
+              '">' +
+              esc(n) +
+              (qs ? "<i>" + c + "</i>" : "") +
+              "</button>"
+            );
+          })
+          .join("");
+        $("cnt").textContent =
+          shown.length +
+          " " +
+          (shown.length === 1 ? "question" : "questions") +
+          (qs ? " for “" + qs + "”" : "");
+        var h = "";
+        if (!shown.length) {
+          var other = all.length;
+          h =
+            '<div class="empty"><h3>No results found</h3><p>' +
+            (other && cat >= 0
+              ? "Nothing matches in this topic, but " +
+                other +
+                " " +
+                (other === 1 ? "question matches" : "questions match") +
+                " in other topics."
+              : "We couldn’t find a match" +
+                (qs ? " for “" + esc(qs) + "”" : "") +
+                ". Try different words, or browse a topic above.") +
+            "</p>" +
+            (other && cat >= 0
+              ? '<button class="btn" data-cat="-1">Show all topics</button>'
+              : '<button class="btn ghost" id="rs">Clear search</button>') +
+            '<p style="margin-top:14px">Still stuck? <a class="lk" href="#/contact">Contact the RACHNA team</a>.</p></div>';
+        } else {
+          var last = -1;
+          shown.forEach(function (it) {
+            if (cat < 0 && it.c !== last) {
+              h += '<h2 class="grp">' + esc(CATS[it.c]) + "</h2>";
+              last = it.c;
+            }
+            h +=
+              '<div class="item' +
+              (open[it.id] ? " open" : "") +
+              '" id="' +
+              it.id +
+              '"><button class="qb" aria-expanded="' +
+              !!open[it.id] +
+              '" aria-controls="a-' +
+              it.id +
+              '" data-q="' +
+              it.id +
+              '"><span>' +
+              (qs && cat < 0 ? "" : "") +
+              hl(it.q) +
+              '</span><span class="pm" aria-hidden="true"></span></button><div class="ans" id="a-' +
+              it.id +
+              '" role="region"><div><p>' +
+              hl(it.a) +
+              "</p></div></div></div>";
+          });
+        }
+        $("list").innerHTML = h;
+        $("qc").hidden = !qs;
+      }
+      $("q").addEventListener("input", function () {
+        qs = this.value.trim();
+        render();
+      });
+      $("qc").onclick = function () {
+        $("q").value = "";
+        qs = "";
+        render();
+        $("q").focus();
+      };
+      $("ea").onclick = function () {
+        ITEMS.filter(hit).forEach(function (x) {
+          if (cat < 0 || x.c === cat) open[x.id] = 1;
+        });
+        render();
+      };
+      $("ca").onclick = function () {
+        open = {};
+        render();
+      };
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.q) {
+          var id = b.dataset.q,
+            el = $(id),
+            o = !el.classList.contains("open");
+          if (o) open[id] = 1;
+          else delete open[id];
+          el.classList.toggle("open", o);
+          b.setAttribute("aria-expanded", o);
+        } else if (b.dataset.cat !== undefined) {
+          cat = +b.dataset.cat;
+          render();
+        } else if (b.id === "rs") {
+          $("q").value = "";
+          qs = "";
+          render();
+        }
+      });
+      render();
+    </script>
+    <script id="inj">
+      (function () {
+        var W = "#/wishlist";
+        function g(i) {
+          return document.getElementById(i);
+        }
+        var s = g("sbtn"),
+          w = g("wbtn"),
+          c = g("cbtn");
+        if (s && !s.onclick)
+          s.onclick = function () {
+            toast("Search is coming soon");
+          };
+        if (w && !w.onclick)
+          w.onclick = function () {
+            location.href = W + "#v-wishlist";
+          };
+        if (c && !c.onclick)
+          c.onclick = function () {
+            location.href = W + "#v-bag";
+          };
+        try {
+          var st = JSON.parse(localStorage.getItem("rachna-wishlist-bag-v1"));
+          if (st && st.wl) {
+            [
+              [w, st.wl.length],
+              [
+                c,
+                (st.bag || []).reduce(function (a, b) {
+                  return a + (+b.qty || 0);
+                }, 0),
+              ],
+            ].forEach(function (p) {
+              if (p[0] && p[1] && !p[0].querySelector(".bdg")) {
+                var e = document.createElement("span");
+                e.className = "bdg";
+                e.textContent = p[1];
+                p[0].appendChild(e);
+              }
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      var __PG = "faq";
+    </script>
+    <script src="../assets/bridge.js"></script>
+  </body>
+</html>

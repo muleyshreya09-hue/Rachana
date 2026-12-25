@@ -1,0 +1,33 @@
+.ib {
+  position: relative;
+}
+.icons .hide.keep {
+  display: grid !important;
+}
+.bdg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #bd806a;
+  color: #fff;
+  font:
+    600 0.65rem "DM Sans",
+    sans-serif;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+.bdg[hidden] {
+  display: none !important;
+}
+.links .xl {
+  display: none;
+}
+@media (max-width: 960px) {
+  .links .xl {
+    display: block;
+  }
+}

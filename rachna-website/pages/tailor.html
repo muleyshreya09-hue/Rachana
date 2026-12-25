@@ -1,0 +1,2519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Find a Tailor – RACHNA</title>
+    <meta
+      name="claude:search"
+      content="Find a Tailor page for RACHNA, an Indian fashion platform: search and filter sample tailor profiles by location, specialisation, price, rating and availability, view sample portfolios, request a sample quote, and try a demo tailor registration form. Demonstration data only."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      .eyebrow {
+        color: var(--terra);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        margin: 0 0 12px;
+      }
+      .note {
+        font-size: 0.88rem;
+        opacity: 0.8;
+        margin: 12px 0 0;
+      }
+      section h2 {
+        margin-bottom: 22px;
+      }
+      section.tight {
+        padding: 48px 0;
+      }
+      .soft {
+        background: var(--beige);
+      }
+      .mh {
+        padding: 56px 0 40px;
+      }
+      .mhg {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .mh h1 {
+        font-size: clamp(2.4rem, 6vw, 4.4rem);
+        margin-bottom: 16px;
+      }
+      .lead {
+        font-size: 1.1rem;
+        margin: 0 0 26px;
+        max-width: 520px;
+      }
+      .hs {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 8px;
+        background: #fff;
+        border: 1.5px solid var(--beige);
+        border-radius: 26px;
+        padding: 8px;
+        max-width: 640px;
+      }
+      .hs input,
+      .hs select {
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        color: var(--ink);
+        padding: 10px 12px;
+        outline: 0;
+      }
+      .hs:focus-within {
+        border-color: var(--sage);
+      }
+      .studio {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1.2fr 1fr;
+        gap: 12px;
+        height: 440px;
+      }
+      .s1 {
+        grid-row: span 2;
+        border-radius: 150px 150px 22px 22px;
+      }
+      .s2 {
+        border-radius: 22px;
+      }
+      .s3 {
+        border-radius: 22px 22px 80px 22px;
+      }
+      .s4 {
+        display: none;
+      }
+      .cats {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 14px;
+      }
+      .cat {
+        height: 170px;
+        border-radius: 20px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-end;
+        padding: 0;
+        overflow: hidden;
+        transition: transform 0.25s;
+      }
+      .cat:hover {
+        transform: translateY(-5px);
+      }
+      .cat.on {
+        border-color: var(--forest);
+      }
+      .cat span {
+        width: 100%;
+        padding: 10px 14px;
+        background: rgba(245, 240, 231, 0.93);
+        font:
+          600 1.15rem "Cormorant Garamond",
+          serif;
+        color: var(--ink);
+        text-align: left;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .filters label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        display: grid;
+        gap: 4px;
+      }
+      .filters input,
+      .filters select,
+      .fld input,
+      .fld select,
+      .fld textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid var(--beige);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+      }
+      .filters input:focus,
+      .filters select:focus,
+      .fld input:focus,
+      .fld select:focus,
+      .fld textarea:focus {
+        outline: 2px solid var(--sage);
+      }
+      .chip {
+        background: var(--beige);
+        border: 0;
+        border-radius: 999px;
+        padding: 8px 14px;
+        cursor: pointer;
+        font: 500 0.85rem "DM Sans";
+        color: var(--ink);
+      }
+      .chip.clr {
+        background: none;
+        text-decoration: underline;
+        color: var(--forest);
+        justify-self: start;
+        align-self: end;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 22px;
+        margin-top: 14px;
+      }
+      .tc {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 24px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .tc:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px rgba(48, 47, 43, 0.1);
+      }
+      .hd {
+        height: 130px;
+        position: relative;
+      }
+      .av {
+        position: absolute;
+        left: 18px;
+        bottom: -30px;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        border: 4px solid #fbf8f2;
+        display: grid;
+        place-items: center;
+        font:
+          600 1.5rem "Cormorant Garamond",
+          serif;
+        color: var(--ink);
+      }
+      .tb {
+        padding: 40px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .tb h3 {
+        font-size: 1.5rem;
+      }
+      .tb p {
+        margin: 0;
+      }
+      .badge {
+        background: var(--rose);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 999px;
+        align-self: flex-start;
+        display: inline-block;
+      }
+      .sub {
+        font-size: 0.88rem;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tags span {
+        background: var(--beige);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        padding: 3px 10px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.88rem;
+        flex-wrap: wrap;
+      }
+      .price {
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .pf {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin: 4px 0;
+      }
+      .pf div {
+        aspect-ratio: 1;
+        border-radius: 10px;
+      }
+      .btns {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 8px;
+      }
+      .btns .btn {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+      .empty {
+        grid-column: 1/-1;
+        background: var(--beige);
+        border-radius: 22px;
+        padding: 36px;
+        text-align: center;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin-top: 44px;
+        position: relative;
+      }
+      .steps::before {
+        content: "";
+        position: absolute;
+        top: 28px;
+        left: 12%;
+        right: 12%;
+        border-top: 2px dashed var(--sage);
+      }
+      .step {
+        text-align: center;
+        position: relative;
+      }
+      .dot {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--ivory);
+        border: 2px solid var(--forest);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 14px;
+        font:
+          600 1.4rem "Cormorant Garamond",
+          serif;
+        color: var(--forest);
+      }
+      .step h3 {
+        font-size: 1.4rem;
+      }
+      .step p {
+        margin: 6px 0 0;
+        font-size: 0.93rem;
+      }
+      .dark {
+        background: var(--forest);
+        color: var(--ivory);
+        border-radius: 40px;
+        margin: 48px 16px;
+      }
+      .pg {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .dark h2 {
+        font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+      .btn.ghost-l {
+        background: transparent;
+        color: var(--ivory);
+        border-color: var(--ivory);
+      }
+      .btn.ghost-l:hover {
+        background: var(--ivory);
+        color: var(--forest);
+      }
+      .rf {
+        background: var(--ivory);
+        color: var(--ink);
+        border-radius: 28px;
+        padding: 26px;
+        display: grid;
+        gap: 14px;
+      }
+      .rf .fld label,
+      .rf > .fld > label {
+        color: var(--ink);
+      }
+      .cks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .ck {
+        position: relative;
+      }
+      .ck input {
+        position: absolute;
+        opacity: 0;
+      }
+      .ck span {
+        display: inline-block;
+        background: var(--beige);
+        border: 1.5px solid transparent;
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 0.84rem;
+        cursor: pointer;
+      }
+      .ck input:checked + span {
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      .ck input:focus-visible + span {
+        outline: 2px solid var(--terra);
+      }
+      form {
+        display: grid;
+        gap: 14px;
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      .fld {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .fld label {
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .err {
+        color: #a4402f;
+        font-size: 0.85rem;
+      }
+      .err:empty {
+        display: none;
+      }
+      .dz {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+        border: 2px dashed var(--sage);
+        border-radius: 20px;
+        padding: 28px 14px;
+        cursor: pointer;
+        color: var(--forest);
+        background: var(--ivory);
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .dz:hover,
+      .dz.drag {
+        border-color: var(--terra);
+        background: var(--beige);
+      }
+      .dz small {
+        color: var(--ink);
+        opacity: 0.75;
+      }
+      .thumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .th {
+        position: relative;
+        width: 84px;
+        height: 84px;
+      }
+      .th img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .th button {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--forest);
+        color: var(--ivory);
+        cursor: pointer;
+      }
+      .box.wide {
+        max-width: 760px;
+        max-height: 92vh;
+        overflow: auto;
+        position: relative;
+      }
+      .mx {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+      }
+      .box h3 {
+        font-size: 2rem;
+      }
+      .ph {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-right: 36px;
+      }
+      .ph .av {
+        position: static;
+        flex: none;
+      }
+      .ph h3 {
+        margin: 0;
+      }
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .gal div {
+        aspect-ratio: 1;
+        border-radius: 14px;
+      }
+      .box h4 {
+        margin: 18px 0 6px;
+        font: 600 1rem "DM Sans";
+        color: var(--forest);
+      }
+      .box p {
+        margin: 4px 0;
+      }
+      .svc {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 14px;
+        font-size: 0.92rem;
+      }
+      .svc b {
+        font-weight: 600;
+      }
+      .rev {
+        background: var(--beige);
+        border-radius: 14px;
+        padding: 12px;
+        margin: 8px 0;
+        font-size: 0.9rem;
+      }
+      .box dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 14px;
+        font-size: 0.92rem;
+      }
+      .box dt {
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .box dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 960px) {
+        .mhg,
+        .pg {
+          grid-template-columns: 1fr;
+        }
+        .studio {
+          height: 300px;
+        }
+        .filters {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+        .steps {
+          grid-template-columns: 1fr 1fr;
+          row-gap: 30px;
+        }
+        .steps::before {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        section {
+          padding: 44px 0;
+        }
+        section.tight {
+          padding: 32px 0;
+        }
+        section h2 {
+          margin-bottom: 16px;
+        }
+        .nav {
+          gap: 8px;
+          height: 64px;
+        }
+        .nav img {
+          height: 44px;
+        }
+        .icons {
+          gap: 4px;
+          margin-left: auto;
+        }
+        .links {
+          top: 64px;
+          max-height: calc(100vh - 64px);
+          overflow: auto;
+          padding: 8px 18px 16px;
+          gap: 0;
+        }
+        .links a {
+          padding: 13px 0;
+          font-size: 1.05rem;
+          border-bottom: 1px solid var(--beige);
+        }
+        .ib {
+          min-width: 40px;
+          min-height: 40px;
+          place-items: center;
+        }
+        .icons .btn {
+          padding: 8px 12px;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        .mh {
+          padding: 28px 0 20px;
+        }
+        .mhg {
+          gap: 24px;
+        }
+        .studio {
+          height: 230px;
+        }
+        .s1 {
+          border-radius: 100px 100px 18px 18px;
+        }
+        .hs {
+          grid-template-columns: 1fr;
+          border-radius: 22px;
+        }
+        .hs input,
+        .hs select {
+          border-bottom: 1px solid var(--beige);
+          font-size: 16px;
+        }
+        .hs .btn {
+          width: 100%;
+        }
+        .cats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .cat {
+          height: 130px;
+        }
+        .cat span {
+          font-size: 1rem;
+          padding: 8px 10px;
+        }
+        .filters {
+          grid-template-columns: 1fr 1fr;
+        }
+        .filters input,
+        .filters select,
+        .fld input,
+        .fld select,
+        .fld textarea {
+          font-size: 16px;
+          padding: 13px 14px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+          row-gap: 20px;
+        }
+        .step {
+          display: grid;
+          grid-template-columns: 56px 1fr;
+          column-gap: 14px;
+          text-align: left;
+        }
+        .dot {
+          grid-row: span 2;
+          margin: 0;
+        }
+        .dark {
+          margin: 28px 8px;
+          border-radius: 28px;
+        }
+        .rf {
+          padding: 20px 16px;
+        }
+        .cta .btn {
+          flex: 1;
+          text-align: center;
+        }
+        .rf .btn {
+          width: 100%;
+        }
+        .fgrid {
+          grid-template-columns: 1fr;
+        }
+        .gal {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .box {
+          padding: 22px 18px;
+        }
+        .box.wide {
+          max-height: 94vh;
+        }
+        .ph .av {
+          width: 56px;
+          height: 56px;
+          font-size: 1.2rem;
+        }
+        .th {
+          width: 76px;
+          height: 76px;
+        }
+        .th button {
+          width: 30px;
+          height: 30px;
+          top: -8px;
+          right: -8px;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .toast {
+          width: max-content;
+          max-width: 90vw;
+          text-align: center;
+        }
+      }
+    </style>
+    <style id="nopic">
+      .icons .hide.keep {
+        display: grid;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      @media (max-width: 960px) {
+        .icons .hide.s {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .icons .hide.w {
+          display: none;
+        }
+      }
+      .foot a {
+        display: block;
+      }
+      .ib {
+        position: relative;
+      }
+      .bdg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .studio,
+      .gal,
+      .pf {
+        display: none;
+      }
+      .mhg {
+        grid-template-columns: 1fr;
+      }
+      .hd {
+        height: 70px;
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/bridge.css" />
+    <style id="no-pictures">
+      .studio,
+      .pf,
+      .gal {
+        display: none;
+      }
+      .mhg {
+        grid-template-columns: 1fr;
+      }
+      .cat {
+        height: 84px;
+        background-image: none !important;
+        background-color: var(--beige);
+      }
+      .hd {
+        height: 56px;
+        background-image: none !important;
+        background-color: var(--beige);
+      }
+      .av {
+        background-image: none !important;
+        background-color: var(--rose);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav">
+        <a href="#/home"><img src="../assets/logo.jpg" alt="RACHNA logo" /></a>
+        <div class="links" id="links">
+          <a href="#/home">Home</a><a href="#/create">Create Outfit</a
+          ><a href="#/fabrics">Fabrics</a
+          ><a href="#/rewear">Rewear &amp; Reuse</a
+          ><a href="#/tailor" aria-current="page">Find a Tailor</a>
+        </div>
+        <div class="icons">
+          <button class="ib hide s" id="sbtn" aria-label="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <button class="ib hide w keep" id="wbtn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"
+              />
+            </svg>
+          </button>
+          <button class="ib hide keep" id="cbtn" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+          <button class="btn" id="login">Login / Sign Up</button>
+          <button
+            class="ib burger"
+            id="burger"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="top">
+      <section class="mh">
+        <div class="wrap mhg">
+          <div>
+            <p class="eyebrow">Find a Tailor</p>
+            <h1>Meet the hands behind your imagination.</h1>
+            <p class="lead">
+              Discover skilled tailors and designers who can turn your
+              inspiration into something uniquely yours.
+            </p>
+            <form class="hs" id="hf">
+              <input
+                id="h-loc"
+                type="search"
+                placeholder="City or area"
+                aria-label="Location"
+              /><select id="h-spec" aria-label="Specialisation">
+                <option value="">All specialisations</option>
+                <option>Blouse Specialists</option>
+                <option>Kurtis & Suits</option>
+                <option>Dresses & Gowns</option>
+                <option>Co-ord Sets</option>
+                <option>Saree & Ethnic Wear</option>
+                <option>Alterations</option>
+                <option>Bridal Wear</option>
+                <option>Custom Designs</option></select
+              ><button class="btn" type="submit">Search</button>
+            </form>
+            <p class="note">
+              All tailors, ratings and prices on this page are sample
+              demonstration data.
+            </p>
+          </div>
+          <div
+            class="studio"
+            role="img"
+            aria-label="Illustration of a tailoring studio built from sample fabric swatches"
+          >
+            <div class="s1" data-look="sheen" data-color="Red"></div>
+            <div class="s2" data-look="weave" data-color="Sage Green"></div>
+            <div class="s3" data-look="floral" data-color="Pink"></div>
+            <div class="s4" data-look="satin" data-color="Yellow"></div>
+          </div>
+        </div>
+      </section>
+      <section id="cats" class="tight">
+        <div class="wrap">
+          <h2>Find a specialist</h2>
+          <div class="cats" id="catg"></div>
+        </div>
+      </section>
+      <section id="results" class="tight">
+        <div class="wrap">
+          <h2>Featured tailors</h2>
+          <div class="filters">
+            <label
+              >Tailor name<input
+                id="f-q"
+                type="search"
+                placeholder="Search by name" /></label
+            ><label
+              >Location<input
+                id="f-loc"
+                type="search"
+                placeholder="City or area" /></label
+            ><label
+              >Specialisation<select id="f-spec">
+                <option value="">All</option>
+                <option>Blouse Specialists</option>
+                <option>Kurtis & Suits</option>
+                <option>Dresses & Gowns</option>
+                <option>Co-ord Sets</option>
+                <option>Saree & Ethnic Wear</option>
+                <option>Alterations</option>
+                <option>Bridal Wear</option>
+                <option>Custom Designs</option>
+              </select></label
+            ><label
+              >Starting price<select id="f-price">
+                <option value="">Any price</option>
+                <option value="0-500">Under ₹500</option>
+                <option value="500-1000">₹500 to ₹1,000</option>
+                <option value="1000-2000">₹1,000 to ₹2,000</option>
+                <option value="2000-">Above ₹2,000</option>
+              </select></label
+            ><label
+              >Minimum rating<select id="f-rate">
+                <option value="">Any rating</option>
+                <option>4.0</option>
+                <option>4.5</option>
+                <option>4.8</option>
+              </select></label
+            ><label
+              >Availability (sample)<select id="f-av">
+                <option value="">Any</option>
+                <option>Accepting requests</option>
+                <option>Limited slots</option>
+                <option>Waitlist</option>
+              </select></label
+            ><button class="chip clr" id="fr" type="button">Reset</button>
+          </div>
+          <p class="note" id="fc"></p>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+      <section id="how" class="soft">
+        <div class="wrap">
+          <h2 style="text-align: center">How it works</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="dot">1</div>
+              <h3>Discover</h3>
+              <p>Find a tailor who matches your needs.</p>
+            </div>
+            <div class="step">
+              <div class="dot">2</div>
+              <h3>Share</h3>
+              <p>Upload your inspiration and requirements.</p>
+            </div>
+            <div class="step">
+              <div class="dot">3</div>
+              <h3>Receive</h3>
+              <p>Get a quotation and timeline.</p>
+            </div>
+            <div class="step">
+              <div class="dot">4</div>
+              <h3>Create</h3>
+              <p>Work with the tailor to bring your outfit to life.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="partner" class="dark">
+        <div class="wrap pg">
+          <div>
+            <h2>Are you a talented tailor or designer?</h2>
+            <p>
+              Join RACHNA, showcase your craftsmanship and connect with
+              customers looking for unique custom creations.
+            </p>
+            <div class="cta">
+              <button class="btn light" data-go="reg">Join as a Tailor</button
+              ><button class="btn ghost-l" data-go="reg" data-focus="in-upr">
+                Upload Portfolio
+              </button>
+            </div>
+          </div>
+          <form class="rf" id="reg" novalidate>
+            <span class="badge"
+              >Demonstration form · no registration happens yet</span
+            >
+            <div class="fld">
+              <label for="r-name">Name</label
+              ><input id="r-name" type="text" placeholder="" /><span
+                class="err"
+                id="e-r-name"
+              ></span>
+            </div>
+            <div class="fld">
+              <label for="r-loc">Location</label
+              ><input id="r-loc" type="text" placeholder="City or area" /><span
+                class="err"
+                id="e-r-loc"
+              ></span>
+            </div>
+            <div class="fld">
+              <label for="r-contact">Contact details</label
+              ><input
+                id="r-contact"
+                type="text"
+                placeholder="Email or 10-digit mobile number"
+              /><span class="err" id="e-r-contact"></span>
+            </div>
+            <div class="fld">
+              <label>Specialisations</label>
+              <div class="cks">
+                <label class="ck"
+                  ><input
+                    type="checkbox"
+                    name="r-spec"
+                    value="Blouse Specialists"
+                  /><span>Blouse Specialists</span></label
+                ><label class="ck"
+                  ><input
+                    type="checkbox"
+                    name="r-spec"
+                    value="Kurtis & Suits"
+                  /><span>Kurtis & Suits</span></label
+                ><label class="ck"
+                  ><input
+                    type="checkbox"
+                    name="r-spec"
+                    value="Dresses & Gowns"
+                  /><span>Dresses & Gowns</span></label
+                ><label class="ck"
+                  ><input
+                    type="checkbox"
+                    name="r-spec"
+                    value="Co-ord Sets"
+                  /><span>Co-ord Sets</span></label
+                ><label class="ck"
+                  ><input
+                    type="checkbox"
+                    name="r-spec"
+                    value="Saree & Ethnic Wear"
+                  /><span>Saree & Ethnic Wear</span></label
+                ><label class="ck"
+                  ><input
+                    type="checkbox"
+                    name="r-spec"
+                    value="Alterations"
+                  /><span>Alterations</span></label
+                ><label class="ck"
+                  ><input
+                    type="checkbox"
+                    name="r-spec"
+                    value="Bridal Wear"
+                  /><span>Bridal Wear</span></label
+                ><label class="ck"
+                  ><input
+                    type="checkbox"
+                    name="r-spec"
+                    value="Custom Designs"
+                  /><span>Custom Designs</span></label
+                >
+              </div>
+              <span class="err" id="e-r-spec"></span>
+            </div>
+            <div class="fld">
+              <label for="r-exp">Years of experience</label
+              ><input
+                id="r-exp"
+                type="number"
+                placeholder=""
+                min="0"
+                max="60"
+                inputmode="numeric"
+              /><span class="err" id="e-r-exp"></span>
+            </div>
+            <div class="fld">
+              <label for="r-price">Starting price (₹)</label
+              ><input
+                id="r-price"
+                type="number"
+                placeholder=""
+                min="50"
+                inputmode="numeric"
+              /><span class="err" id="e-r-price"></span>
+            </div>
+            <div class="fld">
+              <label>Portfolio images</label>
+              <div class="upl" data-k="upr" data-max="8">
+                <label class="dz" for="in-upr" tabindex="0"
+                  ><b>Drag &amp; drop photos here, or click to browse</b
+                  ><small
+                    >JPG, PNG or WEBP, up to 8 MB, max 8 photos</small
+                  ></label
+                ><input
+                  type="file"
+                  id="in-upr"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  hidden
+                />
+                <div class="thumbs"></div>
+                <span class="err" id="e-upr"></span>
+              </div>
+            </div>
+            <button class="btn light" type="submit">
+              Submit Demo Registration
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <div
+      class="modal"
+      id="pm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Tailor profile"
+    >
+      <div class="box wide" id="pb"></div>
+    </div>
+    <div
+      class="modal"
+      id="qm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qt"
+    >
+      <div class="box wide">
+        <button class="ib mx" data-x aria-label="Close">✕</button>
+        <h3 id="qt">Request a quote</h3>
+        <p class="note" id="qfor"></p>
+        <form id="qf" novalidate>
+          <div class="fld">
+            <label for="q-type">Outfit type</label
+            ><select id="q-type">
+              <option value="">Select</option>
+              <option>Blouse Specialists</option>
+              <option>Kurtis & Suits</option>
+              <option>Dresses & Gowns</option>
+              <option>Co-ord Sets</option>
+              <option>Saree & Ethnic Wear</option>
+              <option>Alterations</option>
+              <option>Bridal Wear</option>
+              <option>Custom Designs</option>
+              <option>Other</option></select
+            ><span class="err" id="e-q-type"></span>
+          </div>
+          <div class="upl" data-k="upq" data-max="1">
+            <label class="dz" for="in-upq" tabindex="0"
+              ><b>Upload an inspiration image (optional)</b
+              ><small>JPG, PNG or WEBP, up to 8 MB</small></label
+            ><input
+              type="file"
+              id="in-upq"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+            />
+            <div class="thumbs"></div>
+            <span class="err" id="e-upq"></span>
+          </div>
+          <div class="fld">
+            <label for="q-req">Stitching requirements</label
+            ><textarea
+              id="q-req"
+              rows="3"
+              placeholder="Fit, length, neckline, sleeves, lining, fabric you will provide…"
+            ></textarea
+            ><span class="err" id="e-q-req"></span>
+          </div>
+          <div class="fgrid">
+            <div class="fld">
+              <label for="q-bud">Approximate budget (₹)</label
+              ><input
+                id="q-bud"
+                type="number"
+                placeholder=""
+                min="300"
+                inputmode="numeric"
+              /><span class="err" id="e-q-bud"></span>
+            </div>
+            <div class="fld">
+              <label for="q-date">Preferred completion date</label
+              ><input id="q-date" type="date" placeholder="" /><span
+                class="err"
+                id="e-q-date"
+              ></span>
+            </div>
+            <div class="fld">
+              <label for="q-fit">Measurement or fitting preferences</label
+              ><select id="q-fit">
+                <option value="">Select</option>
+                <option>I will share my measurements</option>
+                <option>Please visit for a fitting</option>
+                <option>Use a standard size</option>
+                <option>Not sure yet</option></select
+              ><span class="err" id="e-q-fit"></span>
+            </div>
+          </div>
+          <div class="fld">
+            <label for="q-more">Additional instructions</label
+            ><textarea
+              id="q-more"
+              rows="2"
+              placeholder="Anything else the tailor should know"
+            ></textarea
+            ><span class="err" id="e-q-more"></span>
+          </div>
+          <button class="btn" type="submit">Submit Request</button>
+        </form>
+      </div>
+    </div>
+    <div
+      class="modal"
+      id="cm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ct"
+    >
+      <div class="box" id="cb"></div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="../assets/logo.jpg" alt="RACHNA logo" />
+            <p class="tl">Imagine it. Create it. Reimagine it.</p>
+            <div style="display: flex; gap: 16px">
+              <a href="#" data-toast="Add your Instagram link here">Instagram</a
+              ><a href="#" data-toast="Add your Pinterest link here"
+                >Pinterest</a
+              ><a href="#" data-toast="Add your Facebook link here">Facebook</a>
+            </div>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <a href="#/create">Create Outfit</a><a href="#/fabrics">Fabrics</a
+            ><a href="#/rewear">Rewear &amp; Reuse</a
+            ><a href="#/tailor">Find a Tailor</a
+            ><a href="#/delivery">Delivery</a
+            ><a href="#/bag">Wishlist &amp; Bag</a>
+          </div>
+          <div>
+            <h4>RACHNA</h4>
+            <a href="#/about">About Us</a><a href="#/contact">Contact Us</a
+            ><a href="#/faq">FAQ &amp; Help Centre</a
+            ><a href="#/partner">Become a Partner</a
+            ><a href="#/account">My Account</a>
+          </div>
+        </div>
+        <div class="copy">© 2026 RACHNA. All rights reserved.</div>
+      </div>
+    </footer>
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+      <div class="box">
+        <h3 id="mt">Welcome to RACHNA</h3>
+        <p style="margin: 0 0 12px">
+          Sign-in is a placeholder in this preview. No account is created.
+        </p>
+        <input type="email" placeholder="Email" aria-label="Email" /><input
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+        />
+        <div class="cta" style="margin-top: 12px">
+          <button class="btn" data-toast="Authentication is not connected yet">
+            Continue</button
+          ><button class="btn ghost" id="close">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script>
+      var OK = ["image/jpeg", "image/png", "image/webp"];
+      var SPECS = [
+        "Blouse Specialists",
+        "Kurtis & Suits",
+        "Dresses & Gowns",
+        "Co-ord Sets",
+        "Saree & Ethnic Wear",
+        "Alterations",
+        "Bridal Wear",
+        "Custom Designs",
+      ];
+      var CATLOOK = [
+        ["sheen", "Pink"],
+        ["floral", "Sage Green"],
+        ["satin", "Blue"],
+        ["check", "Ivory"],
+        ["sheen", "Red"],
+        ["weave", "Yellow"],
+        ["satin", "Ivory"],
+        ["floral", "Multicolour"],
+      ];
+      /* ===== Sample data (fictional): replace with backend data later ===== */
+      var TAILORS = [
+        {
+          id: 1,
+          n: "Meera Joshi Tailors",
+          loc: "Pune, Maharashtra",
+          sp: [0, 4, 6],
+          r: 4.8,
+          from: 600,
+          days: "7 to 10 days",
+          av: "Accepting requests",
+          hrs: "Mon to Sat, 10:00 to 19:00",
+          about:
+            "A sample profile for a boutique studio focused on structured blouses and festive saree styling.",
+          sv: [
+            ["Blouse stitching", "₹600 to ₹1,500"],
+            ["Padded or corset blouse", "₹1,200 to ₹2,500"],
+            ["Saree fall and pico", "₹150 to ₹300"],
+          ],
+          look: ["sheen", "Red"],
+          pf: [
+            ["sheen", "Red"],
+            ["satin", "Pink"],
+            ["sheen", "Blue"],
+            ["floral", "Yellow"],
+            ["satin", "Ivory"],
+            ["velvet", "Black"],
+          ],
+        },
+        {
+          id: 2,
+          n: "Rukhsar Atelier",
+          loc: "Hyderabad, Telangana",
+          sp: [1, 3],
+          r: 4.6,
+          from: 850,
+          days: "10 to 14 days",
+          av: "Limited slots",
+          hrs: "Mon to Sat, 11:00 to 20:00",
+          about:
+            "A sample atelier profile for kurtis, salwar suits and everyday co-ords.",
+          sv: [
+            ["Kurti stitching", "₹850 to ₹1,800"],
+            ["Salwar suit set", "₹1,500 to ₹3,200"],
+            ["Co-ord set", "₹1,800 to ₹3,500"],
+          ],
+          look: ["floral", "Sage Green"],
+          pf: [
+            ["floral", "Pink"],
+            ["weave", "Sage Green"],
+            ["check", "Blue"],
+            ["stripe", "Ivory"],
+            ["floral", "Yellow"],
+            ["weave", "Ivory"],
+          ],
+        },
+        {
+          id: 3,
+          n: "Kavita Das Designs",
+          loc: "Kolkata, West Bengal",
+          sp: [2, 7],
+          r: 4.9,
+          from: 2200,
+          days: "3 to 4 weeks",
+          av: "Waitlist",
+          hrs: "Tue to Sun, 10:00 to 18:00",
+          about:
+            "A sample designer profile for gowns and one-of-a-kind custom creations.",
+          sv: [
+            ["Dress", "₹2,200 to ₹5,000"],
+            ["Gown", "₹4,500 to ₹12,000"],
+            ["Design consultation", "₹500"],
+          ],
+          look: ["satin", "Blue"],
+          pf: [
+            ["satin", "Blue"],
+            ["crinkle", "Pink"],
+            ["velvet", "Red"],
+            ["organza", "Ivory"],
+            ["satin", "Black"],
+            ["crinkle", "Yellow"],
+          ],
+        },
+        {
+          id: 4,
+          n: "Sunil Kumar Tailoring House",
+          loc: "Nagpur, Maharashtra",
+          sp: [1, 5],
+          r: 4.4,
+          from: 350,
+          days: "5 to 7 days",
+          av: "Accepting requests",
+          hrs: "Mon to Sat, 09:30 to 20:00",
+          about:
+            "A sample profile for everyday suits, kurtas and quick alterations.",
+          sv: [
+            ["Plain kurta stitching", "₹350 to ₹800"],
+            ["Suit set", "₹900 to ₹2,000"],
+            ["Hem or fit alteration", "₹80 to ₹400"],
+          ],
+          look: ["weave", "Ivory"],
+          pf: [
+            ["weave", "Ivory"],
+            ["stripe", "Blue"],
+            ["check", "Sage Green"],
+            ["weave", "Yellow"],
+            ["stripe", "Black"],
+            ["check", "Ivory"],
+          ],
+        },
+        {
+          id: 5,
+          n: "Priyanka Bridal Studio",
+          loc: "Jaipur, Rajasthan",
+          sp: [6, 4, 0],
+          r: 4.9,
+          from: 3500,
+          days: "4 to 6 weeks",
+          av: "Limited slots",
+          hrs: "Mon to Sat, 11:00 to 19:00",
+          about:
+            "A sample bridal studio profile for lehengas, heavy blouses and trousseau pieces.",
+          sv: [
+            ["Bridal blouse", "₹3,500 to ₹8,000"],
+            ["Lehenga stitching", "₹6,000 to ₹18,000"],
+            ["Fitting sessions", "Included"],
+          ],
+          look: ["sheen", "Pink"],
+          pf: [
+            ["sheen", "Pink"],
+            ["velvet", "Red"],
+            ["sheen", "Red"],
+            ["satin", "Yellow"],
+            ["organza", "Ivory"],
+            ["sheen", "Blue"],
+          ],
+        },
+        {
+          id: 6,
+          n: "Anwar & Sons Alterations",
+          loc: "Delhi, NCR",
+          sp: [5],
+          r: 4.5,
+          from: 80,
+          days: "1 to 3 days",
+          av: "Accepting requests",
+          hrs: "Mon to Sun, 10:00 to 21:00",
+          about: "A sample profile for fast, careful alterations and repairs.",
+          sv: [
+            ["Hem or length", "₹80 to ₹250"],
+            ["Resizing a garment", "₹250 to ₹800"],
+            ["Zip or lining repair", "₹100 to ₹400"],
+          ],
+          look: ["stripe", "Black"],
+          pf: [
+            ["check", "Black"],
+            ["weave", "Blue"],
+            ["stripe", "Ivory"],
+            ["weave", "Red"],
+            ["check", "Sage Green"],
+            ["stripe", "Yellow"],
+          ],
+        },
+        {
+          id: 7,
+          n: "Lakshmi Ethnic Boutique",
+          loc: "Chennai, Tamil Nadu",
+          sp: [4, 0, 1],
+          r: 4.7,
+          from: 700,
+          days: "10 to 12 days",
+          av: "Accepting requests",
+          hrs: "Mon to Sat, 10:00 to 19:30",
+          about:
+            "A sample boutique profile for silk blouses, pavadai sets and ethnic suits.",
+          sv: [
+            ["Silk blouse", "₹700 to ₹2,200"],
+            ["Ethnic suit", "₹1,400 to ₹3,000"],
+            ["Saree finishing", "₹150 to ₹350"],
+          ],
+          look: ["sheen", "Sage Green"],
+          pf: [
+            ["sheen", "Sage Green"],
+            ["satin", "Yellow"],
+            ["sheen", "Red"],
+            ["floral", "Pink"],
+            ["satin", "Blue"],
+            ["sheen", "Ivory"],
+          ],
+        },
+        {
+          id: 8,
+          n: "Studio Neel",
+          loc: "Mumbai, Maharashtra",
+          sp: [3, 7, 2],
+          r: 4.7,
+          from: 1500,
+          days: "2 to 3 weeks",
+          av: "Limited slots",
+          hrs: "Tue to Sat, 12:00 to 20:00",
+          about:
+            "A sample design studio profile for modern co-ords and made-to-order experiments.",
+          sv: [
+            ["Co-ord set", "₹1,500 to ₹3,800"],
+            ["Custom design", "₹2,000 to ₹6,000"],
+            ["Upcycling consultation", "₹400"],
+          ],
+          look: ["check", "Blue"],
+          pf: [
+            ["check", "Blue"],
+            ["stripe", "Ivory"],
+            ["weave", "Sage Green"],
+            ["crinkle", "Pink"],
+            ["organza", "Yellow"],
+            ["check", "Black"],
+          ],
+        },
+      ];
+      var REVIEWS = [
+        "Sample review: Clear communication and neat finishing.",
+        "Sample review: Delivered a close match to the inspiration photo.",
+        "Sample review: Good fit after one adjustment.",
+        "Sample review: Friendly and easy to work with.",
+      ];
+      var HEX = {
+        Ivory: "#EFE6D2",
+        Pink: "#E8A9B4",
+        "Sage Green": "#89977D",
+        Blue: "#5B7DA8",
+        Red: "#B5372F",
+        Yellow: "#E3B93C",
+        Black: "#2B2A27",
+        Multicolour:
+          "linear-gradient(135deg,#C99BA0,#E3B93C 35%,#5B7DA8 68%,#B5372F)",
+      };
+      var PRODUCTS = [
+        {
+          id: 1,
+          name: "Handloom Cotton",
+          type: "Cotton",
+          price: 180,
+          colors: ["Ivory", "Sage Green", "Blue"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 2,
+          look: "weave",
+          desc: "Breathable, softly textured handloom cotton that gets better with every wash. Ideal for kurtis, co-ords and everyday dresses.",
+        },
+        {
+          id: 2,
+          name: "Floral Printed Cotton",
+          type: "Printed",
+          price: 220,
+          colors: ["Pink", "Yellow", "Multicolour"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "floral",
+          desc: "Lightweight cotton with a hand-inspired floral print. Works well for summer dresses and skirts.",
+        },
+        {
+          id: 3,
+          name: "Soft Georgette",
+          type: "Georgette",
+          price: 260,
+          colors: ["Pink", "Ivory", "Red", "Black"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Fluid georgette with a gentle crinkle and beautiful drape, suited to dupattas, tops and flowy dresses.",
+        },
+        {
+          id: 4,
+          name: "Banarasi Silk",
+          type: "Silk",
+          price: 650,
+          colors: ["Red", "Sage Green", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "sheen",
+          desc: "Rich silk with a woven zari-style border, made for festive blouses, lehengas and statement pieces.",
+        },
+        {
+          id: 5,
+          name: "Linen Blend",
+          type: "Linen",
+          price: 350,
+          colors: ["Ivory", "Sage Green", "Black"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "weave",
+          desc: "A relaxed linen blend with natural texture and structure, great for co-ord sets and tailored suits.",
+        },
+        {
+          id: 6,
+          name: "Chiffon Fabric",
+          type: "Chiffon",
+          price: 190,
+          colors: ["Pink", "Blue", "Yellow"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Sheer, airy chiffon for layers, dupattas and floaty sleeves. Lining is recommended.",
+        },
+        {
+          id: 7,
+          name: "Crushed Velvet",
+          type: "Velvet",
+          price: 480,
+          colors: ["Red", "Black", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "velvet",
+          desc: "Plush velvet with a deep, light-catching pile, perfect for winter blouses, jackets and party wear.",
+        },
+        {
+          id: 8,
+          name: "Crystal Organza",
+          type: "Organza",
+          price: 300,
+          colors: ["Ivory", "Pink", "Yellow"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "organza",
+          desc: "Crisp, sheer organza with a subtle shimmer for sleeves, overlays and structured volume.",
+        },
+        {
+          id: 9,
+          name: "Block Print Cotton",
+          type: "Printed",
+          price: 240,
+          colors: ["Multicolour", "Blue"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "check",
+          desc: "Hand block-printed style cotton with a graphic repeat, a good match for kurtis and shirts.",
+        },
+        {
+          id: 10,
+          name: "Mulberry Silk",
+          type: "Silk",
+          price: 720,
+          colors: ["Yellow", "Pink", "Ivory"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "satin",
+          desc: "Smooth mulberry silk with a soft natural sheen. Elegant for blouses, gowns and occasion wear.",
+        },
+        {
+          id: 11,
+          name: "Linen Stripe",
+          type: "Linen",
+          price: 320,
+          colors: ["Blue", "Ivory"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "stripe",
+          desc: "Breezy striped linen with a crisp hand, suited to shirts, skirts and summer suits.",
+        },
+        {
+          id: 12,
+          name: "Printed Georgette",
+          type: "Printed",
+          price: 280,
+          colors: ["Multicolour", "Red", "Black"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 3,
+          look: "floral",
+          desc: "Georgette with a bold all-over print and fluid movement, ideal for dresses and dupattas.",
+        },
+      ];
+      var CATS = [
+        ["Cotton", "weave", "Sage Green"],
+        ["Silk", "sheen", "Red"],
+        ["Linen", "stripe", "Ivory"],
+        ["Georgette", "crinkle", "Pink"],
+        ["Chiffon", "crinkle", "Blue"],
+        ["Velvet", "velvet", "Black"],
+        ["Organza", "organza", "Yellow"],
+        ["Printed Fabrics", "floral", "Multicolour"],
+      ];
+      var ACC = [
+        {
+          n: "Lace & borders",
+          p: 90,
+          u: "per metre",
+          look: "lace",
+          c: "Ivory",
+        },
+        {
+          n: "Decorative buttons",
+          p: 60,
+          u: "per set of 12",
+          look: "buttons",
+          c: "Sage Green",
+        },
+        {
+          n: "Embroidery patches",
+          p: 120,
+          u: "per pack of 5",
+          look: "patches",
+          c: "Ivory",
+        },
+        { n: "Tassels", p: 80, u: "per pair", look: "tassels", c: "Red" },
+        {
+          n: "Beads & embellishments",
+          p: 150,
+          u: "per pack",
+          look: "beads",
+          c: "Blue",
+        },
+        {
+          n: "Decorative trims",
+          p: 70,
+          u: "per metre",
+          look: "trims",
+          c: "Black",
+        },
+      ];
+      var PRE = [
+        {
+          m: "Vintage cotton saree",
+          cond: "Very good",
+          qty: "5.5 m",
+          p: 420,
+          look: "floral",
+          c: "Pink",
+        },
+        {
+          m: "Silk dupatta",
+          cond: "Like new",
+          qty: "2.2 m",
+          p: 350,
+          look: "satin",
+          c: "Yellow",
+        },
+        {
+          m: "Handloom cotton lot",
+          cond: "Good",
+          qty: "3 m",
+          p: 210,
+          look: "weave",
+          c: "Sage Green",
+        },
+        {
+          m: "Cotton-linen fabric",
+          cond: "Good, one small mark",
+          qty: "4 m",
+          p: 260,
+          look: "stripe",
+          c: "Blue",
+        },
+      ];
+      var DEAL = [
+        {
+          n: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          spec: "Everyday cottons, georgette and chiffon",
+          r: "4.6",
+          look: "stripe",
+          c: "Sage Green",
+        },
+        {
+          n: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          spec: "Block and floral printed fabrics",
+          r: "4.8",
+          look: "check",
+          c: "Multicolour",
+        },
+        {
+          n: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          spec: "Banarasi, mulberry silk and velvet",
+          r: "4.7",
+          look: "sheen",
+          c: "Red",
+        },
+        {
+          n: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          spec: "Linen, organza and blends",
+          r: "4.5",
+          look: "weave",
+          c: "Ivory",
+        },
+      ];
+      /* ===== Swatch generator (stand-ins for real textile photography) ===== */
+      var D =
+        "radial-gradient(circle,rgba(255,255,255,.5) 0 5px,transparent 6px)";
+      var LOOK = {
+        weave: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 4px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px)",
+          ],
+          ["auto", "auto"],
+        ],
+        floral: [
+          [
+            D,
+            "radial-gradient(circle,rgba(0,0,0,.2) 0 7px,transparent 8px)",
+            "radial-gradient(circle,rgba(255,255,255,.35) 0 2px,transparent 3px)",
+          ],
+          ["38px 38px", "53px 53px", "17px 17px"],
+        ],
+        stripe: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 5px,transparent 5px 16px)",
+          ],
+          ["auto"],
+        ],
+        sheen: [
+          [
+            "linear-gradient(180deg,transparent 80%,#C9A24B 80% 85%,transparent 85% 89%,#C9A24B 89% 92%,transparent 92%)",
+            "linear-gradient(115deg,rgba(255,255,255,.4),transparent 35%,rgba(0,0,0,.18) 62%,rgba(255,255,255,.28))",
+          ],
+          ["auto", "auto"],
+        ],
+        satin: [
+          [
+            "linear-gradient(120deg,rgba(255,255,255,.45),transparent 30%,rgba(0,0,0,.15) 58%,rgba(255,255,255,.35) 80%,transparent)",
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px)",
+          ],
+          ["auto", "auto"],
+        ],
+        crinkle: [
+          [
+            "repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.28) 0 3px,transparent 3px 11px)",
+            "linear-gradient(160deg,rgba(255,255,255,.25),rgba(0,0,0,.08))",
+          ],
+          ["auto", "auto"],
+        ],
+        velvet: [
+          [
+            "radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.32),transparent 55%)",
+            "radial-gradient(ellipse at 85% 90%,rgba(0,0,0,.4),transparent 60%)",
+          ],
+          ["auto", "auto"],
+        ],
+        organza: [
+          [
+            "repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 7px)",
+            "repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 1px,transparent 1px 7px)",
+          ],
+          ["auto", "auto"],
+        ],
+        check: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.3) 0 8px,transparent 8px 24px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 8px,transparent 8px 24px)",
+          ],
+          ["auto", "auto"],
+        ],
+        lace: [
+          [
+            "radial-gradient(circle at 50% 0,transparent 0 9px,rgba(255,255,255,.9) 10px 12px,transparent 13px)",
+          ],
+          ["28px 18px"],
+        ],
+        buttons: [
+          [
+            "radial-gradient(circle,#C9A24B 0 7px,#8a6b25 8px 9px,transparent 10px)",
+          ],
+          ["38px 38px"],
+        ],
+        patches: [
+          [
+            "conic-gradient(from 45deg,#C99BA0 0 25%,#89977D 0 50%,#BD806A 0 75%,#E5D8C6 0)",
+          ],
+          ["46px 46px"],
+        ],
+        tassels: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 2px,transparent 2px 7px)",
+            "linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25))",
+          ],
+          ["auto", "auto"],
+        ],
+        beads: [
+          [
+            "radial-gradient(circle at 35% 35%,#fff 0 2px,#C99BA0 3px 8px,transparent 9px)",
+          ],
+          ["24px 24px"],
+        ],
+        trims: [
+          [
+            "repeating-linear-gradient(90deg,#C9A24B 0 4px,transparent 4px 12px)",
+            "linear-gradient(180deg,transparent 35%,#C9A24B 35% 42%,transparent 42% 58%,#C9A24B 58% 65%,transparent 65%)",
+          ],
+          ["auto", "auto"],
+        ],
+      };
+      function bs(c) {
+        var h = HEX[c] || HEX.Ivory;
+        return h.indexOf("linear") === 0
+          ? h
+          : "linear-gradient(" + h + "," + h + ")";
+      }
+      function sw(look, c) {
+        return "background-image:" + bs(c);
+      } /* flat colour only: no textile imagery outside the homepage */
+      function dot(c) {
+        return (
+          '<i title="' +
+          c +
+          '" style="background:' +
+          (HEX[c].indexOf("linear") === 0 ? HEX[c] : HEX[c]) +
+          '"></i>'
+        );
+      }
+      document.querySelectorAll("[data-look]").forEach(function (e) {
+        e.setAttribute("style", sw(e.dataset.look, e.dataset.color));
+      });
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+      function money(n) {
+        return "₹" + n.toLocaleString("en-IN");
+      }
+      function err(i, m) {
+        var e = $("e-" + i);
+        if (e) e.textContent = m || "";
+      }
+      function v(i) {
+        return $(i).value.trim();
+      }
+      function check(rules) {
+        var first = null;
+        rules.forEach(function (r) {
+          var m = r[1]() || "";
+          err(r[0], m);
+          if (m && !first) first = r[0];
+        });
+        if (first)
+          $("e-" + first).scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        return !first;
+      }
+      function initials(n) {
+        return n
+          .replace(/&/g, "")
+          .split(" ")
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(function (w) {
+            return w[0];
+          })
+          .join("");
+      }
+      /* ===== Uploaders ===== */
+      var UP = {};
+      document.querySelectorAll(".upl").forEach(function (box) {
+        var k = box.dataset.k,
+          mx = +box.dataset.max || 8,
+          files = [],
+          inp = box.querySelector("input"),
+          dz = box.querySelector(".dz"),
+          th = box.querySelector(".thumbs");
+        UP[k] = files;
+        function paint() {
+          th.innerHTML = "";
+          files.forEach(function (f, i) {
+            var d = document.createElement("div");
+            d.className = "th";
+            d.innerHTML =
+              '<img alt="Uploaded photo ' +
+              (i + 1) +
+              '"><button type="button" aria-label="Remove photo ' +
+              (i + 1) +
+              '">×</button>';
+            d.firstChild.src = f.url;
+            d.lastChild.onclick = function () {
+              URL.revokeObjectURL(f.url);
+              files.splice(i, 1);
+              paint();
+            };
+            th.appendChild(d);
+          });
+          dz.querySelector("b").textContent =
+            mx === 1 && files.length
+              ? "Replace image"
+              : dz.querySelector("b").dataset.t ||
+                dz.querySelector("b").textContent;
+        }
+        dz.querySelector("b").dataset.t = dz.querySelector("b").textContent;
+        function add(list) {
+          Array.prototype.forEach.call(list, function (f) {
+            if (OK.indexOf(f.type) < 0) {
+              err(k, "Only JPG, PNG or WEBP images are supported.");
+              return;
+            }
+            if (f.size > 8388608) {
+              err(k, "Each photo must be under 8 MB.");
+              return;
+            }
+            if (mx === 1 && files.length) {
+              URL.revokeObjectURL(files[0].url);
+              files.length = 0;
+            } else if (files.length >= mx) {
+              err(k, "You can add up to " + mx + " photos.");
+              return;
+            }
+            err(k);
+            files.push({ name: f.name, url: URL.createObjectURL(f) });
+          });
+          paint();
+        }
+        inp.onchange = function (e) {
+          add(e.target.files);
+          e.target.value = "";
+        };
+        ["dragenter", "dragover"].forEach(function (n) {
+          dz.addEventListener(n, function (e) {
+            e.preventDefault();
+            dz.classList.add("drag");
+          });
+        });
+        ["dragleave", "drop"].forEach(function (n) {
+          dz.addEventListener(n, function (e) {
+            e.preventDefault();
+            dz.classList.remove("drag");
+          });
+        });
+        dz.addEventListener("drop", function (e) {
+          add(e.dataTransfer.files);
+        });
+        dz.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inp.click();
+          }
+        });
+        box.clear = function () {
+          files.forEach(function (f) {
+            URL.revokeObjectURL(f.url);
+          });
+          files.length = 0;
+          paint();
+        };
+      });
+      /* ===== Modals ===== */
+      function openM(id) {
+        $(id).classList.add("open");
+      }
+      function closeAll() {
+        document.querySelectorAll(".modal.open").forEach(function (m) {
+          m.classList.remove("open");
+        });
+      }
+      document.querySelectorAll(".modal").forEach(function (m) {
+        m.addEventListener("click", function (e) {
+          if (e.target === m) m.classList.remove("open");
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAll();
+      });
+      function confirmM(title, html) {
+        $("cb").innerHTML =
+          '<h3 id="ct">' +
+          title +
+          "</h3>" +
+          html +
+          '<div class="cta"><button class="btn" data-x>Close</button></div>';
+        openM("cm");
+      }
+      /* ===== Categories + filters ===== */
+      $("catg").innerHTML = SPECS.map(function (s, i) {
+        return (
+          '<button class="cat" data-cat="' +
+          i +
+          '" style="' +
+          sw(CATLOOK[i][0], CATLOOK[i][1]) +
+          '"><span>' +
+          s +
+          "</span></button>"
+        );
+      }).join("");
+      function find() {
+        var pr = v("f-price").split("-"),
+          lo = +pr[0] || 0,
+          hi = pr[1] ? +pr[1] : Infinity,
+          hp = !!v("f-price"),
+          q = v("f-q").toLowerCase(),
+          lc = v("f-loc").toLowerCase(),
+          sp = v("f-spec") ? SPECS.indexOf(v("f-spec")) : -1,
+          rt = +v("f-rate") || 0;
+        var L = TAILORS.filter(function (t) {
+          return (
+            (!q || t.n.toLowerCase().indexOf(q) >= 0) &&
+            (!lc || t.loc.toLowerCase().indexOf(lc) >= 0) &&
+            (sp < 0 || t.sp.indexOf(sp) >= 0) &&
+            (!hp || (t.from >= lo && (hi === Infinity || t.from < hi))) &&
+            t.r >= rt &&
+            (!v("f-av") || t.av === v("f-av"))
+          );
+        });
+        $("fc").textContent =
+          L.length + " of " + TAILORS.length + " sample profiles";
+        $("grid").innerHTML = L.length
+          ? L.map(card).join("")
+          : '<div class="empty"><h3>No tailors match yet</h3><p>Try a different location or reset your filters.</p></div>';
+        document.querySelectorAll(".cat").forEach(function (b) {
+          b.classList.toggle("on", SPECS[+b.dataset.cat] === v("f-spec"));
+        });
+      }
+      function card(t) {
+        return (
+          '<article class="tc"><div class="hd" style="' +
+          sw(t.look[0], t.look[1]) +
+          '" role="img" aria-label="Sample workshop image for ' +
+          esc(t.n) +
+          '"><span class="av" style="' +
+          sw("satin", "Ivory") +
+          '">' +
+          initials(t.n) +
+          '</span></div><div class="tb"><span class="badge">Sample profile</span><h3>' +
+          esc(t.n) +
+          '</h3><p class="sub">' +
+          t.loc +
+          '</p><div class="tags">' +
+          t.sp
+            .slice(0, 2)
+            .map(function (i) {
+              return "<span>" + SPECS[i] + "</span>";
+            })
+            .join("") +
+          '</div><div class="row"><span>★ ' +
+          t.r.toFixed(1) +
+          ' (sample)</span><span class="price">From ' +
+          money(t.from) +
+          '</span></div><div class="row"><span>Est. ' +
+          t.days +
+          "</span><span>" +
+          t.av +
+          ' (sample)</span></div><div class="pf" aria-label="Sample portfolio previews">' +
+          t.pf
+            .slice(0, 3)
+            .map(function (p) {
+              return '<div style="' + sw(p[0], p[1]) + '"></div>';
+            })
+            .join("") +
+          '</div><div class="btns"><button class="btn ghost" data-vp="' +
+          t.id +
+          '">View Profile</button><button class="btn" data-rq="' +
+          t.id +
+          '">Request Quote</button></div></div></article>'
+        );
+      }
+      ["f-q", "f-loc"].forEach(function (i) {
+        $(i).oninput = find;
+      });
+      ["f-spec", "f-price", "f-rate", "f-av"].forEach(function (i) {
+        $(i).onchange = find;
+      });
+      $("fr").onclick = function () {
+        ["f-q", "f-loc", "f-spec", "f-price", "f-rate", "f-av"].forEach(
+          function (i) {
+            $(i).value = "";
+          },
+        );
+        find();
+      };
+      $("hf").onsubmit = function (e) {
+        e.preventDefault();
+        $("f-loc").value = v("h-loc");
+        $("f-spec").value = v("h-spec");
+        find();
+        $("results").scrollIntoView({ behavior: "smooth" });
+      };
+      function byId(i) {
+        return TAILORS.filter(function (t) {
+          return t.id === i;
+        })[0];
+      }
+      /* ===== Profile ===== */
+      function profile(t) {
+        $("pb").innerHTML =
+          '<button class="ib mx" data-x aria-label="Close profile">✕</button><div class="ph"><span class="av" style="' +
+          sw(t.look[0], t.look[1]) +
+          '">' +
+          initials(t.n) +
+          "</span><div><h3>" +
+          esc(t.n) +
+          '</h3><p class="sub">' +
+          t.loc +
+          " · ★ " +
+          t.r.toFixed(1) +
+          ' (sample)</p></div></div><span class="badge">Sample profile · demonstration data</span><h4>About</h4><p>' +
+          t.about +
+          '</p><h4>Specialisations</h4><div class="tags">' +
+          t.sp
+            .map(function (i) {
+              return "<span>" + SPECS[i] + "</span>";
+            })
+            .join("") +
+          '</div><h4>Portfolio (sample images)</h4><div class="gal">' +
+          t.pf
+            .map(function (p) {
+              return (
+                '<div style="' +
+                sw(p[0], p[1]) +
+                '" role="img" aria-label="Sample portfolio swatch"></div>'
+              );
+            })
+            .join("") +
+          '</div><h4>Services and price estimates</h4><div class="svc">' +
+          t.sv
+            .map(function (s) {
+              return "<span>" + s[0] + "</span><b>" + s[1] + "</b>";
+            })
+            .join("") +
+          "</div><h4>Working hours and turnaround</h4><p>" +
+          t.hrs +
+          "</p><p>Estimated turnaround: " +
+          t.days +
+          " · Availability (sample): " +
+          t.av +
+          '</p><h4>Customer reviews (sample, not real)</h4><div class="rev">' +
+          REVIEWS[t.id % 4] +
+          '</div><div class="rev">' +
+          REVIEWS[(t.id + 1) % 4] +
+          '</div><div class="cta"><button class="btn" data-rq="' +
+          t.id +
+          '">Request Quote</button></div>';
+        openM("pm");
+      }
+      /* ===== Quote ===== */
+      var qt = null,
+        tm = new Date();
+      tm.setDate(tm.getDate() + 1);
+      $("q-date").min = tm.toISOString().slice(0, 10);
+      $("t-date") && 0;
+      function quote(t) {
+        qt = t;
+        $("qfor").textContent = t
+          ? "Request for: " + t.n + " (sample profile)"
+          : "General request (sample)";
+        closeAll();
+        openM("qm");
+      }
+      $("qf").onsubmit = function (e) {
+        e.preventDefault();
+        var b = +v("q-bud");
+        if (
+          !check([
+            [
+              "q-type",
+              function () {
+                return v("q-type") ? "" : "Choose an outfit type.";
+              },
+            ],
+            [
+              "q-req",
+              function () {
+                return v("q-req").length < 10
+                  ? "Describe your stitching requirements (at least 10 characters)."
+                  : "";
+              },
+            ],
+            [
+              "q-bud",
+              function () {
+                return b >= 300 ? "" : "Enter a budget of at least ₹300.";
+              },
+            ],
+            [
+              "q-date",
+              function () {
+                return v("q-date") && v("q-date") >= $("q-date").min
+                  ? ""
+                  : "Choose a completion date from tomorrow onwards.";
+              },
+            ],
+            [
+              "q-fit",
+              function () {
+                return v("q-fit")
+                  ? ""
+                  : "Choose a measurement or fitting preference.";
+              },
+            ],
+          ])
+        )
+          return;
+        var n = qt ? esc(qt.n) : "a tailor";
+        closeAll();
+        confirmM(
+          "Sample request prepared",
+          "<p>This is a preview only. Your request has not been sent to " +
+            n +
+            ", and no booking or quotation has been created.</p><dl><dt>Outfit</dt><dd>" +
+            esc(v("q-type")) +
+            "</dd><dt>Budget</dt><dd>" +
+            money(b) +
+            "</dd><dt>Complete by</dt><dd>" +
+            esc(v("q-date")) +
+            "</dd><dt>Fitting</dt><dd>" +
+            esc(v("q-fit")) +
+            "</dd><dt>Inspiration</dt><dd>" +
+            (UP.upq.length ? esc(UP.upq[0].name) : "None added") +
+            "</dd></dl>",
+        );
+        this.reset();
+        document.querySelector(".upl[data-k=upq]").clear();
+      };
+      /* ===== Registration (demo) ===== */
+      $("reg").onsubmit = function (e) {
+        e.preventDefault();
+        var sp = Array.prototype.filter
+            .call(
+              document.querySelectorAll("input[name=r-spec]"),
+              function (c) {
+                return c.checked;
+              },
+            )
+            .map(function (c) {
+              return c.value;
+            }),
+          ct = v("r-contact"),
+          ex = v("r-exp"),
+          pr = +v("r-price");
+        if (
+          !check([
+            [
+              "r-name",
+              function () {
+                return v("r-name").length < 2 ? "Enter your name." : "";
+              },
+            ],
+            [
+              "r-loc",
+              function () {
+                return v("r-loc").length < 2 ? "Enter your location." : "";
+              },
+            ],
+            [
+              "r-contact",
+              function () {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct) ||
+                  /^[6-9]\d{9}$/.test(ct.replace(/[\s-]/g, ""))
+                  ? ""
+                  : "Enter a valid email or 10-digit mobile number.";
+              },
+            ],
+            [
+              "r-spec",
+              function () {
+                return sp.length ? "" : "Choose at least one specialisation.";
+              },
+            ],
+            [
+              "r-exp",
+              function () {
+                return ex !== "" && +ex >= 0 && +ex <= 60
+                  ? ""
+                  : "Enter years of experience (0 to 60).";
+              },
+            ],
+            [
+              "r-price",
+              function () {
+                return pr >= 50
+                  ? ""
+                  : "Enter a starting price of at least ₹50.";
+              },
+            ],
+            [
+              "upr",
+              function () {
+                return UP.upr.length ? "" : "Add at least one portfolio photo.";
+              },
+            ],
+          ])
+        )
+          return;
+        confirmM(
+          "Demo registration only",
+          "<p>No registration has been created and nothing was sent. This form will connect to RACHNA once tailor sign-up is available.</p><dl><dt>Name</dt><dd>" +
+            esc(v("r-name")) +
+            "</dd><dt>Location</dt><dd>" +
+            esc(v("r-loc")) +
+            "</dd><dt>Specialisations</dt><dd>" +
+            esc(sp.join(", ")) +
+            "</dd><dt>Experience</dt><dd>" +
+            esc(ex) +
+            " years</dd><dt>Starting price</dt><dd>" +
+            money(pr) +
+            "</dd><dt>Portfolio photos</dt><dd>" +
+            UP.upr.length +
+            "</dd></dl>",
+        );
+        this.reset();
+        document.querySelector(".upl[data-k=upr]").clear();
+      };
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        var d = b.dataset;
+        if (d.cat !== undefined) {
+          var s = SPECS[+d.cat];
+          $("f-spec").value = $("f-spec").value === s ? "" : s;
+          find();
+          $("results").scrollIntoView({ behavior: "smooth" });
+        } else if (d.vp) profile(byId(+d.vp));
+        else if (d.rq !== undefined) quote(+d.rq ? byId(+d.rq) : null);
+        else if (d.go) {
+          $(d.go).scrollIntoView({ behavior: "smooth", block: "start" });
+          if (d.focus)
+            setTimeout(function () {
+              $(d.focus).click();
+            }, 400);
+        } else if (d.x !== undefined) {
+          var m = b.closest(".modal");
+          if (m) m.classList.remove("open");
+        }
+      });
+      find();
+    </script>
+    <script id="inj">
+      (function () {
+        var W = "#/wishlist";
+        function g(i) {
+          return document.getElementById(i);
+        }
+        var s = g("sbtn"),
+          w = g("wbtn"),
+          c = g("cbtn");
+        if (s && !s.onclick)
+          s.onclick = function () {
+            toast("Search is coming soon");
+          };
+        if (w && !w.onclick)
+          w.onclick = function () {
+            location.href = W + "#v-wishlist";
+          };
+        if (c && !c.onclick)
+          c.onclick = function () {
+            location.href = W + "#v-bag";
+          };
+        try {
+          var st = JSON.parse(localStorage.getItem("rachna-wishlist-bag-v1"));
+          if (st && st.wl) {
+            [
+              [w, st.wl.length],
+              [
+                c,
+                (st.bag || []).reduce(function (a, b) {
+                  return a + (+b.qty || 0);
+                }, 0),
+              ],
+            ].forEach(function (p) {
+              if (p[0] && p[1] && !p[0].querySelector(".bdg")) {
+                var e = document.createElement("span");
+                e.className = "bdg";
+                e.textContent = p[1];
+                p[0].appendChild(e);
+              }
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      var __PG = "tailor";
+    </script>
+    <script src="../assets/bridge.js"></script>
+  </body>
+</html>
