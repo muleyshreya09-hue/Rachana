@@ -470,7 +470,7 @@
         if (!frames[pg]) {
           var f = document.createElement("iframe");
           f.title = TITLES[pg];
-          f.src = "pages/" + pg + ".html";
+          f.src = pg + ".html";
           f.hidden = true;
           document.body.appendChild(f);
           frames[pg] = f;
