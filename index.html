@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RACHNA – Full Website Preview</title>
+    <meta
+      name="claude:search"
+      content="Complete RACHNA website preview in one page: an Indian fashion creation and circular-fashion platform with Home, Create Your Outfit, Fabric Marketplace, Rewear and Reuse, Find a Tailor, Delivery, My Account, Become a Partner, About, Contact, FAQ and Help Centre, and a shared Wishlist and Bag. Demonstration data only."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      #sr {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(48, 47, 43, 0.55);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 8vh 14px 14px;
+      }
+      #sr[hidden] {
+        display: none;
+      }
+      .sbx {
+        background: #f5f0e7;
+        border-radius: 24px;
+        width: 100%;
+        max-width: 640px;
+        max-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: "DM Sans", system-ui, sans-serif;
+        color: #302f2b;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+      .sbi {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 14px 16px;
+        border-bottom: 1px solid #e5d8c6;
+      }
+      .sbi input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 16px;
+        color: #302f2b;
+        outline: 0;
+        padding: 10px 4px;
+      }
+      .sbi input::-webkit-search-cancel-button {
+        display: none;
+      }
+      .sbi button {
+        background: #e5d8c6;
+        border: 0;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        color: #302f2b;
+        font-size: 1rem;
+      }
+      #sl {
+        overflow: auto;
+        padding: 8px;
+      }
+      .si {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-radius: 14px;
+        padding: 12px 14px;
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+      }
+      .si:hover,
+      .si:focus-visible {
+        background: #e5d8c6;
+        outline: 0;
+      }
+      .si b {
+        display: block;
+        font:
+          600 1.15rem "Cormorant Garamond",
+          Georgia,
+          serif;
+      }
+      .si span {
+        font-size: 0.85rem;
+        opacity: 0.85;
+      }
+      .si em {
+        font-style: normal;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #bd806a;
+        margin-left: 8px;
+      }
+      .sn {
+        padding: 22px;
+        text-align: center;
+        opacity: 0.8;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #f5f0e7;
+        overflow: hidden;
+      }
+      iframe {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #f5f0e7;
+      }
+      iframe[hidden] {
+        display: none;
+      }
+      .ld {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font:
+          italic 500 1.6rem Georgia,
+          serif;
+        color: #354d3d;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ld" id="ld">RACHNA</div>
+    <div
+      id="sr"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search RACHNA"
+    >
+      <div class="sbx">
+        <div class="sbi">
+          <input
+            id="sq"
+            type="search"
+            placeholder="Search pages, fabrics, topics…"
+            aria-label="Search RACHNA"
+            autocomplete="off"
+          /><button id="sx" type="button" aria-label="Close search">✕</button>
+        </div>
+        <div id="sl"></div>
+      </div>
+    </div>
+    <script>
+      var TITLES = {
+        home: "Home",
+        create: "Create Your Outfit",
+        fabrics: "Fabric Marketplace",
+        rewear: "Rewear & Reuse",
+        tailor: "Find a Tailor",
+        delivery: "RACHNA Delivery",
+        account: "My Account",
+        partner: "Become a Partner",
+        about: "About",
+        contact: "Contact Us",
+        faq: "FAQ & Help Centre",
+        wishlist: "Wishlist & Bag",
+      };
+      var ROUTES = {
+        home: "home",
+        create: "create",
+        fabrics: "fabrics",
+        rewear: "rewear",
+        tailor: "tailor",
+        delivery: "delivery",
+        account: "account",
+        partner: "partner",
+        about: "about",
+        contact: "contact",
+        faq: "faq",
+        wishlist: "wishlist",
+        bag: "wishlist",
+      };
+      var SEED = {
+          wish: ["F2", "F4", "F8", "A0", "A1", "L6"],
+          cart: [
+            { id: "F2", qty: 2, color: "Pink" },
+            { id: "A0", qty: 3, color: "" },
+          ],
+        },
+        KEY = "rachna-preview-store-v1",
+        STORE;
+      function seed() {
+        return JSON.parse(JSON.stringify(SEED));
+      }
+      try {
+        var raw = JSON.parse(localStorage.getItem(KEY));
+        if (raw && Array.isArray(raw.wish) && Array.isArray(raw.cart))
+          STORE = raw;
+      } catch (e) {}
+      if (!STORE) STORE = seed();
+      function persist() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(STORE));
+        } catch (e) {}
+      }
+      function $(i) {
+        return document.getElementById(i);
+      }
+      var IDX = [
+        [
+          "Home",
+          "home",
+          "Imagine it. Create it. Reimagine it.",
+          "start welcome rachna",
+        ],
+        [
+          "Create Your Outfit",
+          "create",
+          "Upload inspiration, describe your outfit and choose a fabric source",
+          "pinterest instagram design custom outfit brief upload budget",
+        ],
+        [
+          "Fabric Marketplace",
+          "fabrics",
+          "Browse fabrics, accessories and fabric dealers",
+          "cotton silk linen georgette chiffon velvet organza printed lace buttons shop colour",
+        ],
+        [
+          "Rewear & Reuse",
+          "rewear",
+          "Sell, donate or transform your old clothes",
+          "pre-loved upcycle wardrobe circular",
+        ],
+        [
+          "Find a Tailor",
+          "tailor",
+          "Search tailors and designers by location and speciality",
+          "stitch blouse kurti bridal alteration quote",
+        ],
+        [
+          "RACHNA Delivery",
+          "delivery",
+          "Pickup requests, sample tracking and delivery partners",
+          "courier van parcel",
+        ],
+        [
+          "My Account",
+          "account",
+          "Orders, saved designs, wardrobe, listings and settings",
+          "profile login dashboard reviews donations",
+        ],
+        [
+          "Become a Partner",
+          "partner",
+          "Join as a tailor, supplier, reuse or delivery partner",
+          "register dashboard apply",
+        ],
+        [
+          "About RACHNA",
+          "about",
+          "Our story, mission, vision and values",
+          "circular fashion community",
+        ],
+        [
+          "Contact Us",
+          "contact",
+          "Send a message to the RACHNA team",
+          "email support enquiry",
+        ],
+        [
+          "FAQ & Help Centre",
+          "faq",
+          "Answers to common questions",
+          "help questions how privacy",
+        ],
+        [
+          "Wishlist",
+          "wishlist",
+          "Fabrics, accessories and pre-loved finds you saved",
+          "hearts saved favourites",
+        ],
+        [
+          "Shopping Bag",
+          "bag",
+          "Review your selected materials and delivery details",
+          "cart checkout total",
+        ],
+        [
+          "Banarasi Silk",
+          "fabrics",
+          "Sample fabric in the marketplace",
+          "silk zari festive",
+        ],
+        [
+          "Handloom Cotton",
+          "fabrics",
+          "Sample fabric in the marketplace",
+          "cotton weave",
+        ],
+        [
+          "Laces, buttons and trims",
+          "fabrics#acc",
+          "Fashion accessories section",
+          "accessories embroidery tassels beads",
+        ],
+        [
+          "Pre-loved fabrics",
+          "fabrics#pre",
+          "Recovered fabrics and reusable materials",
+          "recovered reuse",
+        ],
+        [
+          "Design With My Wardrobe",
+          "rewear#wardrobe",
+          "Upload clothes you own for sample ideas",
+          "reimagine ideas",
+        ],
+        [
+          "Sell your clothes",
+          "rewear#sell",
+          "Listing form for pre-loved garments",
+          "resale list",
+        ],
+        [
+          "Donate clothes",
+          "rewear#donate",
+          "Demonstration donation request form",
+          "charity give",
+        ],
+        [
+          "Transform old clothes",
+          "rewear#transform",
+          "Saree to dress, kurti to co-ord and more",
+          "upcycle",
+        ],
+        [
+          "Track a delivery",
+          "delivery#track",
+          "Sample tracking timeline",
+          "tracking id status",
+        ],
+        [
+          "Request a pickup",
+          "delivery#request",
+          "Demonstration pickup request form",
+          "collect fabric",
+        ],
+        [
+          "Delivery partner form",
+          "delivery#join",
+          "Demo registration for delivery partners",
+          "rider vehicle",
+        ],
+        ["Contact form", "contact#form", "Demo message form", "write message"],
+        [
+          "Social media",
+          "contact",
+          "Placeholder social links",
+          "instagram pinterest",
+        ],
+      ];
+      function openSearch() {
+        $("sr").hidden = false;
+        $("sq").value = "";
+        rs("");
+        setTimeout(function () {
+          $("sq").focus();
+        }, 50);
+      }
+      function closeSearch() {
+        $("sr").hidden = true;
+        try {
+          frames[cur].contentWindow.focus();
+        } catch (e) {}
+      }
+      function rs(q) {
+        var t = q.toLowerCase().split(/\s+/).filter(Boolean),
+          L = IDX.filter(function (x) {
+            var h = (x[0] + " " + x[2] + " " + x[3]).toLowerCase();
+            return t.every(function (w) {
+              return h.indexOf(w) >= 0;
+            });
+          }).slice(0, q ? 10 : 8),
+          b = $("sl");
+        b.innerHTML = "";
+        if (!L.length) {
+          var n = document.createElement("div");
+          n.className = "sn";
+          n.textContent =
+            "No matches. Try another word, or visit the FAQ & Help Centre.";
+          b.appendChild(n);
+          return;
+        }
+        L.forEach(function (x) {
+          var e = document.createElement("button");
+          e.type = "button";
+          e.className = "si";
+          e.dataset.r = x[1];
+          var h = document.createElement("b");
+          h.textContent = x[0];
+          var s = document.createElement("span");
+          s.textContent = x[2];
+          e.appendChild(h);
+          e.appendChild(s);
+          b.appendChild(e);
+        });
+      }
+      $("sq").addEventListener("input", function () {
+        rs(this.value.trim());
+      });
+      $("sq").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          var f = $("sl").querySelector(".si");
+          if (f) f.click();
+        }
+      });
+      $("sl").addEventListener("click", function (e) {
+        var b = e.target.closest(".si");
+        if (b) {
+          closeSearch();
+          go(b.dataset.r);
+        }
+      });
+      $("sx").onclick = closeSearch;
+      $("sr").addEventListener("click", function (e) {
+        if (e.target === this) closeSearch();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !$("sr").hidden) closeSearch();
+      });
+      var frames = {},
+        ready = {},
+        queue = {},
+        cur = null;
+      function frameOf(w) {
+        for (var k in frames) if (frames[k].contentWindow === w) return k;
+        return null;
+      }
+      function send(pg, m) {
+        m.rx = 1;
+        var f = frames[pg];
+        if (!f) return;
+        if (ready[pg]) f.contentWindow.postMessage(m, "*");
+        else (queue[pg] = queue[pg] || []).push(m);
+      }
+      function state() {
+        return { rx: 1, t: "state", wish: STORE.wish, cart: STORE.cart };
+      }
+      function ensure(pg) {
+        if (!frames[pg]) {
+          var f = document.createElement("iframe");
+          f.title = TITLES[pg];
+          f.src = "pages/" + pg + ".html";
+          f.hidden = true;
+          document.body.appendChild(f);
+          frames[pg] = f;
+        }
+        return frames[pg];
+      }
+      function go(r, fromHash) {
+        if (r === "search") {
+          openSearch();
+          return;
+        }
+        var a = "",
+          i = r.indexOf("#");
+        if (i >= 0) {
+          a = r.slice(i + 1);
+          r = r.slice(0, i);
+        }
+        r = ROUTES[r] ? r : "home";
+        var pg = ROUTES[r],
+          same = cur === pg;
+        ensure(pg);
+        for (var k in frames) frames[k].hidden = k !== pg;
+        cur = pg;
+        document.title = "RACHNA – " + TITLES[pg];
+        if (r === "bag" || r === "wishlist") send(pg, { view: r });
+        if (a) send(pg, { anchor: a });
+        else if (!same || !fromHash) send(pg, { scroll: "top" });
+        if (!fromHash) {
+          try {
+            if (location.hash.slice(1) !== r) location.hash = r;
+          } catch (e) {}
+        }
+        try {
+          frames[pg].contentWindow.focus();
+        } catch (e) {}
+        var l = document.getElementById("ld");
+        if (l) l.remove();
+      }
+      window.addEventListener("hashchange", function () {
+        go(location.hash.slice(1) || "home", true);
+      });
+      function patch(m) {
+        var W = function (i) {
+            return m.pxw.indexOf(i.charAt(0)) >= 0;
+          },
+          C = function (c) {
+            return m.pxc.indexOf(c.id.charAt(0)) >= 0;
+          };
+        STORE.wish = STORE.wish
+          .filter(function (i) {
+            return !W(i);
+          })
+          .concat(m.wish.filter(W));
+        STORE.cart = STORE.cart
+          .filter(function (c) {
+            return !C(c);
+          })
+          .concat(m.cart.filter(C));
+      }
+      window.addEventListener("message", function (e) {
+        var d = e.data;
+        if (!d) return;
+        var pg = d.pg || frameOf(e.source);
+        if (!pg || !frames[pg]) return;
+        if (d.go) go(d.go);
+        else if (d.t === "hello") {
+          ready[pg] = true;
+          frames[pg].contentWindow.postMessage(state(), "*");
+          (queue[pg] || []).forEach(function (m) {
+            frames[pg].contentWindow.postMessage(m, "*");
+          });
+          queue[pg] = [];
+        } else if (d.t === "patch") {
+          patch(d);
+          persist();
+          for (var k in frames)
+            if (k !== pg && ready[k])
+              frames[k].contentWindow.postMessage(state(), "*");
+        } else if (d.t === "reset") {
+          STORE = seed();
+          persist();
+          for (var k2 in frames)
+            if (ready[k2]) frames[k2].contentWindow.postMessage(state(), "*");
+        }
+      });
+      go(location.hash.slice(1) || "home", true);
+    </script>
+  </body>
+</html>

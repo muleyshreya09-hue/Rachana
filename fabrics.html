@@ -1,0 +1,2032 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fabric Marketplace – RACHNA</title>
+    <meta
+      name="claude:search"
+      content="Fabric Marketplace page for RACHNA, an Indian fashion platform: search and filter sample fabrics by type and colour, browse accessories, pre-loved fabrics and fabric dealer profiles. All products are demonstration data."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      .ib {
+        position: relative;
+      }
+      .bdg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      .icons .hide.keep {
+        display: grid;
+      }
+      .eyebrow {
+        color: var(--terra);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        margin: 0 0 12px;
+      }
+      .note {
+        font-size: 0.88rem;
+        opacity: 0.8;
+        margin: 12px 0 0;
+      }
+      section.tight {
+        padding: 40px 0;
+      }
+      section h2 {
+        margin-bottom: 28px;
+      }
+      .mh {
+        padding: 56px 0 40px;
+      }
+      .mhg {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .mh h1 {
+        font-size: clamp(2.4rem, 6vw, 4.4rem);
+        margin-bottom: 16px;
+      }
+      .lead {
+        font-size: 1.1rem;
+        margin: 0 0 26px;
+        max-width: 520px;
+      }
+      .sbar {
+        display: flex;
+        gap: 8px;
+        background: #fff;
+        border: 1.5px solid var(--beige);
+        border-radius: 999px;
+        padding: 6px 6px 6px 20px;
+        max-width: 620px;
+      }
+      .sbar input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        color: var(--ink);
+        outline: 0;
+      }
+      .sbar:focus-within {
+        border-color: var(--sage);
+      }
+      .collage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 12px;
+        height: 460px;
+      }
+      .t1 {
+        grid-row: span 2;
+        border-radius: 160px 160px 22px 22px;
+      }
+      .t2 {
+        border-radius: 22px;
+      }
+      .t3 {
+        border-radius: 22px 22px 90px 22px;
+      }
+      .cats {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 14px;
+      }
+      .cat {
+        height: 170px;
+        border-radius: 20px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-end;
+        padding: 0;
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.25s;
+      }
+      .cat:hover {
+        transform: translateY(-5px);
+      }
+      .cat.on {
+        border-color: var(--forest);
+      }
+      .cat span {
+        width: 100%;
+        padding: 10px 14px;
+        background: rgba(245, 240, 231, 0.92);
+        font:
+          600 1.2rem "Cormorant Garamond",
+          serif;
+        color: var(--ink);
+        text-align: left;
+      }
+      .cols {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .col {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        display: grid;
+        gap: 8px;
+        justify-items: center;
+        font: 500 0.85rem "DM Sans";
+        color: var(--ink);
+        width: 78px;
+      }
+      .col i {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 3px solid var(--ivory);
+        box-shadow: 0 0 0 1.5px var(--sage);
+        transition: transform 0.2s;
+      }
+      .col:hover i {
+        transform: scale(1.08);
+      }
+      .col.on i {
+        box-shadow: 0 0 0 3px var(--forest);
+      }
+      .bh {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .bh h2 {
+        margin-bottom: 18px;
+      }
+      .fstat {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 4px 0 20px;
+        font-size: 0.9rem;
+      }
+      .chip {
+        background: var(--beige);
+        border: 0;
+        border-radius: 999px;
+        padding: 6px 12px;
+        cursor: pointer;
+        font: 500 0.85rem "DM Sans";
+        color: var(--ink);
+      }
+      .chip.clr {
+        background: none;
+        text-decoration: underline;
+        color: var(--forest);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 22px;
+      }
+      .pc {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 22px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .pc:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px rgba(48, 47, 43, 0.1);
+      }
+      .img {
+        aspect-ratio: 4/5;
+        position: relative;
+      }
+      .pc.sq .img {
+        aspect-ratio: 1/1;
+      }
+      .tag {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        background: rgba(245, 240, 231, 0.92);
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 3px 10px;
+      }
+      .heart {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(245, 240, 231, 0.92);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        color: var(--ink);
+      }
+      .heart svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .heart.on {
+        color: #b5372f;
+      }
+      .heart.on svg {
+        fill: currentColor;
+      }
+      .pb {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .pb h3 {
+        font-size: 1.45rem;
+      }
+      .pb p {
+        margin: 0;
+      }
+      .price {
+        font-weight: 600;
+        color: var(--forest);
+        font-size: 1.05rem;
+      }
+      .price small {
+        font-weight: 400;
+        opacity: 0.8;
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+      }
+      .dots i {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.5px solid #fff;
+        box-shadow: 0 0 0 1px var(--sage);
+      }
+      .sup {
+        font-size: 0.85rem;
+        opacity: 0.85;
+      }
+      .pbtn {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 10px;
+      }
+      .pbtn .btn {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+      .meta {
+        font-size: 0.88rem;
+        display: grid;
+        gap: 2px;
+      }
+      .pre {
+        background: color-mix(in srgb, var(--sage) 55%, var(--ivory));
+        margin: 40px 16px;
+        border-radius: 40px;
+      }
+      .preh {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .preh h2 {
+        margin-bottom: 12px;
+        max-width: 560px;
+      }
+      .preh p {
+        max-width: 520px;
+        margin: 0;
+      }
+      .pre .pc {
+        background: var(--beige);
+        border-color: transparent;
+      }
+      .pre .grid {
+        margin-top: 22px;
+      }
+      .join {
+        margin-top: 36px;
+        background: var(--forest);
+        color: var(--ivory);
+        border-radius: 28px;
+        padding: 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .join h3 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+      }
+      .dg {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      .dg .img {
+        aspect-ratio: 16/10;
+      }
+      .badge {
+        background: var(--rose);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 999px;
+        align-self: flex-start;
+      }
+      .empty {
+        grid-column: 1/-1;
+        background: var(--beige);
+        border-radius: 22px;
+        padding: 36px;
+        text-align: center;
+      }
+      .ov {
+        position: fixed;
+        inset: 0;
+        background: rgba(48, 47, 43, 0.5);
+        z-index: 40;
+      }
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(420px, 100%);
+        background: var(--ivory);
+        z-index: 45;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+      }
+      .dh {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--beige);
+      }
+      .dh h3 {
+        font-size: 1.7rem;
+      }
+      .dbody {
+        flex: 1;
+        overflow: auto;
+        padding: 16px 20px;
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+      .df {
+        padding: 16px 20px;
+        border-top: 1px solid var(--beige);
+        display: grid;
+        gap: 12px;
+      }
+      .tot {
+        display: flex;
+        justify-content: space-between;
+      }
+      .df .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .ci {
+        display: grid;
+        grid-template-columns: 64px 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+      .ci .th {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+      }
+      .ci b {
+        display: block;
+        font-size: 0.95rem;
+      }
+      .ci small {
+        opacity: 0.8;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .qty button {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid var(--sage);
+        background: none;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .box.wide {
+        max-width: 860px;
+        max-height: 92vh;
+        overflow: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        position: relative;
+      }
+      .box.wide .big {
+        border-radius: 18px;
+        min-height: 380px;
+      }
+      .box.wide h3 {
+        font-size: 2.2rem;
+      }
+      .dc {
+        display: flex;
+        gap: 10px;
+        margin: 6px 0 14px;
+        flex-wrap: wrap;
+      }
+      .dc button {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid var(--ivory);
+        box-shadow: 0 0 0 1.5px var(--sage);
+        cursor: pointer;
+      }
+      .dc button.on {
+        box-shadow: 0 0 0 3px var(--forest);
+      }
+      .mx {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+      }
+      @media (max-width: 960px) {
+        .mhg {
+          grid-template-columns: 1fr;
+        }
+        .collage {
+          height: 300px;
+        }
+        .icons .hide.w {
+          display: none;
+        }
+      }
+      @media (min-width: 561px) and (max-width: 960px) {
+        .icons .hide.w {
+          display: grid;
+        }
+      }
+      @media (max-width: 620px) {
+        .box.wide {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .box.wide .big {
+          min-height: 260px;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        section {
+          padding: 44px 0;
+        }
+        section.tight {
+          padding: 28px 0;
+        }
+        section h2 {
+          margin-bottom: 18px;
+        }
+        .nav {
+          gap: 8px;
+          height: 64px;
+        }
+        .nav img {
+          height: 44px;
+        }
+        .icons {
+          gap: 4px;
+          margin-left: auto;
+        }
+        .links {
+          top: 64px;
+          max-height: calc(100vh - 64px);
+          overflow: auto;
+          padding: 8px 18px 16px;
+          gap: 0;
+        }
+        .links a {
+          padding: 13px 0;
+          font-size: 1.05rem;
+          border-bottom: 1px solid var(--beige);
+        }
+        .ib {
+          min-width: 40px;
+          min-height: 40px;
+          place-items: center;
+        }
+        .icons .btn {
+          padding: 8px 12px;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        .mh {
+          padding: 28px 0 20px;
+        }
+        .mhg {
+          gap: 24px;
+        }
+        .collage {
+          height: 240px;
+        }
+        .t1 {
+          border-radius: 100px 100px 18px 18px;
+        }
+        .sbar {
+          padding: 5px 5px 5px 14px;
+        }
+        .sbar .btn {
+          padding: 10px 16px;
+        }
+        .cats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .cat {
+          height: 130px;
+        }
+        .cat span {
+          font-size: 1.05rem;
+          padding: 8px 10px;
+        }
+        .cols {
+          gap: 10px;
+        }
+        .col {
+          width: 64px;
+        }
+        .col i {
+          width: 48px;
+          height: 48px;
+        }
+        .grid,
+        .dg {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .pb {
+          padding: 12px;
+        }
+        .pb h3 {
+          font-size: 1.2rem;
+        }
+        .pbtn {
+          flex-direction: column;
+        }
+        .pbtn .btn {
+          padding: 10px 6px;
+          font-size: 0.8rem;
+        }
+        .sup {
+          font-size: 0.78rem;
+        }
+        .pre {
+          margin: 24px 8px;
+          border-radius: 28px;
+        }
+        .join {
+          padding: 24px;
+        }
+        .join .btn {
+          width: 100%;
+          text-align: center;
+        }
+        .preh .btn {
+          width: 100%;
+          text-align: center;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .box {
+          padding: 24px;
+        }
+        .toast {
+          width: max-content;
+          max-width: 90vw;
+          text-align: center;
+        }
+      }
+      @media (max-width: 340px) {
+        .grid,
+        .dg {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <style id="nopic">
+      .icons .hide.keep {
+        display: grid;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      @media (max-width: 960px) {
+        .icons .hide.s {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .icons .hide.w {
+          display: none;
+        }
+      }
+      .foot a {
+        display: block;
+      }
+      .ib {
+        position: relative;
+      }
+      .bdg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .collage {
+        display: none;
+      }
+      .mhg {
+        grid-template-columns: 1fr;
+      }
+      .img {
+        aspect-ratio: auto !important;
+        height: 80px;
+      }
+      .cat {
+        height: 90px;
+      }
+      .box.wide .big {
+        display: none;
+      }
+      .box.wide {
+        grid-template-columns: 1fr;
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/bridge.css" />
+    <style id="no-pictures">
+      .collage,
+      .vanhost {
+        display: none;
+      }
+      .mhg {
+        grid-template-columns: 1fr;
+      }
+      .cat {
+        height: 84px;
+        background-image: none !important;
+        background-color: var(--beige);
+      }
+      .pc .img {
+        aspect-ratio: auto;
+        height: 52px;
+        background-image: none !important;
+        background-color: var(--beige);
+      }
+      .pc .heart {
+        top: 6px;
+      }
+      .box.wide .big,
+      .ci .th {
+        display: none;
+      }
+      .box.wide {
+        grid-template-columns: 1fr;
+      }
+      .ci {
+        grid-template-columns: 1fr auto;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav">
+        <a href="#/home"><img src="../assets/logo.jpg" alt="RACHNA logo" /></a>
+        <div class="links" id="links">
+          <a href="#/home">Home</a><a href="#/create">Create Outfit</a
+          ><a href="#/fabrics" aria-current="page">Fabrics</a
+          ><a href="#/rewear">Rewear &amp; Reuse</a
+          ><a href="#/tailor">Find a Tailor</a>
+        </div>
+        <div class="icons">
+          <button class="ib hide s" id="sbtn" aria-label="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <button class="ib hide w keep" id="wbtn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"
+              />
+            </svg>
+          </button>
+          <button class="ib hide keep" id="cbtn" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+          <button class="btn" id="login">Login / Sign Up</button>
+          <button
+            class="ib burger"
+            id="burger"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="top">
+      <section class="mh">
+        <div class="wrap mhg">
+          <div>
+            <p class="eyebrow">Fabric Marketplace</p>
+            <h1>Find the perfect fabric for your next creation.</h1>
+            <p class="lead">
+              Explore beautiful textiles, unique textures and accessories from
+              trusted suppliers.
+            </p>
+            <form class="sbar" id="sf" role="search">
+              <input
+                id="q"
+                type="search"
+                placeholder="Search fabrics, colours, materials or accessories…"
+                aria-label="Search fabrics, colours, materials or accessories"
+              /><button class="btn" type="submit">Search</button>
+            </form>
+            <p class="note">
+              Every product, supplier and price on this page is sample
+              demonstration data.
+            </p>
+          </div>
+          <div
+            class="collage"
+            role="img"
+            aria-label="Collage of sample fabric swatches: red silk, floral cotton and sage linen"
+          >
+            <div class="t1" data-look="sheen" data-color="Red"></div>
+            <div class="t2" data-look="floral" data-color="Pink"></div>
+            <div class="t3" data-look="weave" data-color="Sage Green"></div>
+          </div>
+        </div>
+      </section>
+      <section id="cats">
+        <div class="wrap">
+          <h2>Shop by fabric</h2>
+          <div class="cats" id="catg"></div>
+        </div>
+      </section>
+      <section id="cols" class="tight">
+        <div class="wrap">
+          <h2>Shop by colour</h2>
+          <div class="cols" id="colg"></div>
+        </div>
+      </section>
+      <section id="browse" class="tight">
+        <div class="wrap">
+          <div class="bh">
+            <h2>Browse fabrics</h2>
+            <p class="note">Sample products for demonstration.</p>
+          </div>
+          <div class="fstat" id="fstat"></div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+      <section id="acc">
+        <div class="wrap">
+          <h2>Little details make a big difference.</h2>
+          <div class="grid acg" id="accg"></div>
+        </div>
+      </section>
+      <section id="pre" class="pre">
+        <div class="wrap">
+          <div class="preh">
+            <div>
+              <h2>Beautiful fabrics deserve another story.</h2>
+              <p>
+                Discover recovered fabrics and reusable materials from unused
+                garments and textiles, each with a story and a second life
+                ahead.
+              </p>
+            </div>
+            <button
+              class="btn"
+              data-toast="The pre-loved collection is coming soon"
+            >
+              Explore Pre-loved Fabrics
+            </button>
+          </div>
+          <p class="note">Sample listings for demonstration.</p>
+          <div class="grid acg" id="preg"></div>
+        </div>
+      </section>
+      <section id="dl">
+        <div class="wrap">
+          <div class="bh">
+            <h2>Meet our fabric dealers</h2>
+            <p class="note">
+              Sample / demo profiles. Real suppliers will appear once partner
+              data is connected.
+            </p>
+          </div>
+          <div class="grid dg" id="dlg"></div>
+          <div class="join">
+            <h3>Are you a fabric supplier? Join RACHNA.</h3>
+            <button
+              class="btn light"
+              data-toast="Supplier registration is coming soon"
+            >
+              Join as a Supplier
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="ov" id="ov" hidden></div>
+    <aside class="drawer" id="drawer" aria-label="Shopping cart" hidden>
+      <div class="dh">
+        <h3>Your cart</h3>
+        <button class="ib" id="dx" aria-label="Close cart">✕</button>
+      </div>
+      <div class="dbody" id="cl"></div>
+      <div class="df">
+        <div class="tot"><span>Subtotal (sample)</span><b id="tot">₹0</b></div>
+        <button class="btn" disabled>
+          Checkout is not available in this preview</button
+        ><a class="btn ghost" href="#/bag" style="text-align: center"
+          >Open the full shopping bag page</a
+        >
+      </div>
+    </aside>
+    <div
+      class="modal"
+      id="pm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Product details"
+    >
+      <div class="box wide" id="pb"></div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="../assets/logo.jpg" alt="RACHNA logo" />
+            <p class="tl">Imagine it. Create it. Reimagine it.</p>
+            <div style="display: flex; gap: 16px">
+              <a href="#" data-toast="Add your Instagram link here">Instagram</a
+              ><a href="#" data-toast="Add your Pinterest link here"
+                >Pinterest</a
+              ><a href="#" data-toast="Add your Facebook link here">Facebook</a>
+            </div>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <a href="#/create">Create Outfit</a><a href="#/fabrics">Fabrics</a
+            ><a href="#/rewear">Rewear &amp; Reuse</a
+            ><a href="#/tailor">Find a Tailor</a
+            ><a href="#/delivery">Delivery</a
+            ><a href="#/bag">Wishlist &amp; Bag</a>
+          </div>
+          <div>
+            <h4>RACHNA</h4>
+            <a href="#/about">About Us</a><a href="#/contact">Contact Us</a
+            ><a href="#/faq">FAQ &amp; Help Centre</a
+            ><a href="#/partner">Become a Partner</a
+            ><a href="#/account">My Account</a>
+          </div>
+        </div>
+        <div class="copy">© 2026 RACHNA. All rights reserved.</div>
+      </div>
+    </footer>
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+      <div class="box">
+        <h3 id="mt">Welcome to RACHNA</h3>
+        <p style="margin: 0 0 12px">
+          Sign-in is a placeholder in this preview. No account is created.
+        </p>
+        <input type="email" placeholder="Email" aria-label="Email" /><input
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+        />
+        <div class="cta" style="margin-top: 12px">
+          <button class="btn" data-toast="Authentication is not connected yet">
+            Continue</button
+          ><button class="btn ghost" id="close">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script>
+      /* ===== Sample data: replace these arrays with backend data later ===== */
+      var HEX = {
+        Ivory: "#EFE6D2",
+        Pink: "#E8A9B4",
+        "Sage Green": "#89977D",
+        Blue: "#5B7DA8",
+        Red: "#B5372F",
+        Yellow: "#E3B93C",
+        Black: "#2B2A27",
+        Multicolour:
+          "linear-gradient(135deg,#C99BA0,#E3B93C 35%,#5B7DA8 68%,#B5372F)",
+      };
+      var PRODUCTS = [
+        {
+          id: 1,
+          name: "Handloom Cotton",
+          type: "Cotton",
+          price: 180,
+          colors: ["Ivory", "Sage Green", "Blue"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 2,
+          look: "weave",
+          desc: "Breathable, softly textured handloom cotton that gets better with every wash. Ideal for kurtis, co-ords and everyday dresses.",
+        },
+        {
+          id: 2,
+          name: "Floral Printed Cotton",
+          type: "Printed",
+          price: 220,
+          colors: ["Pink", "Yellow", "Multicolour"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "floral",
+          desc: "Lightweight cotton with a hand-inspired floral print. Works well for summer dresses and skirts.",
+        },
+        {
+          id: 3,
+          name: "Soft Georgette",
+          type: "Georgette",
+          price: 260,
+          colors: ["Pink", "Ivory", "Red", "Black"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Fluid georgette with a gentle crinkle and beautiful drape, suited to dupattas, tops and flowy dresses.",
+        },
+        {
+          id: 4,
+          name: "Banarasi Silk",
+          type: "Silk",
+          price: 650,
+          colors: ["Red", "Sage Green", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "sheen",
+          desc: "Rich silk with a woven zari-style border, made for festive blouses, lehengas and statement pieces.",
+        },
+        {
+          id: 5,
+          name: "Linen Blend",
+          type: "Linen",
+          price: 350,
+          colors: ["Ivory", "Sage Green", "Black"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "weave",
+          desc: "A relaxed linen blend with natural texture and structure, great for co-ord sets and tailored suits.",
+        },
+        {
+          id: 6,
+          name: "Chiffon Fabric",
+          type: "Chiffon",
+          price: 190,
+          colors: ["Pink", "Blue", "Yellow"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Sheer, airy chiffon for layers, dupattas and floaty sleeves. Lining is recommended.",
+        },
+        {
+          id: 7,
+          name: "Crushed Velvet",
+          type: "Velvet",
+          price: 480,
+          colors: ["Red", "Black", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "velvet",
+          desc: "Plush velvet with a deep, light-catching pile, perfect for winter blouses, jackets and party wear.",
+        },
+        {
+          id: 8,
+          name: "Crystal Organza",
+          type: "Organza",
+          price: 300,
+          colors: ["Ivory", "Pink", "Yellow"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "organza",
+          desc: "Crisp, sheer organza with a subtle shimmer for sleeves, overlays and structured volume.",
+        },
+        {
+          id: 9,
+          name: "Block Print Cotton",
+          type: "Printed",
+          price: 240,
+          colors: ["Multicolour", "Blue"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "check",
+          desc: "Hand block-printed style cotton with a graphic repeat, a good match for kurtis and shirts.",
+        },
+        {
+          id: 10,
+          name: "Mulberry Silk",
+          type: "Silk",
+          price: 720,
+          colors: ["Yellow", "Pink", "Ivory"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "satin",
+          desc: "Smooth mulberry silk with a soft natural sheen. Elegant for blouses, gowns and occasion wear.",
+        },
+        {
+          id: 11,
+          name: "Linen Stripe",
+          type: "Linen",
+          price: 320,
+          colors: ["Blue", "Ivory"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "stripe",
+          desc: "Breezy striped linen with a crisp hand, suited to shirts, skirts and summer suits.",
+        },
+        {
+          id: 12,
+          name: "Printed Georgette",
+          type: "Printed",
+          price: 280,
+          colors: ["Multicolour", "Red", "Black"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 3,
+          look: "floral",
+          desc: "Georgette with a bold all-over print and fluid movement, ideal for dresses and dupattas.",
+        },
+      ];
+      var CATS = [
+        ["Cotton", "weave", "Sage Green"],
+        ["Silk", "sheen", "Red"],
+        ["Linen", "stripe", "Ivory"],
+        ["Georgette", "crinkle", "Pink"],
+        ["Chiffon", "crinkle", "Blue"],
+        ["Velvet", "velvet", "Black"],
+        ["Organza", "organza", "Yellow"],
+        ["Printed Fabrics", "floral", "Multicolour"],
+      ];
+      var ACC = [
+        {
+          n: "Lace & borders",
+          p: 90,
+          u: "per metre",
+          look: "lace",
+          c: "Ivory",
+        },
+        {
+          n: "Decorative buttons",
+          p: 60,
+          u: "per set of 12",
+          look: "buttons",
+          c: "Sage Green",
+        },
+        {
+          n: "Embroidery patches",
+          p: 120,
+          u: "per pack of 5",
+          look: "patches",
+          c: "Ivory",
+        },
+        { n: "Tassels", p: 80, u: "per pair", look: "tassels", c: "Red" },
+        {
+          n: "Beads & embellishments",
+          p: 150,
+          u: "per pack",
+          look: "beads",
+          c: "Blue",
+        },
+        {
+          n: "Decorative trims",
+          p: 70,
+          u: "per metre",
+          look: "trims",
+          c: "Black",
+        },
+      ];
+      var PRE = [
+        {
+          m: "Vintage cotton saree",
+          cond: "Very good",
+          qty: "5.5 m",
+          p: 420,
+          look: "floral",
+          c: "Pink",
+        },
+        {
+          m: "Silk dupatta",
+          cond: "Like new",
+          qty: "2.2 m",
+          p: 350,
+          look: "satin",
+          c: "Yellow",
+        },
+        {
+          m: "Handloom cotton lot",
+          cond: "Good",
+          qty: "3 m",
+          p: 210,
+          look: "weave",
+          c: "Sage Green",
+        },
+        {
+          m: "Cotton-linen fabric",
+          cond: "Good, one small mark",
+          qty: "4 m",
+          p: 260,
+          look: "stripe",
+          c: "Blue",
+        },
+      ];
+      var DEAL = [
+        {
+          n: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          spec: "Everyday cottons, georgette and chiffon",
+          r: "4.6",
+          look: "stripe",
+          c: "Sage Green",
+        },
+        {
+          n: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          spec: "Block and floral printed fabrics",
+          r: "4.8",
+          look: "check",
+          c: "Multicolour",
+        },
+        {
+          n: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          spec: "Banarasi, mulberry silk and velvet",
+          r: "4.7",
+          look: "sheen",
+          c: "Red",
+        },
+        {
+          n: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          spec: "Linen, organza and blends",
+          r: "4.5",
+          look: "weave",
+          c: "Ivory",
+        },
+      ];
+      /* ===== Swatch generator (stand-ins for real textile photography) ===== */
+      var D =
+        "radial-gradient(circle,rgba(255,255,255,.5) 0 5px,transparent 6px)";
+      var LOOK = {
+        weave: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 4px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px)",
+          ],
+          ["auto", "auto"],
+        ],
+        floral: [
+          [
+            D,
+            "radial-gradient(circle,rgba(0,0,0,.2) 0 7px,transparent 8px)",
+            "radial-gradient(circle,rgba(255,255,255,.35) 0 2px,transparent 3px)",
+          ],
+          ["38px 38px", "53px 53px", "17px 17px"],
+        ],
+        stripe: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 5px,transparent 5px 16px)",
+          ],
+          ["auto"],
+        ],
+        sheen: [
+          [
+            "linear-gradient(180deg,transparent 80%,#C9A24B 80% 85%,transparent 85% 89%,#C9A24B 89% 92%,transparent 92%)",
+            "linear-gradient(115deg,rgba(255,255,255,.4),transparent 35%,rgba(0,0,0,.18) 62%,rgba(255,255,255,.28))",
+          ],
+          ["auto", "auto"],
+        ],
+        satin: [
+          [
+            "linear-gradient(120deg,rgba(255,255,255,.45),transparent 30%,rgba(0,0,0,.15) 58%,rgba(255,255,255,.35) 80%,transparent)",
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px)",
+          ],
+          ["auto", "auto"],
+        ],
+        crinkle: [
+          [
+            "repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.28) 0 3px,transparent 3px 11px)",
+            "linear-gradient(160deg,rgba(255,255,255,.25),rgba(0,0,0,.08))",
+          ],
+          ["auto", "auto"],
+        ],
+        velvet: [
+          [
+            "radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.32),transparent 55%)",
+            "radial-gradient(ellipse at 85% 90%,rgba(0,0,0,.4),transparent 60%)",
+          ],
+          ["auto", "auto"],
+        ],
+        organza: [
+          [
+            "repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 7px)",
+            "repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 1px,transparent 1px 7px)",
+          ],
+          ["auto", "auto"],
+        ],
+        check: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.3) 0 8px,transparent 8px 24px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 8px,transparent 8px 24px)",
+          ],
+          ["auto", "auto"],
+        ],
+        lace: [
+          [
+            "radial-gradient(circle at 50% 0,transparent 0 9px,rgba(255,255,255,.9) 10px 12px,transparent 13px)",
+          ],
+          ["28px 18px"],
+        ],
+        buttons: [
+          [
+            "radial-gradient(circle,#C9A24B 0 7px,#8a6b25 8px 9px,transparent 10px)",
+          ],
+          ["38px 38px"],
+        ],
+        patches: [
+          [
+            "conic-gradient(from 45deg,#C99BA0 0 25%,#89977D 0 50%,#BD806A 0 75%,#E5D8C6 0)",
+          ],
+          ["46px 46px"],
+        ],
+        tassels: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 2px,transparent 2px 7px)",
+            "linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25))",
+          ],
+          ["auto", "auto"],
+        ],
+        beads: [
+          [
+            "radial-gradient(circle at 35% 35%,#fff 0 2px,#C99BA0 3px 8px,transparent 9px)",
+          ],
+          ["24px 24px"],
+        ],
+        trims: [
+          [
+            "repeating-linear-gradient(90deg,#C9A24B 0 4px,transparent 4px 12px)",
+            "linear-gradient(180deg,transparent 35%,#C9A24B 35% 42%,transparent 42% 58%,#C9A24B 58% 65%,transparent 65%)",
+          ],
+          ["auto", "auto"],
+        ],
+      };
+      function bs(c) {
+        var h = HEX[c] || HEX.Ivory;
+        return h.indexOf("linear") === 0
+          ? h
+          : "linear-gradient(" + h + "," + h + ")";
+      }
+      function sw(look, c) {
+        return "background-image:" + bs(c);
+      } /* flat colour only: no textile imagery outside the homepage */
+      function dot(c) {
+        return (
+          '<i title="' +
+          c +
+          '" style="background:' +
+          (HEX[c].indexOf("linear") === 0 ? HEX[c] : HEX[c]) +
+          '"></i>'
+        );
+      }
+      document.querySelectorAll("[data-look]").forEach(function (e) {
+        e.setAttribute("style", sw(e.dataset.look, e.dataset.color));
+      });
+      /* ===== State ===== */
+      var st = { q: "", cat: "", col: "", sup: "" },
+        wish = {},
+        cart = [],
+        dc = "";
+      function money(n) {
+        return "₹" + n.toLocaleString("en-IN");
+      }
+      function byId(i) {
+        return PRODUCTS.filter(function (p) {
+          return p.id === i;
+        })[0];
+      }
+      function match(p) {
+        var h = (
+          p.name +
+          " " +
+          p.type +
+          " " +
+          p.colors.join(" ") +
+          " " +
+          p.sup +
+          " " +
+          p.loc +
+          " " +
+          p.desc
+        ).toLowerCase();
+        if (
+          st.q &&
+          !st.q
+            .toLowerCase()
+            .split(/\s+/)
+            .filter(Boolean)
+            .every(function (w) {
+              return h.indexOf(w) >= 0;
+            })
+        )
+          return false;
+        if (
+          st.cat &&
+          (st.cat === "Printed Fabrics"
+            ? p.type !== "Printed"
+            : p.type !== st.cat)
+        )
+          return false;
+        if (st.col && p.colors.indexOf(st.col) < 0) return false;
+        if (st.sup && p.sup !== st.sup) return false;
+        return true;
+      }
+      var HEART =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>';
+      function card(p) {
+        var c = st.col && p.colors.indexOf(st.col) >= 0 ? st.col : p.colors[0];
+        return (
+          '<article class="pc"><div class="img" style="' +
+          sw(p.look, c) +
+          '" role="img" aria-label="Sample swatch of ' +
+          p.name +
+          " in " +
+          c +
+          '"><button class="heart' +
+          (wish[p.id] ? " on" : "") +
+          '" data-h="' +
+          p.id +
+          '" aria-pressed="' +
+          !!wish[p.id] +
+          '" aria-label="' +
+          (wish[p.id] ? "Remove from" : "Add to") +
+          " wishlist: " +
+          p.name +
+          '">' +
+          HEART +
+          '</button><span class="tag">' +
+          p.type +
+          '</span></div><div class="pb"><h3>' +
+          p.name +
+          '</h3><p class="price">' +
+          money(p.price) +
+          '<small>/metre</small></p><div class="dots">' +
+          p.colors.map(dot).join("") +
+          '</div><p class="sup">' +
+          p.sup +
+          " · " +
+          p.loc +
+          '</p><div class="pbtn"><button class="btn ghost" data-v="' +
+          p.id +
+          '">View Details</button><button class="btn" data-a="' +
+          p.id +
+          '">Add to Cart</button></div></div></article>'
+        );
+      }
+      function render() {
+        var L = PRODUCTS.filter(match);
+        $("grid").innerHTML = L.length
+          ? L.map(card).join("")
+          : '<div class="empty"><h3>No fabrics match yet</h3><p>Try another word or clear your filters.</p></div>';
+        var ch = [];
+        [
+          ["q", "Search"],
+          ["cat", "Fabric"],
+          ["col", "Colour"],
+          ["sup", "Supplier"],
+        ].forEach(function (k) {
+          if (st[k[0]])
+            ch.push(
+              '<button class="chip" data-clr="' +
+                k[0] +
+                '" aria-label="Remove filter ' +
+                st[k[0]] +
+                '">' +
+                k[1] +
+                ": " +
+                st[k[0]] +
+                " ✕</button>",
+            );
+        });
+        $("fstat").innerHTML =
+          "<span>" +
+          L.length +
+          " of " +
+          PRODUCTS.length +
+          " sample fabrics</span>" +
+          ch.join("") +
+          (ch.length
+            ? '<button class="chip clr" data-clr="all">Clear all</button>'
+            : "");
+        document.querySelectorAll(".cat").forEach(function (b) {
+          b.classList.toggle("on", b.dataset.cat === st.cat);
+        });
+        document.querySelectorAll(".col").forEach(function (b) {
+          b.classList.toggle("on", b.dataset.col === st.col);
+        });
+        var q = st.q.toLowerCase().trim(),
+          A = ACC.filter(function (a) {
+            return (
+              !q ||
+              q.split(/\s+/).every(function (w) {
+                return (a.n + " " + a.u).toLowerCase().indexOf(w) >= 0;
+              })
+            );
+          });
+        $("accg").innerHTML = A.length
+          ? A.map(function (a) {
+              return accCard(a, ACC.indexOf(a));
+            }).join("")
+          : '<div class="empty">No accessories match your search.</div>';
+        var wc = Object.keys(wish).length;
+        badge("wbtn", wc);
+      }
+      function accCard(a, i) {
+        return (
+          '<article class="pc sq"><div class="img" style="' +
+          sw(a.look, a.c) +
+          '" role="img" aria-label="Sample image of ' +
+          a.n +
+          '"></div><div class="pb"><h3>' +
+          a.n +
+          '</h3><p class="price">' +
+          money(a.p) +
+          "<small> " +
+          a.u +
+          '</small></p><div class="pbtn"><button class="btn" data-ac="' +
+          i +
+          '">Add to Cart</button></div></div></article>'
+        );
+      }
+      $("catg").innerHTML = CATS.map(function (c) {
+        return (
+          '<button class="cat" data-cat="' +
+          c[0] +
+          '" style="' +
+          sw(c[1], c[2]) +
+          '"><span>' +
+          c[0] +
+          "</span></button>"
+        );
+      }).join("");
+      $("colg").innerHTML = Object.keys(HEX)
+        .map(function (c) {
+          return (
+            '<button class="col" data-col="' +
+            c +
+            '" aria-label="Filter by ' +
+            c +
+            '"><i style="background:' +
+            HEX[c] +
+            '"></i>' +
+            c +
+            "</button>"
+          );
+        })
+        .join("");
+      $("preg").innerHTML = PRE.map(function (p) {
+        return (
+          '<article class="pc sq"><div class="img" style="' +
+          sw(p.look, p.c) +
+          '" role="img" aria-label="Sample image of ' +
+          p.m +
+          '"></div><div class="pb"><h3>' +
+          p.m +
+          '</h3><div class="meta"><span>Condition: ' +
+          p.cond +
+          "</span><span>Available: " +
+          p.qty +
+          '</span></div><p class="price">' +
+          money(p.p) +
+          "</p></div></article>"
+        );
+      }).join("");
+      $("dlg").innerHTML = DEAL.map(function (d) {
+        return (
+          '<article class="pc"><div class="img" style="' +
+          sw(d.look, d.c) +
+          '" role="img" aria-label="Sample workshop image for ' +
+          d.n +
+          '"><span class="tag">Sample workshop image</span></div><div class="pb"><span class="badge">Sample profile</span><h3>' +
+          d.n +
+          '</h3><p class="sup">' +
+          d.loc +
+          '</p><p class="sup">' +
+          d.spec +
+          '</p><p class="sup">★ ' +
+          d.r +
+          ' (sample rating)</p><div class="pbtn"><button class="btn ghost" data-sup="' +
+          d.n +
+          '">View Collection</button></div></div></article>'
+        );
+      }).join("");
+      function badge(id, n) {
+        return;
+        var b = $(id),
+          e = b.querySelector(".bdg");
+        if (!e) {
+          e = document.createElement("span");
+          e.className = "bdg";
+          b.appendChild(e);
+        }
+        e.textContent = n;
+        e.hidden = !n;
+      }
+      function toTop(id) {
+        $(id).scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      /* ===== Cart ===== */
+      function addCart(key, name, sub, price, unit, min, style) {
+        var it = cart.filter(function (c) {
+          return c.key === key;
+        })[0];
+        if (it) it.qty += 1;
+        else
+          cart.push({
+            key: key,
+            name: name,
+            sub: sub,
+            price: price,
+            unit: unit,
+            min: min,
+            qty: min,
+            style: style,
+          });
+        cartUI();
+        toast("Added " + name + " to your cart");
+      }
+      function cartUI() {
+        var n = cart.reduce(function (s, c) {
+          return s + c.qty;
+        }, 0);
+        badge("cbtn", cart.length);
+        $("cl").innerHTML = cart.length
+          ? cart
+              .map(function (c, i) {
+                return (
+                  '<div class="ci"><div class="th" style="' +
+                  c.style +
+                  '"></div><div><b>' +
+                  c.name +
+                  "</b><small>" +
+                  c.sub +
+                  " · " +
+                  money(c.price) +
+                  " " +
+                  c.unit +
+                  '</small><div class="qty"><button data-q="' +
+                  i +
+                  '" data-d="-1" aria-label="Decrease">−</button><span>' +
+                  c.qty +
+                  '</span><button data-q="' +
+                  i +
+                  '" data-d="1" aria-label="Increase">+</button></div></div><button class="ib" data-rm="' +
+                  i +
+                  '" aria-label="Remove ' +
+                  c.name +
+                  '">✕</button></div>'
+                );
+              })
+              .join("")
+          : "<p>Your cart is empty.</p>";
+        $("tot").textContent = money(
+          cart.reduce(function (s, c) {
+            return s + c.qty * c.price;
+          }, 0),
+        );
+      }
+      function openCart(o) {
+        $("drawer").hidden = !o;
+        $("ov").hidden = !o;
+      }
+      $("cbtn").onclick = function () {
+        openCart(true);
+      };
+      $("dx").onclick = $("ov").onclick = function () {
+        openCart(false);
+      };
+      $("wbtn").onclick = function () {
+        var n = Object.keys(wish).length;
+        toast(
+          n
+            ? n + " saved to your wishlist (this session only)"
+            : "Tap a heart on any fabric to save it",
+        );
+      };
+      $("sbtn").onclick = function () {
+        $("q").focus();
+        toTop("top");
+      };
+      /* ===== Details modal ===== */
+      function openP(id) {
+        var p = byId(id);
+        dc = p.colors[0];
+        drawP(p);
+        $("pm").classList.add("open");
+      }
+      function drawP(p) {
+        $("pb").innerHTML =
+          '<button class="ib mx" data-x aria-label="Close details">✕</button><div class="big" style="' +
+          sw(p.look, dc) +
+          '" role="img" aria-label="Larger sample swatch of ' +
+          p.name +
+          " in " +
+          dc +
+          '"></div><div><span class="badge">Sample product</span><h3>' +
+          p.name +
+          '</h3><p class="price">' +
+          money(p.price) +
+          "<small>/metre</small></p><p>" +
+          p.desc +
+          "</p><b>Colour: " +
+          dc +
+          '</b><div class="dc">' +
+          p.colors
+            .map(function (c) {
+              return (
+                '<button data-dc="' +
+                c +
+                '" class="' +
+                (c === dc ? "on" : "") +
+                '" style="background:' +
+                HEX[c] +
+                '" aria-label="' +
+                c +
+                '"></button>'
+              );
+            })
+            .join("") +
+          '</div><div class="meta"><span>Minimum order: ' +
+          p.moq +
+          " metres</span><span>Supplier: " +
+          p.sup +
+          "</span><span>Location: " +
+          p.loc +
+          '</span><span>Sample supplier profile, demo data</span></div><div class="pbtn" style="margin-top:16px"><button class="btn" data-da="' +
+          p.id +
+          '">Add to Cart</button><button class="btn ghost" data-h="' +
+          p.id +
+          '">' +
+          (wish[p.id] ? "♥ Saved" : "♡ Save") +
+          "</button></div></div>";
+      }
+      /* ===== Events ===== */
+      document.addEventListener("click", function (e) {
+        var t = e.target.closest("button");
+        if (!t) return;
+        var d = t.dataset;
+        if (d.h) {
+          var i = +d.h;
+          if (wish[i]) delete wish[i];
+          else wish[i] = 1;
+          render();
+          if ($("pm").classList.contains("open")) drawP(byId(i));
+        } else if (d.v) openP(+d.v);
+        else if (d.a) {
+          var p = byId(+d.a),
+            c = st.col && p.colors.indexOf(st.col) >= 0 ? st.col : p.colors[0];
+          addCart(
+            p.id + "|" + c,
+            p.name,
+            c,
+            p.price,
+            "/metre",
+            p.moq,
+            sw(p.look, c),
+          );
+        } else if (d.da) {
+          var p2 = byId(+d.da);
+          addCart(
+            p2.id + "|" + dc,
+            p2.name,
+            dc,
+            p2.price,
+            "/metre",
+            p2.moq,
+            sw(p2.look, dc),
+          );
+        } else if (d.dc) {
+          dc = d.dc;
+          drawP(byId(+$("pb").querySelector("[data-da]").dataset.da));
+        } else if (d.ac !== undefined) {
+          var a = ACC[+d.ac];
+          addCart("a" + d.ac, a.n, a.u, a.p, "", 1, sw(a.look, a.c));
+        } else if (d.cat) {
+          st.cat = st.cat === d.cat ? "" : d.cat;
+          render();
+          toTop("browse");
+        } else if (d.col) {
+          st.col = st.col === d.col ? "" : d.col;
+          render();
+          toTop("browse");
+        } else if (d.sup) {
+          st.sup = d.sup;
+          st.cat = st.col = "";
+          render();
+          toTop("browse");
+        } else if (d.clr) {
+          if (d.clr === "all") {
+            st = { q: "", cat: "", col: "", sup: "" };
+            $("q").value = "";
+          } else {
+            st[d.clr] = "";
+            if (d.clr === "q") $("q").value = "";
+          }
+          render();
+        } else if (d.q !== undefined) {
+          var it = cart[+d.q],
+            n = it.qty + +d.d;
+          if (n >= it.min) {
+            it.qty = n;
+            cartUI();
+          }
+        } else if (d.rm !== undefined) {
+          cart.splice(+d.rm, 1);
+          cartUI();
+        } else if (d.x !== undefined) $("pm").classList.remove("open");
+      });
+      $("pm").onclick = function (e) {
+        if (e.target === this) this.classList.remove("open");
+      };
+      $("sf").onsubmit = function (e) {
+        e.preventDefault();
+        st.q = $("q").value.trim();
+        render();
+        toTop("browse");
+      };
+      $("q").oninput = function () {
+        st.q = this.value.trim();
+        render();
+      };
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          $("pm").classList.remove("open");
+          openCart(false);
+        }
+      });
+      render();
+      cartUI();
+    </script>
+    <script id="inj">
+      (function () {
+        var W = "#/wishlist";
+        function g(i) {
+          return document.getElementById(i);
+        }
+        var s = g("sbtn"),
+          w = g("wbtn"),
+          c = g("cbtn");
+        if (s && !s.onclick)
+          s.onclick = function () {
+            toast("Search is coming soon");
+          };
+        if (w && !w.onclick)
+          w.onclick = function () {
+            location.href = W + "#v-wishlist";
+          };
+        if (c && !c.onclick)
+          c.onclick = function () {
+            location.href = W + "#v-bag";
+          };
+        try {
+          var st = JSON.parse(localStorage.getItem("rachna-wishlist-bag-v1"));
+          if (st && st.wl) {
+            [
+              [w, st.wl.length],
+              [
+                c,
+                (st.bag || []).reduce(function (a, b) {
+                  return a + (+b.qty || 0);
+                }, 0),
+              ],
+            ].forEach(function (p) {
+              if (p[0] && p[1] && !p[0].querySelector(".bdg")) {
+                var e = document.createElement("span");
+                e.className = "bdg";
+                e.textContent = p[1];
+                p[0].appendChild(e);
+              }
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      var __PG = "fabrics";
+      (function () {
+        var applying = false,
+          last = "",
+          _r = render,
+          _c = cartUI;
+        function snap() {
+          var m = {};
+          cart.forEach(function (c) {
+            var id =
+              c.key.charAt(0) === "a"
+                ? "A" + c.key.slice(1)
+                : "F" + c.key.split("|")[0];
+            if (m[id]) m[id].qty += c.qty;
+            else
+              m[id] = { id: id, qty: c.qty, color: c.key.split("|")[1] || "" };
+          });
+          return {
+            wish: Object.keys(wish).map(function (k) {
+              return "F" + k;
+            }),
+            cart: Object.keys(m).map(function (k) {
+              return m[k];
+            }),
+          };
+        }
+        function push() {
+          if (applying) return;
+          var s = snap(),
+            j = JSON.stringify(s);
+          if (j === last) return;
+          last = j;
+          parent.postMessage(
+            {
+              pg: "fabrics",
+              t: "patch",
+              pxw: ["F"],
+              pxc: ["F", "A"],
+              wish: s.wish,
+              cart: s.cart,
+            },
+            "*",
+          );
+        }
+        render = function () {
+          _r();
+          push();
+        };
+        cartUI = function () {
+          _c();
+          push();
+        };
+        window.__applyState = function (s) {
+          applying = true;
+          wish = {};
+          s.wish.forEach(function (k) {
+            if (k.charAt(0) === "F") wish[+k.slice(1)] = 1;
+          });
+          cart = [];
+          s.cart.forEach(function (it) {
+            var t = it.id.charAt(0),
+              n = it.id.slice(1);
+            if (t === "F") {
+              var p = byId(+n);
+              if (!p) return;
+              var c =
+                it.color && p.colors.indexOf(it.color) >= 0
+                  ? it.color
+                  : p.colors[0];
+              cart.push({
+                key: p.id + "|" + c,
+                name: p.name,
+                sub: c,
+                price: p.price,
+                unit: "/metre",
+                min: p.moq,
+                qty: Math.max(p.moq, it.qty),
+                style: sw(p.look, c),
+              });
+            } else if (t === "A") {
+              var a = ACC[+n];
+              if (a)
+                cart.push({
+                  key: "a" + n,
+                  name: a.n,
+                  sub: a.u,
+                  price: a.p,
+                  unit: "",
+                  min: 1,
+                  qty: it.qty,
+                  style: sw(a.look, a.c),
+                });
+            }
+          });
+          last = JSON.stringify(snap());
+          _r();
+          _c();
+          applying = false;
+        };
+      })();
+    </script>
+    <script src="../assets/bridge.js"></script>
+  </body>
+</html>
