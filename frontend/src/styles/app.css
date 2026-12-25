@@ -1,0 +1,292 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap");
+
+:root {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #302f2b;
+  background: #f5f0e7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.legacy-page {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  border: 0;
+  background: #f5f0e7;
+}
+
+.ph img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ph {
+  position: relative;
+}
+
+.hero .tag {
+  z-index: 1;
+}
+
+.nav-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 18px;
+  }
+
+  section {
+    padding: 52px 0;
+  }
+
+  .nav {
+    gap: 8px;
+    height: 64px;
+  }
+
+  .nav img {
+    height: 44px;
+  }
+
+  .icons {
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .links {
+    top: 64px;
+    max-height: calc(100vh - 64px);
+    overflow: auto;
+    padding: 8px 18px 16px;
+    gap: 0;
+  }
+
+  .links a,
+  .links .nav-link-button {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--beige);
+    font-size: 1.05rem;
+  }
+
+  .ib {
+    min-width: 40px;
+    min-height: 40px;
+    place-items: center;
+  }
+
+  .icons .btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  #hero {
+    padding: 28px 0 56px;
+  }
+
+  .hero {
+    gap: 32px;
+  }
+
+  .hero .ph {
+    min-height: 400px;
+  }
+
+  .hero .tag {
+    bottom: 28px;
+    font-size: 1.05rem;
+  }
+
+  .cta .btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .card:nth-child(n) .ph {
+    min-height: 240px;
+  }
+
+  #wardrobe {
+    margin: 0 8px;
+    border-radius: 28px;
+  }
+
+  .morph .ph {
+    width: 100%;
+    min-height: 300px;
+  }
+
+  .split {
+    gap: 32px;
+  }
+
+  .split .ph {
+    min-height: 340px !important;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 16px;
+    text-align: left;
+  }
+
+  .dot {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .foot {
+    grid-template-columns: 1fr;
+  }
+
+  .box {
+    padding: 24px;
+  }
+
+  .toast {
+    width: max-content;
+    max-width: 90vw;
+    text-align: center;
+  }
+}
+
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 8vh 14px 14px;
+  background: rgba(48, 47, 43, 0.55);
+}
+
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: 80vh;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f5f0e7;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5d8c6;
+}
+
+.search-controls input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #302f2b;
+  font: inherit;
+  font-size: 16px;
+}
+
+.search-controls button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #e5d8c6;
+  color: #302f2b;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.search-results {
+  overflow: auto;
+  padding: 8px;
+}
+
+.search-result {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  outline: 0;
+  background: #e5d8c6;
+}
+
+.search-result strong {
+  display: block;
+  color: #302f2b;
+  font: 600 1.15rem "Cormorant Garamond", Georgia, serif;
+}
+
+.search-result span {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.search-empty {
+  margin: 0;
+  padding: 22px;
+  text-align: center;
+  opacity: 0.8;
+}

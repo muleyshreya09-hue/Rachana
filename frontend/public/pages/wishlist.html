@@ -1,0 +1,2184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Wishlist &amp; Shopping Bag – RACHNA</title>
+    <meta
+      name="claude:search"
+      content="Wishlist and Shopping Bag for RACHNA, an Indian fashion platform: saved fabrics, accessories and pre-loved items, a bag with quantity controls and live totals, a delivery details form, recommendations and a demo checkout screen. Sample products only, no real payment."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      .ib {
+        position: relative;
+      }
+      .icons .hide.keep {
+        display: grid;
+      }
+      .bdg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .eyebrow {
+        color: var(--terra);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        margin: 0 0 12px;
+      }
+      .note {
+        font-size: 0.86rem;
+        opacity: 0.8;
+        margin: 12px 0 0;
+      }
+      .hd {
+        padding: 56px 0 20px;
+      }
+      .hd h1 {
+        font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+        margin-bottom: 14px;
+        max-width: 760px;
+      }
+      .lead {
+        font-size: 1.1rem;
+        margin: 0;
+        max-width: 520px;
+      }
+      .bd {
+        padding: 16px 0 72px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+      .tab {
+        background: var(--beige);
+        border: 0;
+        border-radius: 999px;
+        padding: 9px 16px;
+        font: 500 0.9rem "DM Sans";
+        color: var(--ink);
+        cursor: pointer;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        transition: background 0.2s;
+      }
+      .tab:hover {
+        background: var(--sage);
+      }
+      .tab.on {
+        background: var(--forest);
+        color: var(--ivory);
+      }
+      .tab i {
+        font-style: normal;
+        font-size: 0.75rem;
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 999px;
+        padding: 1px 8px;
+      }
+      .tab.on i {
+        background: rgba(245, 240, 231, 0.2);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 22px;
+      }
+      .pc {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 22px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .pc:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px rgba(48, 47, 43, 0.1);
+      }
+      .img {
+        aspect-ratio: 4/5;
+        position: relative;
+      }
+      .tag {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        background: rgba(245, 240, 231, 0.92);
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 3px 10px;
+      }
+      .heart {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(245, 240, 231, 0.92);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        color: #b5372f;
+      }
+      .heart svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: currentColor;
+        stroke-width: 1.8;
+      }
+      .heart:hover {
+        background: #fff;
+      }
+      .pb {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .pb h3 {
+        font-size: 1.4rem;
+      }
+      .pb p {
+        margin: 0;
+      }
+      .price {
+        font-weight: 600;
+        color: var(--forest);
+        font-size: 1.05rem;
+      }
+      .price small {
+        font-weight: 400;
+        opacity: 0.8;
+      }
+      .sup {
+        font-size: 0.85rem;
+        opacity: 0.85;
+      }
+      .av {
+        display: inline-block;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 2px 10px;
+        background: var(--sage);
+        align-self: flex-start;
+      }
+      .av.low {
+        background: #ecd29a;
+      }
+      .av.out {
+        background: #e8c9c2;
+      }
+      .pbtn {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 10px;
+      }
+      .pbtn .btn {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+      .btn[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .empty {
+        background: var(--beige);
+        border-radius: 28px;
+        padding: 56px 24px;
+        text-align: center;
+        display: grid;
+        gap: 12px;
+        justify-items: center;
+      }
+      .empty h2 {
+        font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+        margin: 0;
+        max-width: 560px;
+      }
+      .empty .qa {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .bg {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 28px;
+        align-items: start;
+      }
+      .list {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 96px 1fr auto;
+        gap: 16px;
+        align-items: center;
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 20px;
+        padding: 14px;
+      }
+      .row .im {
+        width: 96px;
+        height: 96px;
+        border-radius: 14px;
+      }
+      .row h3 {
+        font-size: 1.3rem;
+      }
+      .row small {
+        display: block;
+        opacity: 0.8;
+      }
+      .qty {
+        display: inline-flex;
+        align-items: center;
+        border: 1.5px solid var(--sage);
+        border-radius: 999px;
+        margin-top: 8px;
+      }
+      .qty button {
+        width: 40px;
+        height: 40px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-size: 1.2rem;
+        color: var(--ink);
+        border-radius: 50%;
+      }
+      .qty button:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .qty span {
+        min-width: 30px;
+        text-align: center;
+        font-weight: 600;
+      }
+      .rt {
+        text-align: right;
+        display: grid;
+        gap: 8px;
+        justify-items: end;
+      }
+      .rt b {
+        font-size: 1.1rem;
+        color: var(--forest);
+      }
+      .rm {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        text-decoration: underline;
+        color: #a4402f;
+        font: inherit;
+        font-size: 0.85rem;
+        padding: 6px 0;
+      }
+      .card {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 22px;
+        padding: 22px;
+      }
+      .card:hover {
+        transform: none;
+      }
+      .card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+      }
+      .sum {
+        position: sticky;
+        top: 90px;
+        display: grid;
+        gap: 10px;
+      }
+      .sr {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.95rem;
+      }
+      .sr small {
+        display: block;
+        opacity: 0.75;
+        font-size: 0.76rem;
+      }
+      .sr.t {
+        font: 600 1.15rem "DM Sans";
+        border-top: 1px solid var(--sage);
+        padding-top: 12px;
+        margin-top: 4px;
+      }
+      .sum .btn {
+        width: 100%;
+        margin-top: 6px;
+      }
+      .sum .btn[disabled] {
+        opacity: 0.5;
+      }
+      .lk {
+        background: none;
+        border: 0;
+        color: var(--forest);
+        text-decoration: underline;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.9rem;
+        padding: 6px 0;
+        justify-self: start;
+      }
+      form.card {
+        display: grid;
+        gap: 14px;
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .fld {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .fld.wide {
+        grid-column: 1/-1;
+      }
+      .fld label {
+        font-weight: 600;
+        font-size: 0.88rem;
+      }
+      .fld input,
+      .fld textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid #d8c9b2;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+      }
+      .fld input:focus,
+      .fld textarea:focus {
+        outline: 2px solid var(--sage);
+      }
+      .err {
+        color: #a4402f;
+        font-size: 0.85rem;
+      }
+      .err:empty {
+        display: none;
+      }
+      .okc {
+        text-align: left;
+        margin-bottom: 22px;
+      }
+      .okc dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 14px;
+        font-size: 0.92rem;
+      }
+      .okc dt {
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .okc dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .okc .banner {
+        background: var(--beige);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 0 0 14px;
+      }
+      .rec {
+        margin-top: 48px;
+      }
+      .rec h2 {
+        font-size: clamp(1.9rem, 4vw, 2.8rem);
+        margin-bottom: 20px;
+      }
+      .rec .grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      }
+      .rec .img {
+        aspect-ratio: 1/1;
+      }
+      .box.wide {
+        max-width: 760px;
+        max-height: 92vh;
+        overflow: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        position: relative;
+      }
+      .box.wide .big {
+        border-radius: 18px;
+        min-height: 340px;
+      }
+      .box.wide h3 {
+        font-size: 2rem;
+      }
+      .mx {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: 0;
+        font-size: 1.2rem;
+        cursor: pointer;
+        min-width: 40px;
+        min-height: 40px;
+      }
+      .box .meta {
+        display: grid;
+        gap: 3px;
+        font-size: 0.9rem;
+        margin: 10px 0;
+      }
+      @media (max-width: 960px) {
+        .bg {
+          grid-template-columns: 1fr;
+        }
+        .sum {
+          position: static;
+        }
+        .box.wide {
+          grid-template-columns: 1fr;
+        }
+        .box.wide .big {
+          min-height: 240px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pc {
+          transition: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        .nav {
+          gap: 8px;
+          height: 64px;
+        }
+        .nav img {
+          height: 44px;
+        }
+        .icons {
+          gap: 2px;
+          margin-left: auto;
+        }
+        .links {
+          top: 64px;
+          max-height: calc(100vh - 64px);
+          overflow: auto;
+          padding: 8px 18px 16px;
+          gap: 0;
+        }
+        .links a {
+          padding: 13px 0;
+          font-size: 1.05rem;
+          border-bottom: 1px solid var(--beige);
+        }
+        .ib {
+          min-width: 40px;
+          min-height: 40px;
+          place-items: center;
+        }
+        .icons .btn {
+          padding: 8px 12px;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        .icons .hide.s {
+          display: none;
+        }
+        .hd {
+          padding: 28px 0 12px;
+        }
+        .bd {
+          padding-bottom: 48px;
+        }
+        .tabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          margin: 0 -16px 18px;
+          padding: 2px 16px 8px;
+        }
+        .tab {
+          white-space: nowrap;
+          flex: none;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .pb {
+          padding: 12px;
+        }
+        .pb h3 {
+          font-size: 1.15rem;
+        }
+        .pbtn {
+          flex-direction: column;
+        }
+        .pbtn .btn {
+          padding: 10px 6px;
+          font-size: 0.8rem;
+        }
+        .sup {
+          font-size: 0.78rem;
+        }
+        .row {
+          grid-template-columns: 76px 1fr;
+          gap: 12px;
+          padding: 12px;
+        }
+        .row .im {
+          width: 76px;
+          height: 76px;
+        }
+        .rt {
+          grid-column: 1/-1;
+          grid-template-columns: auto 1fr;
+          align-items: center;
+          justify-items: start;
+          text-align: left;
+        }
+        .rt .rm {
+          justify-self: end;
+        }
+        .rt b {
+          justify-self: end;
+        }
+        .fgrid {
+          grid-template-columns: 1fr;
+        }
+        .fld input,
+        .fld textarea {
+          font-size: 16px;
+          padding: 13px 14px;
+        }
+        .empty {
+          padding: 36px 16px;
+        }
+        .rec .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .toast {
+          width: max-content;
+          max-width: 90vw;
+          text-align: center;
+        }
+      }
+      @media (max-width: 340px) {
+        .grid,
+        .rec .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/bridge.css" />
+    <style id="no-pictures">
+      .pc .img {
+        aspect-ratio: auto !important;
+        height: 52px;
+        background-image: none !important;
+        background-color: var(--beige);
+      }
+      .pc .heart {
+        top: 5px;
+      }
+      .box.wide .big,
+      .row .im {
+        display: none;
+      }
+      .row {
+        grid-template-columns: 1fr auto !important;
+      }
+      .rec .img {
+        aspect-ratio: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav">
+        <a href="#/home"><img src="../assets/logo.jpg" alt="RACHNA logo" /></a>
+        <div class="links" id="links">
+          <a href="#/home">Home</a><a href="#/create">Create Outfit</a
+          ><a href="#/fabrics">Fabrics</a
+          ><a href="#/rewear">Rewear &amp; Reuse</a
+          ><a href="#/tailor">Find a Tailor</a>
+        </div>
+        <div class="icons">
+          <button
+            class="ib hide"
+            aria-label="Search"
+            data-toast="Search is coming soon"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <button class="ib hide keep" id="wbtn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"
+              />
+            </svg>
+          </button>
+          <button class="ib hide keep" id="cbtn" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+          <button class="btn" id="login">Login / Sign Up</button>
+          <button
+            class="ib burger"
+            id="burger"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="top">
+      <div id="v-wishlist" class="view">
+        <section class="hd">
+          <div class="wrap">
+            <p class="eyebrow">Wishlist</p>
+            <h1>A little collection of things you love.</h1>
+            <p class="lead">
+              Save your favourite fabrics, accessories and pre-loved finds for
+              your next creation.
+            </p>
+            <p class="note">
+              Sample products and prices for demonstration. Your wishlist and
+              bag are remembered in this browser only.
+            </p>
+          </div>
+        </section>
+        <section class="bd">
+          <div class="wrap">
+            <div
+              class="tabs"
+              id="tabs"
+              role="tablist"
+              aria-label="Wishlist categories"
+            ></div>
+            <div class="grid" id="wgrid"></div>
+          </div>
+        </section>
+      </div>
+      <div id="v-bag" class="view" hidden>
+        <section class="hd">
+          <div class="wrap">
+            <p class="eyebrow">Shopping bag</p>
+            <h1>Your next creation starts here.</h1>
+            <p class="lead">
+              Review your selected materials and get ready to bring your ideas
+              to life.
+            </p>
+          </div>
+        </section>
+        <section class="bd">
+          <div class="wrap">
+            <div id="bagempty" class="empty" hidden></div>
+            <div class="bg" id="bagbox">
+              <div>
+                <div class="list" id="blist"></div>
+                <form class="card" id="dform" novalidate>
+                  <h3>Delivery details</h3>
+                  <div class="fgrid">
+                    <div class="fld">
+                      <label for="d-name">Full name *</label
+                      ><input id="d-name" autocomplete="name" /><span
+                        class="err"
+                        id="e-d-name"
+                      ></span>
+                    </div>
+                    <div class="fld">
+                      <label for="d-phone">Phone number *</label
+                      ><input
+                        id="d-phone"
+                        type="tel"
+                        autocomplete="tel"
+                        inputmode="numeric"
+                        placeholder="10-digit mobile number"
+                      /><span class="err" id="e-d-phone"></span>
+                    </div>
+                    <div class="fld wide">
+                      <label for="d-addr">Delivery address *</label
+                      ><textarea
+                        id="d-addr"
+                        rows="2"
+                        autocomplete="street-address"
+                        placeholder="House or shop number, street, area"
+                      ></textarea
+                      ><span class="err" id="e-d-addr"></span>
+                    </div>
+                    <div class="fld">
+                      <label for="d-city">City *</label
+                      ><input id="d-city" autocomplete="address-level2" /><span
+                        class="err"
+                        id="e-d-city"
+                      ></span>
+                    </div>
+                    <div class="fld">
+                      <label for="d-pin">PIN code *</label
+                      ><input
+                        id="d-pin"
+                        inputmode="numeric"
+                        maxlength="6"
+                        autocomplete="postal-code"
+                        placeholder="6 digits"
+                      /><span class="err" id="e-d-pin"></span>
+                    </div>
+                  </div>
+                  <p class="note">
+                    These details are not saved anywhere in this demo.
+                  </p>
+                </form>
+              </div>
+              <aside class="sum card" aria-label="Order summary">
+                <h3>Order summary</h3>
+                <div id="sumrows"></div>
+                <button class="btn" id="chk" type="button">
+                  Continue to Checkout
+                </button>
+                <p class="note">
+                  Demonstration only: checkout and payments are not connected.
+                </p>
+                <button class="lk" data-view="wishlist" type="button">
+                  ← Back to wishlist
+                </button>
+              </aside>
+            </div>
+            <div id="demo" class="card okc" hidden></div>
+            <div class="rec" id="rec"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div
+      class="modal"
+      id="pm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Product details"
+    >
+      <div class="box wide" id="pb"></div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="../assets/logo.jpg" alt="RACHNA logo" />
+            <p class="tl">Imagine it. Create it. Reimagine it.</p>
+            <div style="display: flex; gap: 16px">
+              <a href="#" data-toast="Instagram link coming soon">Instagram</a
+              ><a href="#" data-toast="Pinterest link coming soon">Pinterest</a
+              ><a href="#" data-toast="Facebook link coming soon">Facebook</a>
+            </div>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <a href="#/create">Create Outfit</a><a href="#/fabrics">Fabrics</a
+            ><a href="#/rewear">Rewear &amp; Reuse</a
+            ><a href="#/tailor">Find a Tailor</a>
+          </div>
+          <div>
+            <h4>RACHNA</h4>
+            <a href="#/about">About Us</a><a href="#/contact">Contact Us</a
+            ><a href="#/partner">Become a Partner</a>
+          </div>
+        </div>
+        <div class="copy">© 2026 RACHNA. All rights reserved.</div>
+      </div>
+    </footer>
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+      <div class="box">
+        <h3 id="mt">Welcome to RACHNA</h3>
+        <p style="margin: 0 0 12px">
+          Sign-in is a placeholder in this preview. No account is created.
+        </p>
+        <input type="email" placeholder="Email" aria-label="Email" /><input
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+        />
+        <div class="cta" style="margin-top: 12px">
+          <button class="btn" data-toast="Authentication is not connected yet">
+            Continue</button
+          ><button class="btn ghost" id="close">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script>
+      /* ===== Shared catalog: the same products as Fabric Marketplace and Rewear & Reuse ===== */
+      var MK = [
+        {
+          id: 1,
+          name: "Handloom Cotton",
+          type: "Cotton",
+          price: 180,
+          colors: ["Ivory", "Sage Green", "Blue"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 2,
+          look: "weave",
+          desc: "Breathable, softly textured handloom cotton that gets better with every wash. Ideal for kurtis, co-ords and everyday dresses.",
+        },
+        {
+          id: 2,
+          name: "Floral Printed Cotton",
+          type: "Printed",
+          price: 220,
+          colors: ["Pink", "Yellow", "Multicolour"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "floral",
+          desc: "Lightweight cotton with a hand-inspired floral print. Works well for summer dresses and skirts.",
+        },
+        {
+          id: 3,
+          name: "Soft Georgette",
+          type: "Georgette",
+          price: 260,
+          colors: ["Pink", "Ivory", "Red", "Black"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Fluid georgette with a gentle crinkle and beautiful drape, suited to dupattas, tops and flowy dresses.",
+        },
+        {
+          id: 4,
+          name: "Banarasi Silk",
+          type: "Silk",
+          price: 650,
+          colors: ["Red", "Sage Green", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "sheen",
+          desc: "Rich silk with a woven zari-style border, made for festive blouses, lehengas and statement pieces.",
+        },
+        {
+          id: 5,
+          name: "Linen Blend",
+          type: "Linen",
+          price: 350,
+          colors: ["Ivory", "Sage Green", "Black"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "weave",
+          desc: "A relaxed linen blend with natural texture and structure, great for co-ord sets and tailored suits.",
+        },
+        {
+          id: 6,
+          name: "Chiffon Fabric",
+          type: "Chiffon",
+          price: 190,
+          colors: ["Pink", "Blue", "Yellow"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Sheer, airy chiffon for layers, dupattas and floaty sleeves. Lining is recommended.",
+        },
+        {
+          id: 7,
+          name: "Crushed Velvet",
+          type: "Velvet",
+          price: 480,
+          colors: ["Red", "Black", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "velvet",
+          desc: "Plush velvet with a deep, light-catching pile, perfect for winter blouses, jackets and party wear.",
+        },
+        {
+          id: 8,
+          name: "Crystal Organza",
+          type: "Organza",
+          price: 300,
+          colors: ["Ivory", "Pink", "Yellow"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "organza",
+          desc: "Crisp, sheer organza with a subtle shimmer for sleeves, overlays and structured volume.",
+        },
+        {
+          id: 9,
+          name: "Block Print Cotton",
+          type: "Printed",
+          price: 240,
+          colors: ["Multicolour", "Blue"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "check",
+          desc: "Hand block-printed style cotton with a graphic repeat, a good match for kurtis and shirts.",
+        },
+        {
+          id: 10,
+          name: "Mulberry Silk",
+          type: "Silk",
+          price: 720,
+          colors: ["Yellow", "Pink", "Ivory"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "satin",
+          desc: "Smooth mulberry silk with a soft natural sheen. Elegant for blouses, gowns and occasion wear.",
+        },
+        {
+          id: 11,
+          name: "Linen Stripe",
+          type: "Linen",
+          price: 320,
+          colors: ["Blue", "Ivory"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "stripe",
+          desc: "Breezy striped linen with a crisp hand, suited to shirts, skirts and summer suits.",
+        },
+        {
+          id: 12,
+          name: "Printed Georgette",
+          type: "Printed",
+          price: 280,
+          colors: ["Multicolour", "Red", "Black"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 3,
+          look: "floral",
+          desc: "Georgette with a bold all-over print and fluid movement, ideal for dresses and dupattas.",
+        },
+      ];
+      var AK = [
+        {
+          n: "Lace & borders",
+          p: 90,
+          u: "per metre",
+          look: "lace",
+          c: "Ivory",
+        },
+        {
+          n: "Decorative buttons",
+          p: 60,
+          u: "per set of 12",
+          look: "buttons",
+          c: "Sage Green",
+        },
+        {
+          n: "Embroidery patches",
+          p: 120,
+          u: "per pack of 5",
+          look: "patches",
+          c: "Ivory",
+        },
+        { n: "Tassels", p: 80, u: "per pair", look: "tassels", c: "Red" },
+        {
+          n: "Beads & embellishments",
+          p: 150,
+          u: "per pack",
+          look: "beads",
+          c: "Blue",
+        },
+        {
+          n: "Decorative trims",
+          p: 70,
+          u: "per metre",
+          look: "trims",
+          c: "Black",
+        },
+      ];
+      var IT = [
+        {
+          id: 1,
+          n: "Handloom Cotton Saree",
+          c: "Saree",
+          s: "Free size",
+          cd: "Gently Used",
+          m: "Cotton",
+          p: 650,
+          l: "Pune",
+          look: "weave",
+          col: "Sage Green",
+          d: "A soft handloom saree with a woven border, gently worn a handful of times.",
+        },
+        {
+          id: 2,
+          n: "Embroidered Kurti",
+          c: "Kurti",
+          s: "M",
+          cd: "Like New",
+          m: "Cotton",
+          p: 480,
+          l: "Nagpur",
+          look: "floral",
+          col: "Pink",
+          d: "Straight-cut kurti with thread embroidery at the yoke. Worn once.",
+        },
+        {
+          id: 3,
+          n: "Block Print Co-ord Set",
+          c: "Co-ord set",
+          s: "S",
+          cd: "Like New",
+          m: "Cotton",
+          p: 1100,
+          l: "Jaipur",
+          look: "check",
+          col: "Multicolour",
+          d: "Top and palazzo set in a graphic block print.",
+        },
+        {
+          id: 4,
+          n: "Silk Blend Saree",
+          c: "Saree",
+          s: "Free size",
+          cd: "Gently Used",
+          m: "Silk",
+          p: 1800,
+          l: "Hyderabad",
+          look: "sheen",
+          col: "Red",
+          d: "Silk blend saree with a zari-style border, well kept.",
+        },
+        {
+          id: 5,
+          n: "Linen Midi Dress",
+          c: "Dress",
+          s: "L",
+          cd: "Gently Used",
+          m: "Linen",
+          p: 900,
+          l: "Mumbai",
+          look: "weave",
+          col: "Ivory",
+          d: "Relaxed linen midi with side pockets.",
+        },
+        {
+          id: 6,
+          n: "Georgette Dupatta Fabric (3 m)",
+          c: "Fabric",
+          s: "Free size",
+          cd: "Like New",
+          m: "Georgette",
+          p: 320,
+          l: "Surat",
+          look: "crinkle",
+          col: "Blue",
+          d: "Recovered georgette length, cleaned and pressed, ready to reuse.",
+        },
+        {
+          id: 7,
+          n: "Velvet A-line Skirt",
+          c: "Skirt",
+          s: "M",
+          cd: "Needs Repair",
+          m: "Velvet",
+          p: 400,
+          l: "Delhi",
+          look: "velvet",
+          col: "Black",
+          d: "Lovely velvet skirt that needs its hem restitched.",
+        },
+        {
+          id: 8,
+          n: "Printed Cotton Fabric (4 m)",
+          c: "Fabric",
+          s: "Free size",
+          cd: "Like New",
+          m: "Cotton",
+          p: 380,
+          l: "Jaipur",
+          look: "floral",
+          col: "Yellow",
+          d: "Unused leftover printed cotton from a tailoring order.",
+        },
+        {
+          id: 9,
+          n: "Banarasi Silk Saree",
+          c: "Saree",
+          s: "Free size",
+          cd: "Gently Used",
+          m: "Silk",
+          p: 2800,
+          l: "Varanasi",
+          look: "sheen",
+          col: "Blue",
+          d: "Heirloom-style Banarasi saree, ideal for transformation.",
+        },
+        {
+          id: 10,
+          n: "Striped Linen Kurti",
+          c: "Kurti",
+          s: "XL",
+          cd: "Gently Used",
+          m: "Linen",
+          p: 520,
+          l: "Pune",
+          look: "stripe",
+          col: "Blue",
+          d: "Breezy striped kurti with minor fading.",
+        },
+        {
+          id: 11,
+          n: "Chiffon Party Dress",
+          c: "Dress",
+          s: "S",
+          cd: "Like New",
+          m: "Chiffon",
+          p: 1250,
+          l: "Bengaluru",
+          look: "crinkle",
+          col: "Pink",
+          d: "Layered chiffon dress worn to one event.",
+        },
+        {
+          id: 12,
+          n: "Denim Patchwork Skirt",
+          c: "Skirt",
+          s: "L",
+          cd: "Gently Used",
+          m: "Denim",
+          p: 700,
+          l: "Kolkata",
+          look: "check",
+          col: "Blue",
+          d: "Upcycled patchwork denim skirt with contrast stitching.",
+        },
+      ];
+      var REC = ["A0", "A1", "A2", "F1"],
+        TABS = ["All Saved Items", "Fabrics", "Accessories", "Pre-loved"];
+      var HEX = {
+        Ivory: "#EFE6D2",
+        Pink: "#E8A9B4",
+        "Sage Green": "#89977D",
+        Blue: "#5B7DA8",
+        Red: "#B5372F",
+        Yellow: "#E3B93C",
+        Black: "#2B2A27",
+        Multicolour:
+          "linear-gradient(135deg,#C99BA0,#E3B93C 35%,#5B7DA8 68%,#B5372F)",
+      };
+      var PRODUCTS = [
+        {
+          id: 1,
+          name: "Handloom Cotton",
+          type: "Cotton",
+          price: 180,
+          colors: ["Ivory", "Sage Green", "Blue"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 2,
+          look: "weave",
+          desc: "Breathable, softly textured handloom cotton that gets better with every wash. Ideal for kurtis, co-ords and everyday dresses.",
+        },
+        {
+          id: 2,
+          name: "Floral Printed Cotton",
+          type: "Printed",
+          price: 220,
+          colors: ["Pink", "Yellow", "Multicolour"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "floral",
+          desc: "Lightweight cotton with a hand-inspired floral print. Works well for summer dresses and skirts.",
+        },
+        {
+          id: 3,
+          name: "Soft Georgette",
+          type: "Georgette",
+          price: 260,
+          colors: ["Pink", "Ivory", "Red", "Black"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Fluid georgette with a gentle crinkle and beautiful drape, suited to dupattas, tops and flowy dresses.",
+        },
+        {
+          id: 4,
+          name: "Banarasi Silk",
+          type: "Silk",
+          price: 650,
+          colors: ["Red", "Sage Green", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "sheen",
+          desc: "Rich silk with a woven zari-style border, made for festive blouses, lehengas and statement pieces.",
+        },
+        {
+          id: 5,
+          name: "Linen Blend",
+          type: "Linen",
+          price: 350,
+          colors: ["Ivory", "Sage Green", "Black"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "weave",
+          desc: "A relaxed linen blend with natural texture and structure, great for co-ord sets and tailored suits.",
+        },
+        {
+          id: 6,
+          name: "Chiffon Fabric",
+          type: "Chiffon",
+          price: 190,
+          colors: ["Pink", "Blue", "Yellow"],
+          sup: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          moq: 3,
+          look: "crinkle",
+          desc: "Sheer, airy chiffon for layers, dupattas and floaty sleeves. Lining is recommended.",
+        },
+        {
+          id: 7,
+          name: "Crushed Velvet",
+          type: "Velvet",
+          price: 480,
+          colors: ["Red", "Black", "Blue"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "velvet",
+          desc: "Plush velvet with a deep, light-catching pile, perfect for winter blouses, jackets and party wear.",
+        },
+        {
+          id: 8,
+          name: "Crystal Organza",
+          type: "Organza",
+          price: 300,
+          colors: ["Ivory", "Pink", "Yellow"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "organza",
+          desc: "Crisp, sheer organza with a subtle shimmer for sleeves, overlays and structured volume.",
+        },
+        {
+          id: 9,
+          name: "Block Print Cotton",
+          type: "Printed",
+          price: 240,
+          colors: ["Multicolour", "Blue"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 2,
+          look: "check",
+          desc: "Hand block-printed style cotton with a graphic repeat, a good match for kurtis and shirts.",
+        },
+        {
+          id: 10,
+          name: "Mulberry Silk",
+          type: "Silk",
+          price: 720,
+          colors: ["Yellow", "Pink", "Ivory"],
+          sup: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          moq: 2,
+          look: "satin",
+          desc: "Smooth mulberry silk with a soft natural sheen. Elegant for blouses, gowns and occasion wear.",
+        },
+        {
+          id: 11,
+          name: "Linen Stripe",
+          type: "Linen",
+          price: 320,
+          colors: ["Blue", "Ivory"],
+          sup: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          moq: 2,
+          look: "stripe",
+          desc: "Breezy striped linen with a crisp hand, suited to shirts, skirts and summer suits.",
+        },
+        {
+          id: 12,
+          name: "Printed Georgette",
+          type: "Printed",
+          price: 280,
+          colors: ["Multicolour", "Red", "Black"],
+          sup: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          moq: 3,
+          look: "floral",
+          desc: "Georgette with a bold all-over print and fluid movement, ideal for dresses and dupattas.",
+        },
+      ];
+      var CATS = [
+        ["Cotton", "weave", "Sage Green"],
+        ["Silk", "sheen", "Red"],
+        ["Linen", "stripe", "Ivory"],
+        ["Georgette", "crinkle", "Pink"],
+        ["Chiffon", "crinkle", "Blue"],
+        ["Velvet", "velvet", "Black"],
+        ["Organza", "organza", "Yellow"],
+        ["Printed Fabrics", "floral", "Multicolour"],
+      ];
+      var ACC = [
+        {
+          n: "Lace & borders",
+          p: 90,
+          u: "per metre",
+          look: "lace",
+          c: "Ivory",
+        },
+        {
+          n: "Decorative buttons",
+          p: 60,
+          u: "per set of 12",
+          look: "buttons",
+          c: "Sage Green",
+        },
+        {
+          n: "Embroidery patches",
+          p: 120,
+          u: "per pack of 5",
+          look: "patches",
+          c: "Ivory",
+        },
+        { n: "Tassels", p: 80, u: "per pair", look: "tassels", c: "Red" },
+        {
+          n: "Beads & embellishments",
+          p: 150,
+          u: "per pack",
+          look: "beads",
+          c: "Blue",
+        },
+        {
+          n: "Decorative trims",
+          p: 70,
+          u: "per metre",
+          look: "trims",
+          c: "Black",
+        },
+      ];
+      var PRE = [
+        {
+          m: "Vintage cotton saree",
+          cond: "Very good",
+          qty: "5.5 m",
+          p: 420,
+          look: "floral",
+          c: "Pink",
+        },
+        {
+          m: "Silk dupatta",
+          cond: "Like new",
+          qty: "2.2 m",
+          p: 350,
+          look: "satin",
+          c: "Yellow",
+        },
+        {
+          m: "Handloom cotton lot",
+          cond: "Good",
+          qty: "3 m",
+          p: 210,
+          look: "weave",
+          c: "Sage Green",
+        },
+        {
+          m: "Cotton-linen fabric",
+          cond: "Good, one small mark",
+          qty: "4 m",
+          p: 260,
+          look: "stripe",
+          c: "Blue",
+        },
+      ];
+      var DEAL = [
+        {
+          n: "Shree Textiles",
+          loc: "Surat, Gujarat",
+          spec: "Everyday cottons, georgette and chiffon",
+          r: "4.6",
+          look: "stripe",
+          c: "Sage Green",
+        },
+        {
+          n: "Rangrez Prints",
+          loc: "Jaipur, Rajasthan",
+          spec: "Block and floral printed fabrics",
+          r: "4.8",
+          look: "check",
+          c: "Multicolour",
+        },
+        {
+          n: "Kashi Silk Emporium",
+          loc: "Varanasi, Uttar Pradesh",
+          spec: "Banarasi, mulberry silk and velvet",
+          r: "4.7",
+          look: "sheen",
+          c: "Red",
+        },
+        {
+          n: "Deccan Linen Works",
+          loc: "Hyderabad, Telangana",
+          spec: "Linen, organza and blends",
+          r: "4.5",
+          look: "weave",
+          c: "Ivory",
+        },
+      ];
+      /* ===== Swatch generator (stand-ins for real textile photography) ===== */
+      var D =
+        "radial-gradient(circle,rgba(255,255,255,.5) 0 5px,transparent 6px)";
+      var LOOK = {
+        weave: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 4px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px)",
+          ],
+          ["auto", "auto"],
+        ],
+        floral: [
+          [
+            D,
+            "radial-gradient(circle,rgba(0,0,0,.2) 0 7px,transparent 8px)",
+            "radial-gradient(circle,rgba(255,255,255,.35) 0 2px,transparent 3px)",
+          ],
+          ["38px 38px", "53px 53px", "17px 17px"],
+        ],
+        stripe: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.32) 0 5px,transparent 5px 16px)",
+          ],
+          ["auto"],
+        ],
+        sheen: [
+          [
+            "linear-gradient(180deg,transparent 80%,#C9A24B 80% 85%,transparent 85% 89%,#C9A24B 89% 92%,transparent 92%)",
+            "linear-gradient(115deg,rgba(255,255,255,.4),transparent 35%,rgba(0,0,0,.18) 62%,rgba(255,255,255,.28))",
+          ],
+          ["auto", "auto"],
+        ],
+        satin: [
+          [
+            "linear-gradient(120deg,rgba(255,255,255,.45),transparent 30%,rgba(0,0,0,.15) 58%,rgba(255,255,255,.35) 80%,transparent)",
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px)",
+          ],
+          ["auto", "auto"],
+        ],
+        crinkle: [
+          [
+            "repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.28) 0 3px,transparent 3px 11px)",
+            "linear-gradient(160deg,rgba(255,255,255,.25),rgba(0,0,0,.08))",
+          ],
+          ["auto", "auto"],
+        ],
+        velvet: [
+          [
+            "radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.32),transparent 55%)",
+            "radial-gradient(ellipse at 85% 90%,rgba(0,0,0,.4),transparent 60%)",
+          ],
+          ["auto", "auto"],
+        ],
+        organza: [
+          [
+            "repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 7px)",
+            "repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 1px,transparent 1px 7px)",
+          ],
+          ["auto", "auto"],
+        ],
+        check: [
+          [
+            "repeating-linear-gradient(0deg,rgba(255,255,255,.3) 0 8px,transparent 8px 24px)",
+            "repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 8px,transparent 8px 24px)",
+          ],
+          ["auto", "auto"],
+        ],
+        lace: [
+          [
+            "radial-gradient(circle at 50% 0,transparent 0 9px,rgba(255,255,255,.9) 10px 12px,transparent 13px)",
+          ],
+          ["28px 18px"],
+        ],
+        buttons: [
+          [
+            "radial-gradient(circle,#C9A24B 0 7px,#8a6b25 8px 9px,transparent 10px)",
+          ],
+          ["38px 38px"],
+        ],
+        patches: [
+          [
+            "conic-gradient(from 45deg,#C99BA0 0 25%,#89977D 0 50%,#BD806A 0 75%,#E5D8C6 0)",
+          ],
+          ["46px 46px"],
+        ],
+        tassels: [
+          [
+            "repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 2px,transparent 2px 7px)",
+            "linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25))",
+          ],
+          ["auto", "auto"],
+        ],
+        beads: [
+          [
+            "radial-gradient(circle at 35% 35%,#fff 0 2px,#C99BA0 3px 8px,transparent 9px)",
+          ],
+          ["24px 24px"],
+        ],
+        trims: [
+          [
+            "repeating-linear-gradient(90deg,#C9A24B 0 4px,transparent 4px 12px)",
+            "linear-gradient(180deg,transparent 35%,#C9A24B 35% 42%,transparent 42% 58%,#C9A24B 58% 65%,transparent 65%)",
+          ],
+          ["auto", "auto"],
+        ],
+      };
+      function bs(c) {
+        var h = HEX[c] || HEX.Ivory;
+        return h.indexOf("linear") === 0
+          ? h
+          : "linear-gradient(" + h + "," + h + ")";
+      }
+      function sw(look, c) {
+        return "background-image:" + bs(c);
+      } /* flat colour only: no textile imagery outside the homepage */
+      function dot(c) {
+        return (
+          '<i title="' +
+          c +
+          '" style="background:' +
+          (HEX[c].indexOf("linear") === 0 ? HEX[c] : HEX[c]) +
+          '"></i>'
+        );
+      }
+      document.querySelectorAll("[data-look]").forEach(function (e) {
+        e.setAttribute("style", sw(e.dataset.look, e.dataset.color));
+      });
+
+      var PRODUCTS = [];
+      MK.forEach(function (p) {
+        PRODUCTS.push({
+          id: "F" + p.id,
+          n: p.name,
+          cat: "Fabrics",
+          price: p.price,
+          unit: "metre",
+          sup: p.sup + " (sample)",
+          loc: p.loc,
+          min: p.moq,
+          stock: p.id === 4 ? 4 : 50,
+          look: p.look,
+          c: p.colors[0],
+          col: p.colors[0],
+          d: p.desc,
+        });
+      });
+      AK.forEach(function (a, i) {
+        PRODUCTS.push({
+          id: "A" + i,
+          n: a.n,
+          cat: "Accessories",
+          price: a.p,
+          unit: a.u.replace(/^per /, ""),
+          sup: "Sample accessories shop",
+          loc: "Surat",
+          min: 1,
+          stock: 60,
+          look: a.look,
+          c: a.c,
+          col: "",
+          d: "Sample accessory for demonstration.",
+        });
+      });
+      IT.forEach(function (i) {
+        PRODUCTS.push({
+          id: "L" + i.id,
+          n: i.n,
+          cat: "Pre-loved",
+          price: i.p,
+          unit: "piece",
+          sup: "Sample seller",
+          loc: i.l,
+          min: 1,
+          stock: 1,
+          look: i.look,
+          c: i.col,
+          col: "",
+          d: i.d,
+        });
+      });
+
+      /* ===== Shared wishlist + bag: kept in sync with the other pages by the preview shell ===== */
+      function P(id) {
+        return PRODUCTS.filter(function (p) {
+          return p.id === id;
+        })[0];
+      }
+      var ST = { wl: [], bag: [] },
+        tab = 0,
+        view = "wishlist",
+        form = {};
+      window.__applyState = function (s) {
+        var seen = {};
+        ST.wl = s.wish.filter(function (i) {
+          return P(i) && !seen[i] && (seen[i] = 1);
+        });
+        ST.bag = s.cart
+          .filter(function (b) {
+            return P(b.id) && P(b.id).stock > 0;
+          })
+          .map(function (b) {
+            var p = P(b.id);
+            return {
+              id: b.id,
+              color: b.color || p.col || "",
+              qty: Math.max(
+                p.min,
+                Math.min(p.stock, Math.floor(+b.qty) || p.min),
+              ),
+            };
+          });
+        render();
+      };
+      function save() {
+        parent.postMessage(
+          {
+            pg: "wishlist",
+            t: "patch",
+            pxw: ["F", "A", "L"],
+            pxc: ["F", "A", "L"],
+            wish: ST.wl,
+            cart: ST.bag,
+          },
+          "*",
+        );
+      }
+      function inWl(id) {
+        return ST.wl.indexOf(id) >= 0;
+      }
+      function bagItem(id) {
+        return ST.bag.filter(function (b) {
+          return b.id === id;
+        })[0];
+      }
+      function toggleWl(id) {
+        var i = ST.wl.indexOf(id);
+        if (i >= 0) {
+          ST.wl.splice(i, 1);
+          toast("Removed from wishlist");
+        } else {
+          ST.wl.push(id);
+          toast("Saved to wishlist");
+        }
+        save();
+      }
+      function addBag(id) {
+        var p = P(id),
+          b = bagItem(id);
+        if (p.stock < 1) {
+          toast("Sorry, that item is unavailable (demo)");
+          return;
+        }
+        if (b) {
+          if (b.qty >= p.stock) {
+            toast("Only " + p.stock + " available (demo stock)");
+            return;
+          }
+          b.qty++;
+        } else ST.bag.push({ id: id, qty: p.min, color: p.col || "" });
+        toast("Added " + p.n + " to your bag");
+        save();
+      }
+      function setQty(id, d) {
+        var b = bagItem(id),
+          p = P(id);
+        if (!b) return;
+        var n = b.qty + d;
+        if (n < p.min) return;
+        if (n > p.stock) {
+          toast("Only " + p.stock + " available (demo stock)");
+          return;
+        }
+        b.qty = n;
+        save();
+      }
+      function rmBag(id) {
+        ST.bag = ST.bag.filter(function (b) {
+          return b.id !== id;
+        });
+        save();
+        toast("Removed from bag");
+      }
+      function money(n) {
+        return "₹" + Number(n).toLocaleString("en-IN");
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+      function badge() {}
+      function counts() {}
+      /* Delivery estimate and discount: illustrative placeholders only, not real pricing rules */
+      var DELIVERY_ESTIMATE = 80,
+        DISCOUNT = 0;
+      function totals() {
+        var sub = ST.bag.reduce(function (s, b) {
+            return s + P(b.id).price * b.qty;
+          }, 0),
+          del = sub > 0 ? DELIVERY_ESTIMATE : 0,
+          dis = sub > 0 ? DISCOUNT : 0;
+        return { sub: sub, del: del, dis: dis, total: sub + del - dis };
+      }
+      var HEART =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>';
+      function avail(p) {
+        return p.stock < 1
+          ? '<span class="av out">Out of stock (demo)</span>'
+          : p.stock === 1
+            ? '<span class="av low">Only 1 available (demo)</span>'
+            : p.stock <= 5
+              ? '<span class="av low">Low stock (demo)</span>'
+              : '<span class="av">In stock (demo)</span>';
+      }
+      function card(p, wl) {
+        return (
+          '<article class="pc"><div class="img" style="' +
+          sw(p.look, p.c) +
+          '" role="img" aria-label="Sample image of ' +
+          esc(p.n) +
+          '">' +
+          (wl
+            ? '<button class="heart" data-rw="' +
+              p.id +
+              '" aria-label="Remove ' +
+              esc(p.n) +
+              ' from wishlist">' +
+              HEART +
+              "</button>"
+            : "") +
+          '<span class="tag">' +
+          p.cat +
+          '</span></div><div class="pb"><h3>' +
+          esc(p.n) +
+          '</h3><p class="price">' +
+          money(p.price) +
+          "<small> / " +
+          p.unit +
+          '</small></p><p class="sup">' +
+          esc(p.sup) +
+          " · " +
+          p.loc +
+          "</p>" +
+          avail(p) +
+          '<div class="pbtn">' +
+          (wl
+            ? '<button class="btn ghost" data-vd="' +
+              p.id +
+              '">View Details</button>'
+            : "") +
+          '<button class="btn" data-ab="' +
+          p.id +
+          '"' +
+          (p.stock < 1 ? " disabled" : "") +
+          ">Add to Bag</button></div></div></article>"
+        );
+      }
+      /* ===== Views ===== */
+      function renderWl() {
+        var all = ST.wl.map(P),
+          cnt = TABS.map(function (t, i) {
+            return i
+              ? all.filter(function (p) {
+                  return p.cat === t;
+                }).length
+              : all.length;
+          });
+        $("tabs").innerHTML =
+          TABS.map(function (t, i) {
+            return (
+              '<button class="tab' +
+              (i === tab ? " on" : "") +
+              '" role="tab" aria-selected="' +
+              (i === tab) +
+              '" data-tab="' +
+              i +
+              '">' +
+              t +
+              "<i>" +
+              cnt[i] +
+              "</i></button>"
+            );
+          }).join("") +
+          '<button class="tab" data-view="bag" style="margin-left:auto">Go to bag (' +
+          ST.bag.reduce(function (s, b) {
+            return s + b.qty;
+          }, 0) +
+          ") →</button>";
+        var L = tab
+          ? all.filter(function (p) {
+              return p.cat === TABS[tab];
+            })
+          : all;
+        if (!all.length)
+          $("wgrid").innerHTML =
+            '<div class="empty" style="grid-column:1/-1"><h2>Your wishlist is waiting for a little inspiration.</h2><div class="qa"><a class="btn" href="#/fabrics">Explore Fabrics</a><button class="btn ghost" id="reset" type="button">Restore sample items (demo)</button></div></div>';
+        else if (!L.length)
+          $("wgrid").innerHTML =
+            '<div class="empty" style="grid-column:1/-1"><h2>Nothing saved in ' +
+            TABS[tab] +
+            ' yet.</h2><div class="qa"><button class="btn ghost" data-tab="0">View all saved items</button></div></div>';
+        else
+          $("wgrid").innerHTML = L.map(function (p) {
+            return card(p, true);
+          }).join("");
+      }
+      function renderBag() {
+        var T = totals(),
+          n = ST.bag.length,
+          s = $("sumrows");
+        $("bagempty").hidden = n > 0;
+        $("bagbox").hidden = !n;
+        if (!n)
+          $("bagempty").innerHTML =
+            '<h2>Your bag is empty.</h2><p>Add fabrics and accessories from your wishlist or the marketplace.</p><div class="qa"><a class="btn" href="#/fabrics">Explore Fabrics</a><button class="btn ghost" data-view="wishlist" type="button">Go to wishlist</button></div>';
+        $("blist").innerHTML = ST.bag
+          .map(function (b) {
+            var p = P(b.id);
+            return (
+              '<div class="row"><div class="im" style="' +
+              sw(p.look, p.c) +
+              '" role="img" aria-label="Sample image of ' +
+              esc(p.n) +
+              '"></div><div><h3>' +
+              esc(p.n) +
+              "</h3><small>" +
+              esc(p.sup) +
+              "</small>" +
+              (b.color ? "<small>Colour: " + esc(b.color) + "</small>" : "") +
+              "<small>" +
+              money(p.price) +
+              " / " +
+              p.unit +
+              '</small><div class="qty" role="group" aria-label="Quantity for ' +
+              esc(p.n) +
+              '"><button data-q="' +
+              p.id +
+              '" data-d="-1" aria-label="Decrease quantity"' +
+              (b.qty <= p.min ? " disabled" : "") +
+              '>−</button><span aria-live="polite">' +
+              b.qty +
+              '</span><button data-q="' +
+              p.id +
+              '" data-d="1" aria-label="Increase quantity"' +
+              (b.qty >= p.stock ? " disabled" : "") +
+              '>+</button></div></div><div class="rt"><b>' +
+              money(p.price * b.qty) +
+              '</b><button class="rm" data-rb="' +
+              p.id +
+              '">Remove item</button></div></div>'
+            );
+          })
+          .join("");
+        s.innerHTML =
+          '<div class="sr"><span>Subtotal</span><span>' +
+          money(T.sub) +
+          '</span></div><div class="sr"><span>Delivery estimate<small>Illustrative estimate only</small></span><span>' +
+          money(T.del) +
+          "</span></div>" +
+          (T.dis > 0
+            ? '<div class="sr"><span>Discount</span><span>−' +
+              money(T.dis) +
+              "</span></div>"
+            : "") +
+          '<div class="sr t"><span>Total</span><span>' +
+          money(T.total) +
+          "</span></div>";
+        $("chk").disabled = !n;
+        var rec = REC.filter(function (id) {
+          return !bagItem(id);
+        }).map(P);
+        $("rec").innerHTML = rec.length
+          ? '<h2>Complete your creation.</h2><div class="grid">' +
+            rec
+              .map(function (p) {
+                return card(p, false);
+              })
+              .join("") +
+            "</div>"
+          : "";
+      }
+      function render() {
+        if (view === "wishlist") renderWl();
+        else renderBag();
+        counts();
+      }
+      function route(h) {
+        view = /^v-bag$/.test(h) ? "bag" : "wishlist";
+        $("v-wishlist").hidden = view !== "wishlist";
+        $("v-bag").hidden = view !== "bag";
+        if (view === "bag") {
+          $("demo").hidden = true;
+          $("dform").hidden = false;
+          $("rec").hidden = false;
+        }
+        render();
+        window.scrollTo({ top: 0 });
+      }
+      function go(v) {
+        try {
+          history.replaceState(null, "", "#v-" + v);
+        } catch (e) {}
+        route("v-" + v);
+      }
+      window.addEventListener("hashchange", function () {
+        route(location.hash.slice(1));
+      });
+      /* ===== Checkout (demo) ===== */
+      function err(i, m) {
+        $("e-" + i).textContent = m || "";
+      }
+      function v(i) {
+        return $(i).value.trim();
+      }
+      $("chk").onclick = function () {
+        var first = null;
+        [
+          [
+            "d-name",
+            v("d-name").length < 2 ? "Please enter your full name." : "",
+          ],
+          [
+            "d-phone",
+            /^[6-9]\d{9}$/.test(
+              v("d-phone")
+                .replace(/[\s-]/g, "")
+                .replace(/^(\+91|91|0)(?=\d{10}$)/, ""),
+            )
+              ? ""
+              : "Enter a valid 10-digit mobile number.",
+          ],
+          [
+            "d-addr",
+            v("d-addr").length < 10
+              ? "Please enter your full delivery address."
+              : "",
+          ],
+          ["d-city", v("d-city").length < 2 ? "Please enter your city." : ""],
+          [
+            "d-pin",
+            /^[1-9]\d{5}$/.test(v("d-pin"))
+              ? ""
+              : "Enter a valid 6-digit PIN code.",
+          ],
+        ].forEach(function (r) {
+          err(r[0], r[1]);
+          if (r[1] && !first) first = r[0];
+        });
+        if (first) {
+          $(first).focus();
+          return;
+        }
+        var T = totals(),
+          d = $("demo");
+        d.innerHTML =
+          '<h2 style="font-size:2rem;margin-bottom:10px">Demo checkout</h2><p class="banner"><b>This is a demonstration.</b> Real checkout and payment processing are not connected yet. No order has been placed, no payment has been taken and no order confirmation exists.</p><h3>Your selection</h3><dl>' +
+          ST.bag
+            .map(function (b) {
+              var p = P(b.id);
+              return (
+                "<dt>" +
+                esc(p.n) +
+                "</dt><dd>" +
+                b.qty +
+                " × " +
+                money(p.price) +
+                " = " +
+                money(p.price * b.qty) +
+                "</dd>"
+              );
+            })
+            .join("") +
+          "<dt>Subtotal</dt><dd>" +
+          money(T.sub) +
+          "</dd><dt>Delivery (illustrative)</dt><dd>" +
+          money(T.del) +
+          "</dd><dt>Total</dt><dd><b>" +
+          money(T.total) +
+          '</b></dd></dl><h3 style="margin-top:14px">Delivery details</h3><dl><dt>Name</dt><dd id="o-n"></dd><dt>Phone</dt><dd id="o-p"></dd><dt>Address</dt><dd id="o-a"></dd></dl><div class="qa" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="back" type="button">Back to bag</button><a class="btn ghost" href="#/fabrics">Explore Fabrics</a></div>';
+        $("o-n").textContent = v("d-name");
+        $("o-p").textContent = v("d-phone");
+        $("o-a").textContent =
+          v("d-addr") + ", " + v("d-city") + " " + v("d-pin");
+        $("bagbox").hidden = true;
+        d.hidden = false;
+        $("rec").hidden = true;
+        d.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("back").onclick = function () {
+          d.hidden = true;
+          $("bagbox").hidden = false;
+          $("rec").hidden = false;
+          render();
+        };
+      };
+      /* ===== Details modal ===== */
+      function details(id) {
+        var p = P(id);
+        $("pb").innerHTML =
+          '<button class="mx" data-x aria-label="Close details">✕</button><div class="big" style="' +
+          sw(p.look, p.c) +
+          '" role="img" aria-label="Larger sample image of ' +
+          esc(p.n) +
+          '"></div><div><h3>' +
+          esc(p.n) +
+          '</h3><p class="price">' +
+          money(p.price) +
+          "<small> / " +
+          p.unit +
+          "</small></p><p>" +
+          p.d +
+          '</p><div class="meta"><span>Category: ' +
+          p.cat +
+          "</span><span>Seller: " +
+          esc(p.sup) +
+          ", " +
+          p.loc +
+          "</span>" +
+          avail(p) +
+          '</div><div class="pbtn"><button class="btn" data-ab="' +
+          p.id +
+          '"' +
+          (p.stock < 1 ? " disabled" : "") +
+          '>Add to Bag</button></div><p class="note">Sample product for demonstration.</p></div>';
+        $("pm").classList.add("open");
+      }
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        var d = b.dataset;
+        if (d.tab !== undefined) {
+          tab = +d.tab;
+          render();
+        } else if (d.view) go(d.view);
+        else if (d.rw) {
+          toggleWl(d.rw);
+          render();
+        } else if (d.vd) details(d.vd);
+        else if (d.ab) {
+          addBag(d.ab);
+          render();
+        } else if (d.q) {
+          setQty(d.q, +d.d);
+          render();
+          var f = document.querySelector(
+            '[data-q="' + d.q + '"][data-d="' + d.d + '"]',
+          );
+          if (f && !f.disabled) f.focus();
+        } else if (d.rb) {
+          rmBag(d.rb);
+          render();
+        } else if (d.x !== undefined) $("pm").classList.remove("open");
+        else if (b.id === "reset") {
+          parent.postMessage({ pg: "wishlist", t: "reset" }, "*");
+          toast("Sample items restored");
+        } else if (b.id === "wbtn") go("wishlist");
+        else if (b.id === "cbtn") go("bag");
+      });
+      $("pm").onclick = function (e) {
+        if (e.target === this) this.classList.remove("open");
+      };
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") $("pm").classList.remove("open");
+      });
+      route(location.hash.slice(1));
+      window.__onMsg = function (d) {
+        if (d && d.view) go(d.view);
+      };
+    </script>
+    <script>
+      var __PG = "wishlist";
+    </script>
+    <script src="../assets/bridge.js"></script>
+  </body>
+</html>

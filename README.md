@@ -3,6 +3,19 @@
 A responsive, multi-page demo of the RACHNA fashion platform. Plain **HTML, CSS and JavaScript**, so there is nothing to install or compile.
 All data (products, tailors, orders, tracking, partners) is **sample data**. There is no backend, login, payment, delivery or AI.
 
+## React/Vite migration workspace
+
+The original site remains preserved in this folder. A React + Vite migration
+workspace is available in `frontend/`; it currently routes all 12 original
+pages through a compatibility layer to preserve their design and demo
+interactions while the pages are converted incrementally.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
 ## Run it in VS Code
 
 **Option 1: Live Server (easiest)**

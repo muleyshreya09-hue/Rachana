@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Create Your Outfit – RACHNA</title>
+    <meta
+      name="claude:search"
+      content="Create Your Outfit page for RACHNA, an Indian fashion platform: upload inspiration, describe an outfit, get a sample design brief, choose fabric source, set budget and delivery, preview sample tailor matches and submit a design request. Preview only."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      .narrow {
+        max-width: 860px;
+      }
+      .intro {
+        padding: 64px 0 24px;
+      }
+      .eyebrow {
+        color: var(--terra);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        margin: 0 0 12px;
+      }
+      .intro h1 {
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        margin-bottom: 16px;
+      }
+      .lead {
+        font-size: 1.15rem;
+        margin: 0;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      .panel {
+        padding: 28px 0;
+      }
+      .panel .wrap {
+        background: #fbf8f2;
+        border: 1px solid var(--beige);
+        border-radius: 28px;
+        padding: 32px;
+      }
+      .phd {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 22px;
+      }
+      .phd h2 {
+        font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+      }
+      .n {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        border-radius: 50%;
+        background: var(--forest);
+        color: var(--ivory);
+        display: grid;
+        place-items: center;
+        font:
+          600 1.2rem "Cormorant Garamond",
+          serif;
+      }
+      .sub {
+        margin: 6px 0 0;
+      }
+      .note {
+        font-size: 0.88rem;
+        opacity: 0.8;
+        margin: 12px 0 0;
+      }
+      .demo {
+        background: var(--beige);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+        margin: 0 0 18px;
+      }
+      .dz {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+        border: 2px dashed var(--sage);
+        border-radius: 22px;
+        padding: 56px 20px;
+        cursor: pointer;
+        color: var(--forest);
+        background: var(--ivory);
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .dz:hover,
+      .dz.drag {
+        border-color: var(--terra);
+        background: var(--beige);
+      }
+      .dz small {
+        color: var(--ink);
+        opacity: 0.75;
+      }
+      .dz.sm {
+        padding: 24px 16px;
+      }
+      .pvbox {
+        display: grid;
+        gap: 14px;
+        justify-items: start;
+      }
+      .pvbox img {
+        max-width: 100%;
+        max-height: 420px;
+        border-radius: 18px;
+        object-fit: contain;
+        background: var(--beige);
+      }
+      .fgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .fld {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .fld label {
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .fld input,
+      .fld select,
+      .fld textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid var(--beige);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+      }
+      .fld input:focus,
+      .fld select:focus,
+      .fld textarea:focus {
+        outline: 2px solid var(--sage);
+        border-color: var(--sage);
+      }
+      .err {
+        color: #a4402f;
+        font-size: 0.85rem;
+        min-height: 0;
+      }
+      .err:empty {
+        display: none;
+      }
+      .brief {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid var(--beige);
+      }
+      .brief h3 {
+        font-size: 1.5rem;
+        margin-bottom: 14px;
+      }
+      .brief small {
+        font: 400 0.85rem "DM Sans";
+      }
+      .opts,
+      .tcards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 14px;
+      }
+      .tcards {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+      .opt {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        border: 2px solid var(--beige);
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        background: var(--ivory);
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+        padding-bottom: 16px;
+      }
+      .opt:hover {
+        transform: translateY(-4px);
+      }
+      .opt.on {
+        border-color: var(--forest);
+        background: var(--beige);
+      }
+      .opt input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .opt:focus-within {
+        outline: 2px solid var(--terra);
+      }
+      .opt b,
+      .opt small {
+        padding: 0 16px;
+      }
+      .opt b {
+        font:
+          600 1.35rem "Cormorant Garamond",
+          serif;
+      }
+      .opt small {
+        font-size: 0.88rem;
+      }
+      .band {
+        height: 72px;
+        display: grid;
+        place-items: center;
+        font:
+          600 1.8rem "Cormorant Garamond",
+          serif;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+      .oldbox {
+        margin-top: 18px;
+      }
+      .thumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .th {
+        position: relative;
+        width: 84px;
+        height: 84px;
+      }
+      .th img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .th button {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--forest);
+        color: var(--ivory);
+        cursor: pointer;
+      }
+      .tc {
+        background: var(--ivory);
+        border: 1.5px solid var(--beige);
+        border-radius: 20px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .tc.on {
+        border-color: var(--forest);
+      }
+      .tp {
+        border-radius: 14px;
+        min-height: 130px;
+        display: flex;
+        align-items: flex-end;
+        padding: 10px;
+        font-size: 0.78rem;
+        color: rgba(48, 47, 43, 0.7);
+      }
+      .badge {
+        align-self: flex-start;
+        background: var(--rose);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 999px;
+        margin-top: 8px;
+      }
+      .tc h3 {
+        font-size: 1.4rem;
+      }
+      .tc p {
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      .tc .rq {
+        margin-top: 10px;
+      }
+      .sum {
+        display: grid;
+        grid-template-columns: minmax(120px, 200px) 1fr;
+        gap: 8px 18px;
+        margin: 0 0 24px;
+        font-size: 0.95rem;
+      }
+      .sum dt {
+        font-weight: 600;
+        color: var(--forest);
+      }
+      .sum dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .btn.big {
+        padding: 16px 32px;
+        font-size: 1.05rem;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      @media (max-width: 960px) {
+        .panel .wrap {
+          width: calc(100% - 32px);
+        }
+        .panel {
+          padding: 16px 0;
+        }
+      }
+      @media (max-width: 560px) {
+        .panel .wrap {
+          width: calc(100% - 20px);
+          padding: 22px 16px;
+          border-radius: 22px;
+        }
+        .sum {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+        .sum dd {
+          margin-bottom: 10px;
+        }
+        .btn.big {
+          width: 100%;
+        }
+        .dz {
+          padding: 40px 16px;
+        }
+        .wrap {
+          padding: 0 18px;
+        }
+        .intro {
+          padding: 36px 0 12px;
+        }
+        .intro .wrap {
+          padding: 0 22px;
+        }
+        .lead {
+          font-size: 1.05rem;
+        }
+        .nav {
+          gap: 8px;
+          height: 64px;
+        }
+        .nav img {
+          height: 44px;
+        }
+        .icons {
+          gap: 4px;
+          margin-left: auto;
+        }
+        .links {
+          top: 64px;
+          max-height: calc(100vh - 64px);
+          overflow: auto;
+          padding: 8px 18px 16px;
+          gap: 0;
+        }
+        .links a {
+          padding: 13px 0;
+          font-size: 1.05rem;
+          border-bottom: 1px solid var(--beige);
+        }
+        .ib {
+          min-width: 40px;
+          min-height: 40px;
+          place-items: center;
+        }
+        .icons .btn {
+          padding: 8px 12px;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        .phd {
+          gap: 12px;
+          margin-bottom: 16px;
+        }
+        .n {
+          width: 34px;
+          height: 34px;
+          font-size: 1.05rem;
+        }
+        .fgrid {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .fld input,
+        .fld select,
+        .fld textarea {
+          padding: 13px 14px;
+          font-size: 16px;
+        }
+        .pvbox {
+          justify-items: stretch;
+        }
+        .pvbox .cta {
+          display: flex;
+        }
+        .pvbox .cta .btn {
+          flex: 1;
+          text-align: center;
+        }
+        #an {
+          width: 100%;
+        }
+        .opts {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .band {
+          height: 52px;
+          font-size: 1.4rem;
+        }
+        .opt b {
+          font-size: 1.15rem;
+        }
+        .opt small {
+          font-size: 0.8rem;
+        }
+        .opt b,
+        .opt small {
+          padding: 0 12px;
+        }
+        .th {
+          width: 76px;
+          height: 76px;
+        }
+        .th button {
+          width: 30px;
+          height: 30px;
+          top: -8px;
+          right: -8px;
+        }
+        .tcards {
+          grid-template-columns: 1fr;
+        }
+        .tc .rq {
+          width: 100%;
+          text-align: center;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+        }
+        .box {
+          padding: 24px;
+        }
+        .toast {
+          width: max-content;
+          max-width: 90vw;
+          text-align: center;
+        }
+      }
+    </style>
+    <style id="nopic">
+      .icons .hide.keep {
+        display: grid;
+      }
+      .links a[aria-current] {
+        color: var(--terra);
+      }
+      @media (max-width: 960px) {
+        .icons .hide.s {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .icons .hide.w {
+          display: none;
+        }
+      }
+      .foot a {
+        display: block;
+      }
+      .ib {
+        position: relative;
+      }
+      .bdg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--terra);
+        color: #fff;
+        font: 600 0.65rem "DM Sans";
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        padding: 0 4px;
+      }
+      .tp {
+        display: none;
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/bridge.css" />
+    <style id="no-pictures">
+      .tp {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav">
+        <a href="#/home"><img src="../assets/logo.jpg" alt="RACHNA logo" /></a>
+        <div class="links" id="links">
+          <a href="#/home">Home</a
+          ><a href="#/create" aria-current="page">Create Outfit</a
+          ><a href="#/fabrics">Fabrics</a
+          ><a href="#/rewear">Rewear &amp; Reuse</a
+          ><a href="#/tailor">Find a Tailor</a>
+        </div>
+        <div class="icons">
+          <button class="ib hide s" id="sbtn" aria-label="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+          <button class="ib hide w keep" id="wbtn" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"
+              />
+            </svg>
+          </button>
+          <button class="ib hide keep" id="cbtn" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" />
+            </svg>
+          </button>
+          <button class="btn" id="login">Login / Sign Up</button>
+          <button
+            class="ib burger"
+            id="burger"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="top">
+      <section class="intro">
+        <div class="wrap narrow">
+          <p class="eyebrow">Create Your Outfit</p>
+          <h1>Let’s create something that’s uniquely yours.</h1>
+          <p class="lead">
+            Bring your inspiration. We’ll help you turn it into reality.
+          </p>
+        </div>
+      </section>
+      <form id="f" novalidate>
+        <section class="panel">
+          <div class="wrap narrow">
+            <div class="phd">
+              <span class="n">1</span>
+              <div><h2>Upload your inspiration</h2></div>
+            </div>
+            <label class="dz" id="dz" for="file" tabindex="0"
+              ><svg
+                viewBox="0 0 24 24"
+                width="38"
+                height="38"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14" /></svg
+              ><b>Drag &amp; drop your image here, or click to browse</b
+              ><small>JPG, PNG or WEBP, up to 8 MB</small></label
+            >
+            <input
+              type="file"
+              id="file"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+            />
+            <div class="pvbox" id="pvbox" hidden>
+              <img id="pv" alt="Your uploaded inspiration" />
+              <div class="cta">
+                <button type="button" class="btn ghost" id="rp">
+                  Replace image</button
+                ><button type="button" class="btn ghost" id="rm">Remove</button>
+              </div>
+            </div>
+            <span class="err" id="e-img"></span>
+            <p class="note">
+              Upload a Pinterest, Instagram or any outfit reference image.
+            </p>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="wrap narrow">
+            <div class="phd">
+              <span class="n">2</span>
+              <div><h2>Describe your dream outfit</h2></div>
+            </div>
+            <div class="fgrid">
+              <div class="fld">
+                <label for="category">Outfit category *</label
+                ><select id="category">
+                  <option value="">Select</option>
+                  <option>Dress</option>
+                  <option>Kurti</option>
+                  <option>Saree blouse</option>
+                  <option>Co-ord set</option>
+                  <option>Suit</option>
+                  <option>Skirt</option>
+                  <option>Other</option></select
+                ><span class="err" id="e-category"></span>
+              </div>
+              <div class="fld">
+                <label for="occasion">Occasion *</label
+                ><select id="occasion">
+                  <option value="">Select</option>
+                  <option>Casual</option>
+                  <option>College</option>
+                  <option>Party</option>
+                  <option>Wedding</option>
+                  <option>Festive</option>
+                  <option>Formal</option></select
+                ><span class="err" id="e-occasion"></span>
+              </div>
+              <div class="fld">
+                <label for="color">Preferred colour</label
+                ><input
+                  id="color"
+                  type="text"
+                  placeholder="e.g. sage green and ivory"
+                /><span class="err" id="e-color"></span>
+              </div>
+              <div class="fld">
+                <label for="fabric">Preferred fabric</label
+                ><select id="fabric">
+                  <option value="">No preference</option>
+                  <option>Cotton</option>
+                  <option>Silk</option>
+                  <option>Georgette</option>
+                  <option>Linen</option>
+                  <option>Chiffon</option>
+                  <option>Velvet</option>
+                  <option>Denim</option>
+                  <option>Not sure</option></select
+                ><span class="err" id="e-fabric"></span>
+              </div>
+              <div class="fld">
+                <label for="neck">Neckline preference</label
+                ><select id="neck">
+                  <option value="">No preference</option>
+                  <option>Round</option>
+                  <option>V-neck</option>
+                  <option>Sweetheart</option>
+                  <option>Square</option>
+                  <option>Boat</option>
+                  <option>Mandarin collar</option>
+                  <option>Halter</option>
+                  <option>Off-shoulder</option></select
+                ><span class="err" id="e-neck"></span>
+              </div>
+              <div class="fld">
+                <label for="sleeve">Sleeve style</label
+                ><select id="sleeve">
+                  <option value="">No preference</option>
+                  <option>Sleeveless</option>
+                  <option>Cap</option>
+                  <option>Short</option>
+                  <option>Elbow</option>
+                  <option>Three-quarter</option>
+                  <option>Full</option>
+                  <option>Puff</option>
+                  <option>Bell</option></select
+                ><span class="err" id="e-sleeve"></span>
+              </div>
+            </div>
+            <div class="fld">
+              <label for="notes">Additional instructions</label
+              ><textarea
+                id="notes"
+                rows="4"
+                placeholder="Fit, length, pockets, linings, anything the tailor should know"
+              ></textarea
+              ><span class="err" id="e-notes"></span>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="wrap narrow">
+            <div class="phd">
+              <span class="n">3</span>
+              <div><h2>Let’s understand your inspiration.</h2></div>
+            </div>
+            <p class="demo">
+              Demo only: these are sample suggestions. No AI analysis is
+              connected yet.
+            </p>
+            <button type="button" class="btn" id="an">
+              Analyse My Inspiration</button
+            ><span class="err" id="e-an"></span>
+            <div class="brief" id="brief" hidden>
+              <h3>Sample design brief <small>(editable)</small></h3>
+              <div class="fgrid">
+                <div class="fld">
+                  <label for="b-garment">Garment type</label
+                  ><input id="b-garment" type="text" placeholder="" /><span
+                    class="err"
+                    id="e-b-garment"
+                  ></span>
+                </div>
+                <div class="fld">
+                  <label for="b-sil">Suggested silhouette</label
+                  ><input id="b-sil" type="text" placeholder="" /><span
+                    class="err"
+                    id="e-b-sil"
+                  ></span>
+                </div>
+                <div class="fld">
+                  <label for="b-neck">Neckline</label
+                  ><input id="b-neck" type="text" placeholder="" /><span
+                    class="err"
+                    id="e-b-neck"
+                  ></span>
+                </div>
+                <div class="fld">
+                  <label for="b-sleeve">Sleeve style</label
+                  ><input id="b-sleeve" type="text" placeholder="" /><span
+                    class="err"
+                    id="e-b-sleeve"
+                  ></span>
+                </div>
+                <div class="fld">
+                  <label for="b-pal">Colour palette</label
+                  ><input id="b-pal" type="text" placeholder="" /><span
+                    class="err"
+                    id="e-b-pal"
+                  ></span>
+                </div>
+                <div class="fld">
+                  <label for="b-fab">Suggested fabrics</label
+                  ><input id="b-fab" type="text" placeholder="" /><span
+                    class="err"
+                    id="e-b-fab"
+                  ></span>
+                </div>
+                <div class="fld">
+                  <label for="b-emb">Possible embellishments</label
+                  ><input id="b-emb" type="text" placeholder="" /><span
+                    class="err"
+                    id="e-b-emb"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="wrap narrow">
+            <div class="phd">
+              <span class="n">4</span>
+              <div><h2>Choose your fabric source</h2></div>
+            </div>
+            <div class="opts">
+              <label class="opt" data-v="New fabric"
+                ><input type="radio" name="src" value="New fabric" /><span
+                  class="band"
+                  style="background: #89977d"
+                  >A</span
+                ><b>New fabric</b
+                ><small
+                  >Browse fabrics from registered fabric dealers.</small
+                ></label
+              ><label class="opt" data-v="Pre-loved fabric"
+                ><input type="radio" name="src" value="Pre-loved fabric" /><span
+                  class="band"
+                  style="background: #c99ba0"
+                  >B</span
+                ><b>Pre-loved fabric</b
+                ><small
+                  >Check available recovered fabrics and materials.</small
+                ></label
+              ><label class="opt" data-v="My old clothes"
+                ><input type="radio" name="src" value="My old clothes" /><span
+                  class="band"
+                  style="background: #bd806a"
+                  >C</span
+                ><b>My old clothes</b
+                ><small
+                  >Upload images of clothes I already own and want to
+                  transform.</small
+                ></label
+              ><label class="opt" data-v="Mix & match"
+                ><input type="radio" name="src" value="Mix & match" /><span
+                  class="band"
+                  style="background: #e5d8c6"
+                  >D</span
+                ><b>Mix & match</b
+                ><small
+                  >Combine new fabric with old or recovered material.</small
+                ></label
+              >
+            </div>
+            <span class="err" id="e-src"></span>
+            <div class="oldbox" id="oldbox" hidden>
+              <label class="dz sm" for="olds"
+                ><b>Upload photos of your old clothes</b
+                ><small>JPG, PNG or WEBP, up to 8 MB each</small></label
+              ><input
+                type="file"
+                id="olds"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                hidden
+              />
+              <div class="thumbs" id="thumbs"></div>
+              <span class="err" id="e-olds"></span>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="wrap narrow">
+            <div class="phd">
+              <span class="n">5</span>
+              <div><h2>Budget and delivery preferences</h2></div>
+            </div>
+            <div class="fgrid">
+              <div class="fld">
+                <label for="budget">Approximate budget (INR) *</label
+                ><input
+                  id="budget"
+                  type="number"
+                  placeholder="e.g. 3500"
+                  min="500"
+                  step="100"
+                  inputmode="numeric"
+                /><span class="err" id="e-budget"></span>
+              </div>
+              <div class="fld">
+                <label for="date">Preferred delivery date *</label
+                ><input id="date" type="date" placeholder="" /><span
+                  class="err"
+                  id="e-date"
+                ></span>
+              </div>
+              <div class="fld">
+                <label for="city">City or delivery location *</label
+                ><input id="city" type="text" placeholder="e.g. Pune" /><span
+                  class="err"
+                  id="e-city"
+                ></span>
+              </div>
+            </div>
+            <div class="fld">
+              <label for="prefs">Additional preferences</label
+              ><textarea
+                id="prefs"
+                rows="3"
+                placeholder="Pickup timing, packaging, eco-friendly options"
+              ></textarea>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="wrap narrow">
+            <div class="phd">
+              <span class="n">6</span>
+              <div>
+                <h2>Tailor matching</h2>
+                <p class="sub">
+                  RACHNA will suggest tailors based on your outfit, location and
+                  budget.
+                </p>
+              </div>
+            </div>
+            <p class="demo">
+              These are sample profiles to show how matching will look. Real
+              tailors will appear once partner data is connected.
+            </p>
+            <div class="tcards">
+              <article class="tc" data-n="Ananya R.">
+                <div class="tp" style="background: #c99ba0">
+                  Sample portfolio image
+                </div>
+                <span class="badge">Sample profile</span>
+                <h3>Ananya R.</h3>
+                <p class="sp">Lehengas &amp; festive wear</p>
+                <p class="lc">Pune, Maharashtra</p>
+                <p class="pr">Starting from <b>₹1,800</b></p>
+                <button type="button" class="btn ghost rq">
+                  Request Quote
+                </button>
+              </article>
+              <article class="tc" data-n="Kavita Designs">
+                <div class="tp" style="background: #89977d">
+                  Sample portfolio image
+                </div>
+                <span class="badge">Sample profile</span>
+                <h3>Kavita Designs</h3>
+                <p class="sp">Kurtis, co-ords &amp; everyday wear</p>
+                <p class="lc">Nagpur, Maharashtra</p>
+                <p class="pr">Starting from <b>₹800</b></p>
+                <button type="button" class="btn ghost rq">
+                  Request Quote
+                </button>
+              </article>
+              <article class="tc" data-n="Salim Tailoring House">
+                <div class="tp" style="background: #bd806a">
+                  Sample portfolio image
+                </div>
+                <span class="badge">Sample profile</span>
+                <h3>Salim Tailoring House</h3>
+                <p class="sp">Suits, blouses &amp; alterations</p>
+                <p class="lc">Jaipur, Rajasthan</p>
+                <p class="pr">Starting from <b>₹1,200</b></p>
+                <button type="button" class="btn ghost rq">
+                  Request Quote
+                </button>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="wrap narrow">
+            <div class="phd">
+              <span class="n">7</span>
+              <div><h2>Your design summary</h2></div>
+            </div>
+            <dl class="sum" id="sum"></dl>
+            <button type="submit" class="btn big">
+              Submit My Design Request
+            </button>
+            <p class="note">
+              No payment is taken and no order is created in this preview.
+            </p>
+          </div>
+        </section>
+      </form>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="../assets/logo.jpg" alt="RACHNA logo" />
+            <p class="tl">Imagine it. Create it. Reimagine it.</p>
+            <div style="display: flex; gap: 16px">
+              <a href="#" data-toast="Add your Instagram link here">Instagram</a
+              ><a href="#" data-toast="Add your Pinterest link here"
+                >Pinterest</a
+              ><a href="#" data-toast="Add your Facebook link here">Facebook</a>
+            </div>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <a href="#/create">Create Outfit</a><a href="#/fabrics">Fabrics</a
+            ><a href="#/rewear">Rewear &amp; Reuse</a
+            ><a href="#/tailor">Find a Tailor</a
+            ><a href="#/delivery">Delivery</a
+            ><a href="#/bag">Wishlist &amp; Bag</a>
+          </div>
+          <div>
+            <h4>RACHNA</h4>
+            <a href="#/about">About Us</a><a href="#/contact">Contact Us</a
+            ><a href="#/faq">FAQ &amp; Help Centre</a
+            ><a href="#/partner">Become a Partner</a
+            ><a href="#/account">My Account</a>
+          </div>
+        </div>
+        <div class="copy">© 2026 RACHNA. All rights reserved.</div>
+      </div>
+    </footer>
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+      <div class="box">
+        <h3 id="mt">Welcome to RACHNA</h3>
+        <p style="margin: 0 0 12px">
+          Sign-in is a placeholder in this preview. No account is created.
+        </p>
+        <input type="email" placeholder="Email" aria-label="Email" /><input
+          type="password"
+          placeholder="Password"
+          aria-label="Password"
+        />
+        <div class="cta" style="margin-top: 12px">
+          <button class="btn" data-toast="Authentication is not connected yet">
+            Continue</button
+          ><button class="btn ghost" id="close">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <div
+      class="modal"
+      id="ok"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="okt"
+    >
+      <div class="box">
+        <h3 id="okt">Request received (preview)</h3>
+        <p>
+          Thank you! Your design request is ready. In this preview nothing is
+          sent or saved, and no payment or order is created.
+        </p>
+        <button class="btn" id="okc">Close</button>
+      </div>
+    </div>
+    <script src="../assets/common.js"></script>
+    <script>
+      var OK = ["image/jpeg", "image/png", "image/webp"],
+        img = null,
+        olds = [],
+        tailor = "",
+        gen = false;
+      function err(i, m) {
+        var e = $("e-" + i);
+        if (e) e.textContent = m || "";
+      }
+      function v(i) {
+        return $(i).value.trim();
+      }
+      function okFile(f, id) {
+        if (OK.indexOf(f.type) < 0) {
+          err(id, "Only JPG, PNG or WEBP images are supported.");
+          return false;
+        }
+        if (f.size > 8388608) {
+          err(id, "Each image must be under 8 MB.");
+          return false;
+        }
+        return true;
+      }
+      function pick(fl) {
+        var f = fl[0];
+        if (!f || !okFile(f, "img")) return;
+        err("img");
+        if (img) URL.revokeObjectURL(img.url);
+        img = { name: f.name, url: URL.createObjectURL(f) };
+        $("pv").src = img.url;
+        $("dz").hidden = true;
+        $("pvbox").hidden = false;
+        sum();
+      }
+      $("file").onchange = function (e) {
+        pick(e.target.files);
+        e.target.value = "";
+      };
+      $("rp").onclick = function () {
+        $("file").click();
+      };
+      $("rm").onclick = function () {
+        URL.revokeObjectURL(img.url);
+        img = null;
+        $("pvbox").hidden = true;
+        $("dz").hidden = false;
+        sum();
+      };
+      var dz = $("dz");
+      ["dragenter", "dragover"].forEach(function (n) {
+        dz.addEventListener(n, function (e) {
+          e.preventDefault();
+          dz.classList.add("drag");
+        });
+      });
+      ["dragleave", "drop"].forEach(function (n) {
+        dz.addEventListener(n, function (e) {
+          e.preventDefault();
+          dz.classList.remove("drag");
+        });
+      });
+      dz.addEventListener("drop", function (e) {
+        pick(e.dataTransfer.files);
+      });
+      dz.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          $("file").click();
+        }
+      });
+      function thumbs() {
+        var b = $("thumbs");
+        b.innerHTML = "";
+        olds.forEach(function (o, i) {
+          var d = document.createElement("div");
+          d.className = "th";
+          d.innerHTML =
+            '<img alt="Old clothing photo ' +
+            (i + 1) +
+            '"><button type="button" aria-label="Remove photo">×</button>';
+          d.firstChild.src = o.url;
+          d.lastChild.onclick = function () {
+            URL.revokeObjectURL(o.url);
+            olds.splice(i, 1);
+            thumbs();
+            sum();
+          };
+          b.appendChild(d);
+        });
+      }
+      $("olds").onchange = function (e) {
+        Array.prototype.forEach.call(e.target.files, function (f) {
+          if (olds.length < 8 && okFile(f, "olds")) {
+            err("olds");
+            olds.push({ name: f.name, url: URL.createObjectURL(f) });
+          }
+        });
+        e.target.value = "";
+        thumbs();
+        sum();
+      };
+      // AI integration point: replace the body of getSuggestions with a real API call (send the image + form values, return the same shape).
+      var SAMPLES = {
+        Dress: {
+          sil: "Fit-and-flare with a defined waist",
+          neck: "Sweetheart",
+          sleeve: "Puff",
+          pal: "Sage green, ivory, dusty rose",
+          fab: "Cotton poplin or crepe",
+          emb: "Piping, covered buttons",
+        },
+        "Saree blouse": {
+          sil: "Structured corset-style fit",
+          neck: "Sweetheart",
+          sleeve: "Sleeveless",
+          pal: "Deep magenta, antique gold",
+          fab: "Silk brocade",
+          emb: "Zari border, contrast piping",
+        },
+        Kurti: {
+          sil: "A-line with side slits",
+          neck: "Mandarin collar",
+          sleeve: "Three-quarter",
+          pal: "Olive green, plum, gold",
+          fab: "Cotton or linen",
+          emb: "Lace trim on neckline and hem",
+        },
+        Other: {
+          sil: "Relaxed, tailored fit",
+          neck: "Round",
+          sleeve: "Short",
+          pal: "Earthy neutrals with one accent",
+          fab: "Cotton blend",
+          emb: "Subtle embroidery or lace",
+        },
+      };
+      async function getSuggestions(input) {
+        await new Promise(function (r) {
+          setTimeout(r, 900);
+        });
+        var s = SAMPLES[input.category] || SAMPLES.Other;
+        return {
+          garment: input.category || "Outfit (to be decided)",
+          sil: s.sil,
+          neck: input.neck || s.neck,
+          sleeve: input.sleeve || s.sleeve,
+          pal: input.color ? input.color + ", " + s.pal : s.pal,
+          fab: input.fabric || s.fab,
+          emb: s.emb,
+        };
+      }
+      $("an").onclick = async function () {
+        if (!img && !v("category")) {
+          err(
+            "an",
+            "Upload an inspiration image or choose an outfit category first.",
+          );
+          return;
+        }
+        err("an");
+        var b = this;
+        b.disabled = true;
+        b.textContent = "Preparing sample brief…";
+        try {
+          var r = await getSuggestions({
+            category: v("category"),
+            neck: v("neck"),
+            sleeve: v("sleeve"),
+            color: v("color"),
+            fabric: v("fabric"),
+            image: img && img.name,
+          });
+          Object.keys(r).forEach(function (k) {
+            $("b-" + k).value = r[k];
+          });
+          $("brief").hidden = false;
+          gen = true;
+          sum();
+        } catch (x) {
+          err("an", "Could not prepare suggestions. Please try again.");
+        }
+        b.disabled = false;
+        b.textContent = "Analyse My Inspiration";
+      };
+      document.querySelectorAll("input[name=src]").forEach(function (r) {
+        r.onchange = function () {
+          document.querySelectorAll(".opt").forEach(function (o) {
+            o.classList.toggle("on", o.dataset.v === r.value);
+          });
+          $("oldbox").hidden = !(
+            r.value === "My old clothes" || r.value === "Mix & match"
+          );
+          err("src");
+          sum();
+        };
+      });
+      document.querySelectorAll(".rq").forEach(function (b) {
+        b.onclick = function () {
+          var c = b.closest(".tc");
+          document.querySelectorAll(".tc").forEach(function (x) {
+            x.classList.remove("on");
+          });
+          c.classList.add("on");
+          tailor = c.dataset.n;
+          toast(
+            "Sample profile saved as your preferred tailor. Real quotes will work once partners are connected.",
+          );
+          sum();
+        };
+      });
+      var d = new Date();
+      d.setDate(d.getDate() + 1);
+      $("date").min = d.toISOString().slice(0, 10);
+      function row(k, x) {
+        return x ? "<dt>" + k + "</dt><dd></dd>" : "";
+      }
+      function sum() {
+        var src = document.querySelector("input[name=src]:checked"),
+          br = gen
+            ? ["garment", "sil", "neck", "sleeve", "pal", "fab", "emb"]
+                .map(function (k) {
+                  return v("b-" + k);
+                })
+                .filter(Boolean)
+                .join(" · ")
+            : "";
+        var rows = [
+          ["Inspiration image", img ? img.name : "Not added"],
+          ["Category", v("category")],
+          ["Occasion", v("occasion")],
+          ["Colour", v("color")],
+          ["Fabric", v("fabric")],
+          ["Neckline", v("neck")],
+          ["Sleeves", v("sleeve")],
+          ["Instructions", v("notes")],
+          ["Sample design brief", br],
+          ["Fabric source", src ? src.value : ""],
+          ["Old clothes photos", olds.length ? olds.length + " added" : ""],
+          [
+            "Budget",
+            v("budget")
+              ? "₹" + Number(v("budget")).toLocaleString("en-IN")
+              : "",
+          ],
+          ["Delivery date", v("date")],
+          ["Location", v("city")],
+          ["Other preferences", v("prefs")],
+          ["Preferred tailor (sample)", tailor],
+        ];
+        var s = $("sum");
+        s.innerHTML = "";
+        rows.forEach(function (r) {
+          if (!r[1]) return;
+          var a = document.createElement("dt"),
+            b = document.createElement("dd");
+          a.textContent = r[0];
+          b.textContent = r[1];
+          s.appendChild(a);
+          s.appendChild(b);
+        });
+      }
+      document.getElementById("f").addEventListener("input", sum);
+      document.getElementById("f").addEventListener("change", sum);
+      sum();
+      $("f").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var bad = [],
+          E = function (i, m) {
+            err(i, m);
+            bad.push(i);
+          };
+        [
+          "img",
+          "category",
+          "occasion",
+          "src",
+          "budget",
+          "date",
+          "city",
+          "olds",
+        ].forEach(function (i) {
+          err(i);
+        });
+        if (!img && !v("notes"))
+          E("img", "Add an inspiration image or describe your outfit below.");
+        if (!v("category")) E("category", "Please choose an outfit category.");
+        if (!v("occasion")) E("occasion", "Please choose an occasion.");
+        if (!document.querySelector("input[name=src]:checked"))
+          E("src", "Please choose a fabric source.");
+        else if (
+          document.querySelector("input[name=src]:checked").value ===
+            "My old clothes" &&
+          !olds.length
+        )
+          E("olds", "Please add at least one photo of your old clothes.");
+        var bu = Number(v("budget"));
+        if (!v("budget") || bu < 500)
+          E("budget", "Enter a budget of at least ₹500.");
+        if (!v("date") || v("date") < $("date").min)
+          E("date", "Choose a delivery date from tomorrow onwards.");
+        if (v("city").length < 2)
+          E("city", "Please enter your city or delivery location.");
+        if (bad.length) {
+          var t = $("e-" + bad[0]);
+          t.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        $("ok").classList.add("open");
+      });
+      $("okc").onclick = function () {
+        $("ok").classList.remove("open");
+      };
+      $("ok").onclick = function (e) {
+        if (e.target === this) this.classList.remove("open");
+      };
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") $("ok").classList.remove("open");
+      });
+    </script>
+    <script id="inj">
+      (function () {
+        var W = "#/wishlist";
+        function g(i) {
+          return document.getElementById(i);
+        }
+        var s = g("sbtn"),
+          w = g("wbtn"),
+          c = g("cbtn");
+        if (s && !s.onclick)
+          s.onclick = function () {
+            toast("Search is coming soon");
+          };
+        if (w && !w.onclick)
+          w.onclick = function () {
+            location.href = W + "#v-wishlist";
+          };
+        if (c && !c.onclick)
+          c.onclick = function () {
+            location.href = W + "#v-bag";
+          };
+        try {
+          var st = JSON.parse(localStorage.getItem("rachna-wishlist-bag-v1"));
+          if (st && st.wl) {
+            [
+              [w, st.wl.length],
+              [
+                c,
+                (st.bag || []).reduce(function (a, b) {
+                  return a + (+b.qty || 0);
+                }, 0),
+              ],
+            ].forEach(function (p) {
+              if (p[0] && p[1] && !p[0].querySelector(".bdg")) {
+                var e = document.createElement("span");
+                e.className = "bdg";
+                e.textContent = p[1];
+                p[0].appendChild(e);
+              }
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      var __PG = "create";
+    </script>
+    <script src="../assets/bridge.js"></script>
+  </body>
+</html>
